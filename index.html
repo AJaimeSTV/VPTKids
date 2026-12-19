@@ -127,9 +127,6 @@ nav button{transition:background-color .2s,color .2s}
 main:has(nav){user-select:none;-webkit-user-select:none}
 .track>section:first-child[inert]{left:0}
 @media(prefers-reduced-motion:reduce){.track,.viewport,nav button{transition:none}}
-.pickerActions{display:flex;gap:8px}
-.pickerActions button{width:auto;padding:11px 14px}
-.pickerActions .primary{flex:1}
 #playerForm{margin:14px 0 8px}
 #playerForm button{white-space:nowrap;background:#111;color:#fff}
 #summary{padding:9px 0;font-size:11px}
@@ -310,7 +307,7 @@ function submitPlayer(e){
 function setup(mode='start'){
  modal.close()
  draft=mode=='start'?Array(14).fill(''):currentNames(cup)
- app.innerHTML='<section><div class="row"><h2>Jugadores</h2><span class="pill" id="count"></span></div><p>Elige 14 jugadores o escribe sus nombres. Los nuevos se guardan al sortear.</p><div class="pickerActions"><button class="primary" onclick="openPlayers(true)">Elegir jugadores</button><button onclick="pasteList()">Pegar lista</button></div><form id="form"><div class="grid">'+range(14).map(i=>'<label><span class="player-number">'+String(i+1).padStart(2,'0')+'</span><input autocomplete="off" required maxlength="36" placeholder="Jugador '+(i+1)+'" value="'+esc(draft[i])+'" oninput="draft['+i+']=this.value;count()"></label>').join('')+'</div><button class="primary">'+'Sortear equipos →'+'</button></form>'+(cup?'<button class="wide" onclick="render()">Cancelar</button>':'')+'</section>'
+ app.innerHTML='<section><div class="row"><h2>Jugadores</h2><span class="pill" id="count"></span></div><p>Elige 14 jugadores o escribe sus nombres. Los nuevos se guardan al sortear.</p><button class="primary" onclick="openPlayers(true)">Elegir jugadores</button><form id="form"><div class="grid">'+range(14).map(i=>'<label><span class="player-number">'+String(i+1).padStart(2,'0')+'</span><input autocomplete="off" required maxlength="36" placeholder="Jugador '+(i+1)+'" value="'+esc(draft[i])+'" oninput="draft['+i+']=this.value;count()"></label>').join('')+'</div><button class="primary">'+'Sortear equipos →'+'</button></form>'+(cup?'<button class="wide" onclick="render()">Cancelar</button>':'')+'</section>'
  count()
  $('form').onsubmit=e=>{
  e.preventDefault();draft=draft.map(clean)
@@ -319,12 +316,6 @@ function setup(mode='start'){
  }
 }
 function count(){$('count').textContent=draft.filter(x=>x.trim()).length+' / 14'}
-function pasteList(){pop('Pegar lista','<p>Separa los 14 nombres con comas o saltos de línea.</p><textarea id="list" rows="8"></textarea><button class="primary" onclick="applyList()">Rellenar nombres</button>')}
-function applyList(){
- let a=$('list').value.split(/[,;\n]/).map(x=>x.trim()).filter(Boolean)
- if(a.length!=14||a.some(x=>x.length>36))return alert('Necesitas 14 nombres de hasta 36 caracteres.')
- document.querySelectorAll('#form input').forEach((el,i)=>el.value=a[i]);draft=a;count();modal.close()
-}
 function start(names,labels=cup?.labels||defaults){
  cup={names,labels:[...labels],rounds:[],date:new Date().toLocaleString('es')};linkCup(cup,roster);cups.unshift(cup);advance(range(14));show(1)
 }
