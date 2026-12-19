@@ -121,6 +121,20 @@ nav button{transition:background-color .2s,color .2s}
 main:has(nav){user-select:none;-webkit-user-select:none}
 .track>section:first-child[inert]{left:0}
 @media(prefers-reduced-motion:reduce){.track,.viewport,nav button{transition:none}}
+.pickerActions{display:flex;gap:8px}
+.pickerActions button{width:auto;padding:11px 14px}
+.pickerActions .primary{flex:1}
+#playerForm{margin:14px 0 8px}
+#playerForm button{white-space:nowrap;background:#111;color:#fff}
+#summary{padding:9px 0;font-size:11px}
+#clearSelection{border:none;background:none;color:#b5072d;font-size:13px;padding:6px}
+#options{max-height:min(42dvh,390px);overflow-y:auto;overscroll-behavior:contain}
+.entry{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:8px;overflow-wrap:anywhere;min-height:44px;margin:0;border:none;border-bottom:1px solid #eee;border-radius:0}
+.entry:hover{outline:none;background:#f7f7f7}
+.entry b{color:#bc0731;font-size:14px}
+.entry[aria-pressed=true]{background:#fff0f3;color:#b3072c}
+.entry:disabled{opacity:.5;cursor:default}
+#ready{margin-top:14px}
 </style>
 <header><div class="row"><div><button onclick="menu()">Menú ☰</button></div></div>
 <div class="hero"><div><h1>VPTkids Teams</h1>14 jugadores · 7 rondas</div><img width="112" height="112" alt="Stadium Venecia" src="data:image/png;base64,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"></div></header>
@@ -129,8 +143,58 @@ main:has(nav){user-select:none;-webkit-user-select:none}
 <script>
 const $=id=>document.getElementById(id), app=$('app'),modal=$('modal'),key='vptKids.copa1',defaults=['Rojo','Negro'],range=n=>Array.from({length:n},(_,i)=>i)
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
-let cups=JSON.parse(localStorage.getItem(key)||'[]'),cup=cups[0],idx=(cup?.rounds.length||1)-1,view=0,draft=[],promptInstall
-function save(){try{localStorage.setItem(key,JSON.stringify(cups))}catch{alert('No se pudo guardar. Exporta una copia desde el menú.')}}
+// Los índices de los partidos siguen apuntando a la lista de cada copa.
+// playerIds enlaza esas posiciones con las fichas de jugadores.
+const dbKey='vptKids.data2'
+const clean=s=>s.trim().replace(/\s+/g,' ')
+const canonical=s=>clean(s).normalize('NFC').toLocaleLowerCase('es')
+const searchKey=s=>canonical(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+function register(list,name){
+ const existing=list.find(p=>canonical(p.name)===canonical(name))
+ if(existing)return existing
+ const player={id:crypto.randomUUID(),name:clean(name)}
+ list.push(player)
+ return player
+}
+function linkCup(c,list){
+ c.mode=c.mode||'teams-7'
+ c.id=c.id||crypto.randomUUID()
+ c.playerIds=c.names.map((name,i)=>list.find(p=>p.id===c.playerIds?.[i])?.id||register(list,name).id)
+}
+function readData(){
+ const data=JSON.parse(localStorage.getItem(dbKey)||'null')
+ if(data)return data
+ const old=JSON.parse(localStorage.getItem(key)||'[]'),players=[]
+ old.forEach(c=>linkCup(c,players))
+ return {version:2,players,cups:old}
+}
+let {players:roster,cups}=readData()
+let cup=cups[0],idx=(cup?.rounds.length||1)-1,view=0,draft=[],promptInstall
+const snapshot=()=>JSON.stringify({version:2,players:roster,cups})
+function save(){try{localStorage.setItem(dbKey,snapshot())}catch{alert('No se pudo guardar. Exporta una copia desde el menú.')}}
+if(cups.length&&!localStorage.getItem(dbKey))save()
+function currentNames(c){
+ return c.rounds.at(-1).ids.map(i=>roster.find(p=>p.id===c.playerIds[i])?.name||c.names[i])
+}
+function mergeCopy(data,players){
+ const list=roster.map(p=>({...p})),map=new Map()
+ for(const p of players){
+  if(typeof p.id!=='string'||!p.id||map.has(p.id)||typeof p.name!=='string'||!clean(p.name)||p.name.length>36)throw Error()
+  let match=list.find(x=>x.id===p.id)||list.find(x=>canonical(x.name)===canonical(p.name))
+  if(!match){match={id:p.id,name:clean(p.name)};list.push(match)}
+  map.set(p.id,match.id)
+ }
+ for(const c of data){
+  if(c.playerIds!=null){
+   if(!Array.isArray(c.playerIds)||c.playerIds.length!==c.names.length||!c.playerIds.every(id=>map.has(id)))throw Error()
+   c.playerIds=c.playerIds.map(id=>map.get(id))
+   if(new Set(c.playerIds).size!==c.playerIds.length)throw Error()
+  }
+  linkCup(c,list)
+ }
+ roster=list
+ cups=data.concat(cups)
+}
 function pop(title,body){modal.innerHTML='<div class="row"><h2>'+title+'</h2><button aria-label="Cerrar" onclick="modal.close()">✕</button></div>'+body;modal.showModal()}
 function shuffle(a){for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function round(ids,i){
@@ -153,14 +217,93 @@ function stats(c){
  }
  return {teams,players}
 }
+let choosing=false,editing=-1
+function openPlayers(select=false){
+ choosing=select
+ editing=-1
+ modal.close()
+ pop(select?'Elegir jugadores':'Jugadores guardados',
+  '<p>'+(select?'Toca un nombre para añadirlo o quitarlo de la copa.':'Puedes editar nombres sin cambiar los resultados del historial.')+'</p>'+
+  '<form id="playerForm"><div class="row"><input id="query" aria-label="Buscar o añadir jugador" maxlength="36" placeholder="Buscar o añadir nombre" autocomplete="off"><button id="addPlayer">＋ Añadir</button></div></form>'+
+  '<div class="row"><small id="summary"></small><button class="plain" id="clearSelection" type="button"></button></div>'+
+  '<div id="options"></div><button id="ready" class="primary" onclick="modal.close()">Listo</button>')
+ $('playerForm').onsubmit=submitPlayer
+ $('query').oninput=drawPlayers
+ $('clearSelection').onclick=()=>{
+  if(editing>=0){editing=-1;$('query').value=''}
+  else if(choosing){draft.fill('');syncDraft()}
+  drawPlayers()
+ }
+ drawPlayers()
+}
+function syncDraft(){
+ if(!$('form'))return
+ document.querySelectorAll('#form input').forEach((el,i)=>el.value=draft[i])
+ count()
+}
+function drawPlayers(){
+ const query=searchKey($('query').value),n=draft.filter(s=>clean(s)).length
+ const entries=roster.map((p,i)=>({...p,i})).filter(p=>searchKey(p.name).includes(query)).sort((a,b)=>a.name.localeCompare(b.name,'es'))
+ $('summary').textContent=choosing?n+' / 14 seleccionados':roster.length+' guardados'
+ $('ready').textContent=choosing?'Listo · '+n+' / 14':'Listo'
+ $('clearSelection').hidden=editing<0&&(!choosing||!n)
+ $('clearSelection').textContent=editing>=0?'Cancelar edición':'Vaciar selección'
+ $('addPlayer').textContent=editing>=0?'Guardar':'＋ Añadir'
+ $('options').innerHTML=entries.map(p=>{
+  const selected=choosing&&draft.some(s=>canonical(s)===canonical(p.name))
+  return '<button type="button" class="entry" '+(choosing?'aria-pressed="'+selected+'"':'')+
+   (choosing&&n===14&&!selected?' disabled':'')+' onclick="pickPlayer('+p.i+')"><span>'+esc(p.name)+'</span><b>'+(choosing?(selected?'✓':'＋'):'Editar')+'</b></button>'
+ }).join('')||'<p class="note">'+(query?'Sin coincidencias. Pulsa Añadir para guardar este nombre.':'Escribe un nombre y pulsa Añadir para empezar.')+'</p>'
+}
+function pickPlayer(i){
+ const p=roster[i]
+ if(!choosing){
+  editing=i
+  $('query').value=p.name
+  drawPlayers()
+  $('query').focus();$('query').select()
+  return
+ }
+ const j=draft.findIndex(s=>canonical(s)===canonical(p.name))
+ if(j>=0)draft[j]=''
+ else{
+  const empty=draft.findIndex(s=>!clean(s))
+  if(empty<0)return
+  draft[empty]=p.name
+  $('query').value=''
+ }
+ syncDraft();drawPlayers()
+}
+function submitPlayer(e){
+ e.preventDefault()
+ const input=$('query'),name=clean(input.value)
+ if(!name)return input.focus()
+ let i=roster.findIndex(p=>canonical(p.name)===canonical(name))
+ if(editing>=0){
+  if(i>=0&&i!==editing)return alert('Este nombre ya está guardado. Añade una inicial para distinguirlos.')
+  const old=canonical(roster[editing].name)
+  roster[editing].name=name
+  draft=draft.map(s=>canonical(s)===old?name:s)
+  syncDraft();editing=-1
+ }else{
+  if(i>=0&&!choosing)return alert('Este nombre ya está guardado.')
+  if(choosing&&!draft.some(s=>!clean(s)))return alert('Ya hay 14 jugadores. Quita uno antes de añadir otro.')
+  if(i<0){register(roster,name);i=roster.length-1}
+  if(choosing&&!draft.some(s=>canonical(s)===canonical(name)))pickPlayer(i)
+ }
+ save()
+ input.value=''
+ drawPlayers()
+ input.focus()
+}
 function setup(mode='start'){
  modal.close()
- draft=mode=='start'?Array(14).fill(''):cup.rounds.at(-1).ids.map(i=>cup.names[i])
- app.innerHTML='<section><div class="row"><h2>Jugadores</h2><span class="pill" id="count"></span></div><p>'+('Escribe los nombres o pega una lista para formar dos equipos de siete.')+'</p><button onclick="pasteList()">＋ Pegar lista</button><form id="form"><div class="grid">'+range(14).map(i=>'<label><span class="player-number">'+String(i+1).padStart(2,'0')+'</span><input autocomplete="off" required maxlength="36" placeholder="Jugador '+(i+1)+'" value="'+esc(draft[i])+'" oninput="draft['+i+']=this.value;count()"></label>').join('')+'</div><button class="primary">'+'Sortear equipos →'+'</button></form>'+(cup?'<button class="wide" onclick="render()">Cancelar</button>':'')+'</section>'
+ draft=mode=='start'?Array(14).fill(''):currentNames(cup)
+ app.innerHTML='<section><div class="row"><h2>Jugadores</h2><span class="pill" id="count"></span></div><p>Elige 14 jugadores o escribe sus nombres. Los nuevos se guardan al sortear.</p><div class="pickerActions"><button class="primary" onclick="openPlayers(true)">Elegir jugadores</button><button onclick="pasteList()">Pegar lista</button></div><form id="form"><div class="grid">'+range(14).map(i=>'<label><span class="player-number">'+String(i+1).padStart(2,'0')+'</span><input autocomplete="off" required maxlength="36" placeholder="Jugador '+(i+1)+'" value="'+esc(draft[i])+'" oninput="draft['+i+']=this.value;count()"></label>').join('')+'</div><button class="primary">'+'Sortear equipos →'+'</button></form>'+(cup?'<button class="wide" onclick="render()">Cancelar</button>':'')+'</section>'
  count()
  $('form').onsubmit=e=>{
- e.preventDefault();draft=draft.map(x=>x.trim())
- if(draft.includes('')||new Set(draft.map(x=>x.toLowerCase())).size!=14)return alert('Introduce 14 nombres distintos. Puedes añadir una inicial.')
+ e.preventDefault();draft=draft.map(clean)
+ if(draft.includes('')||new Set(draft.map(canonical)).size!=14)return alert('Introduce 14 nombres distintos. Puedes añadir una inicial.')
  start(shuffle([...draft]))
  }
 }
@@ -172,7 +315,7 @@ function applyList(){
  document.querySelectorAll('#form input').forEach((el,i)=>el.value=a[i]);draft=a;count();modal.close()
 }
 function start(names,labels=cup?.labels||defaults){
- cup={names,labels:[...labels],rounds:[],date:new Date().toLocaleString('es')};cups.unshift(cup);advance(range(14));show(1)
+ cup={names,labels:[...labels],rounds:[],date:new Date().toLocaleString('es')};linkCup(cup,roster);cups.unshift(cup);advance(range(14));show(1)
 }
 function advance(ids){
  idx=cup.rounds.length;cup.rounds.push(round(ids,idx));save();modal.close();show(0)
@@ -301,10 +444,10 @@ function next(){
  const [a,b]=stats(cup).teams
  pop('Fin de la copa','<p class="note">'+esc(a.name)+' '+a.p+' – '+b.p+' '+esc(b.name)+'</p><button onclick="modal.close();show(1)">Ver clasificación final</button><h3 style="margin-top:16px">¿Otra copa?</h3><p>La copa actual quedará en el historial. La nueva empieza a cero.</p><button class="primary" onclick="same()">Mantener equipos</button><button onclick="fresh()">Sortear de nuevo</button><button onclick="setup(\'new\')">Editar jugadores</button>')
 }
-function same(){let ids=cup.rounds.at(-1).ids;if(cup.rounds.length==7)start(ids.map(i=>cup.names[i]));else advance(ids)}
-function fresh(){start(shuffle(cup.rounds.at(-1).ids.map(i=>cup.names[i])))}
+function same(){let ids=cup.rounds.at(-1).ids;if(cup.rounds.length==7)start(currentNames(cup));else advance(ids)}
+function fresh(){start(shuffle(currentNames(cup)))}
 function menu(){
- pop('Gestión','<button onclick="installApp()">Instalar aplicación</button><p style="margin-top:14px">Los datos se guardan en este navegador. Exporta una copia para trasladarlos a otro dispositivo.</p>'+(cup?'<button onclick="backup()">Exportar copia</button>'+(cup.rounds.length==7&&cup.rounds[6].games.every(g=>g[2])?'<button onclick="next()">Nueva copa</button>':''):'')+'<button onclick="$(\'file\').click()">Importar copia</button><h3 style="margin-top:20px">Historial</h3>'+cups.map((c,i)=>'<div class="history"><button onclick="resume('+i+')">'+esc(c.date)+' · '+stats(c).teams.map(t=>t.p).join(' – ')+(i?'':' · Actual')+'</button><button class="remove" aria-label="Borrar copa '+esc(c.date)+'" onclick="askDelete('+i+')">×</button></div>').join(''))
+ pop('Gestión','<button onclick="openPlayers()">Jugadores guardados · '+roster.length+'</button><button onclick="installApp()">Instalar aplicación</button><p style="margin-top:14px">Los datos se guardan en este navegador. Exporta una copia para trasladarlos a otro dispositivo.</p>'+(cup||roster.length?'<button onclick="backup()">Exportar copia</button>':'')+(cup&&cup.rounds.length==7&&cup.rounds[6].games.every(g=>g[2])?'<button onclick="next()">Nueva copa</button>':'')+'<button onclick="$(\'file\').click()">Importar copia</button><h3 style="margin-top:20px">Historial</h3>'+cups.map((c,i)=>'<div class="history"><button onclick="resume('+i+')">'+esc(c.date)+' · '+stats(c).teams.map(t=>t.p).join(' – ')+(i?'':' · Actual')+'</button><button class="remove" aria-label="Borrar copa '+esc(c.date)+'" onclick="askDelete('+i+')">×</button></div>').join(''))
 }
 function askDelete(i){
  const c=cups[i]
@@ -319,22 +462,26 @@ function deleteCup(i){
 }
 function resume(i){cups.unshift(cups.splice(i,1)[0]);cup=cups[0];idx=cup.rounds.length-1;modal.close();save();show(0)}
 function backup(){
- let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(cups)],{type:'application/json'}));a.download='VPTKids-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([snapshot()],{type:'application/json'}));a.download='VPTKids-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
 $('file').onchange=async e=>{
  try{
- let data=JSON.parse(await e.target.files[0].text())
- if(!Array.isArray(data)||!data.length)throw Error()
+ const raw=JSON.parse(await e.target.files[0].text())
+ const legacy=Array.isArray(raw)
+ const data=legacy?raw:raw.cups,players=legacy?[]:raw.players
+ if((!legacy&&raw.version!==2)||!Array.isArray(data)||!Array.isArray(players)||(!data.length&&!players.length))throw Error()
  for(let c of data){
  if(c.labels&&(!Array.isArray(c.labels)||c.labels.length!=2||c.labels.some(x=>typeof x!='string')))throw Error()
- if(!Array.isArray(c.names)||!c.names.every(x=>typeof x=='string')||!Array.isArray(c.rounds)||!c.rounds.length||c.rounds.length>7)throw Error()
+ if(!Array.isArray(c.names)||!c.names.every(x=>typeof x=='string'&&clean(x)&&x.length<=36)||!Array.isArray(c.rounds)||!c.rounds.length||c.rounds.length>7)throw Error()
  c.rounds=c.rounds.map((r,i)=>{
  if(!Array.isArray(r.ids)||r.ids.length!=14||new Set(r.ids).size!=14||!r.ids.every(j=>Number.isInteger(j)&&c.names[j]))throw Error()
  let t=round(r.ids,i)
  t.games.forEach((g,j)=>{let s=r.games[j][2];if(s!==null&&!(Array.isArray(s)&&s.length==2&&s.every(Number.isInteger)&&Math.max(...s)==7&&Math.min(...s)>=0&&Math.min(...s)<7))throw Error();g[2]=s})
  return t})
  }
- cups=data.concat(cups);resume(0)
+ mergeCopy(data,players)
+ if(data.length)resume(0)
+ else{save();openPlayers(!!$('form'))}
  }catch{alert('Copia no válida. Selecciona un archivo exportado por VPTkids Teams.')}
  e.target.value=''
 }
