@@ -83,6 +83,10 @@ article:first-child .player b{color:#c60631}
 #renameForm{margin-top:12px}
 .ranking .score{display:none}
 dialog .grid{overflow-wrap:anywhere}
+dialog .resultGrid{row-gap:0}
+.resultGrid>b{display:flex;align-items:center}
+.resultGrid>span{padding-top:3px}
+.resultGrid>*{min-width:0}
 @media(max-width:700px){
 section.ranking{padding:10px 4px}
 .dual{gap:4px}article{padding:0 3px 4px;border-radius:9px}
@@ -463,7 +467,11 @@ function reshuffle(){cup.rounds[0]=round(shuffle(range(14)),0);save();render()}
 function score(i){
  const labels=tournamentNames(cup.names)
  let g=cup.rounds[idx].games[i],sides=(cup.labels||defaults).map(esc)
- pop('Pista '+(i+1)+' · Ronda '+(idx+1),'<p>Elige el resultado en la columna del ganador.</p><div class="grid">'+sides.map((s,k)=>'<div class="'+(k?'b':'a')+'"><b>'+s+'</b><br>'+g[k].map(j=>esc(labels[j].text)).join(' / ')+range(7).map(n=>'<button onclick="setScore('+i+','+k+','+n+')">'+(k?n+' – 7':'7 – '+n)+'</button>').join('')+'</div>').join('')+'</div>')
+ const colors=['a','b']
+ const headings=sides.map((s,k)=>'<b class="'+colors[k]+'">'+s+'</b>').join('')
+ const pairs=sides.map((s,k)=>'<span class="'+colors[k]+'">'+g[k].map(j=>esc(labels[j].text)).join(' / ')+'</span>').join('')
+ const scores=range(7).map(n=>sides.map((s,k)=>'<button class="'+colors[k]+'" onclick="setScore('+i+','+k+','+n+')">'+(k?n+' – 7':'7 – '+n)+'</button>').join('')).join('')
+ pop('Pista '+(i+1)+' · Ronda '+(idx+1),'<p>Elige el resultado en la columna del ganador.</p><div class="grid resultGrid">'+headings+pairs+scores+'</div>')
 }
 function setScore(i,k,n){
  cup.rounds[idx].games[i][2]=k?[n,7]:[7,n];save();modal.close();render()
