@@ -416,7 +416,8 @@ function tournamentNames(names){
   const group=parts.filter(p=>canonical(p.given)===canonical(given))
   const needSecond=group.filter(p=>canonical(p.surnames[0]||'')===canonical(surnames[0]||'')).length>1
   const family=surnames.slice(0,group.length===1?0:needSecond?2:1).join(' ')
-  return {given,family,text:family?given+' '+family:given}
+  const display=needSecond&&surnames.length===2?Array.from(given)[0].toLocaleUpperCase('es')+'.':given
+  return {given:display,family,text:family?display+' '+family:display}
  })
 }
 function playerName(label){
