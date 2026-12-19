@@ -115,7 +115,9 @@ article th{font-size:10px}
 html{scrollbar-gutter:stable}
 main:has(nav){touch-action:pan-y pinch-zoom}
 nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-nav button{transition:background-color .2s,color .2s}
+nav button{transition:background-color .2s,color .2s;-webkit-tap-highlight-color:transparent}
+nav button:hover,nav button:focus{outline:none}
+nav button:focus-visible{outline:2px solid #777;outline-offset:1px}
 .viewport{overflow:hidden;overflow:clip;transition:height .3s cubic-bezier(.22,.75,.22,1)}
 .track{display:flex;align-items:flex-start;gap:12px;transition:transform .3s cubic-bezier(.22,.75,.22,1)}
 .track>section{flex:0 0 100%;min-width:0;margin:0}
