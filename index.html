@@ -72,7 +72,9 @@ article:first-child .totals td{background:#ffe5ec;border-color:#ffc1cd}
 .player b{font-size:21px;min-width:1.55em;letter-spacing:-.05em}
 article:first-child .player b{color:#c60631}
 .person{min-width:0;font-size:17px;font-weight:650}
-.person span{display:block;min-height:1.15em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.person span{display:block;line-height:1.18;overflow-wrap:anywhere;white-space:normal}
+.person span+span{font-size:.92em;font-weight:550;margin-top:2px}
+.player{min-height:2.35em}
 .teamTitle{overflow-wrap:anywhere}
 .pencil{display:inline-grid;place-items:center;vertical-align:middle;border:0;padding:6px;background:transparent;opacity:.76;color:inherit;margin-left:2px}
 .pencil:hover{opacity:1;outline:1px solid currentColor}
@@ -390,17 +392,37 @@ function saveName(k){
  if(!value||names[1-k].toLowerCase()==value.toLowerCase())return alert('Elige dos nombres distintos.')
  names[k]=value;cup.labels=names;save();modal.close();render()
 }
-function playerName(name){
- const parts=name.trim().split(/\s+/)
- const first=parts.shift()
- return '<span class="person" title="'+esc(name)+'"><span>'+esc(first)+'</span><span>'+esc(parts.join(' '))+'</span></span>'
+// Los nombres completos se conservan en la ficha y en la copia de cada torneo.
+function splitName(full){
+ const words=clean(full).split(' ')
+ const surnames=[]
+ while(words.length>1&&surnames.length<2){
+  let part=words.pop()
+  while(words.length>1&&/^(de|del|la|las|los|da|dos|van|von)$/i.test(words.at(-1))){
+   part=words.pop()+' '+part
+  }
+  surnames.unshift(part)
+ }
+ return {given:words.join(' '),surnames}
+}
+function tournamentNames(names){
+ const parts=names.map(splitName)
+ return parts.map(({given,surnames})=>{
+  const group=parts.filter(p=>canonical(p.given)===canonical(given))
+  const needSecond=group.filter(p=>canonical(p.surnames[0]||'')===canonical(surnames[0]||'')).length>1
+  const family=surnames.slice(0,group.length===1?0:needSecond?2:1).join(' ')
+  return {given,family,text:family?given+' '+family:given}
+ })
+}
+function playerName(label){
+ return '<span class="person"><span>'+esc(label.given)+'</span>'+(label.family?'<span>'+esc(label.family)+'</span>':'')+'</span>'
 }
 function standings(teams,players,ids){
  const sorted=[...players].sort(rank)
  const cells=t=>'<td>'+(t.w+t.l)+'</td><td>'+t.w+'</td><td>'+t.l+'</td><td>'+t.p+'</td>'
  return '<div class="dual">'+teams.map((t,k)=>{
  const roster=ids.slice(7*k,7*k+7).map(i=>players[i]).sort(rank)
- return '<article><h3>'+teamTitle(esc(t.name),k)+'</h3><table><thead><tr><th>Puesto</th><th>PJ</th><th>PG</th><th>PP</th><th>Pts</th></tr></thead><tbody><tr class="totals"><td>Equipo</td>'+cells(t)+'</tr>'+roster.map(p=>'<tr><td><div class="player"><b>'+(sorted.findIndex(q=>rank(q,p)==0)+1)+'º</b>'+playerName(p.name)+'</div></td>'+cells(p)+'</tr>').join('')+'</tbody></table></article>'
+ return '<article><h3>'+teamTitle(esc(t.name),k)+'</h3><table><thead><tr><th>Puesto</th><th>PJ</th><th>PG</th><th>PP</th><th>Pts</th></tr></thead><tbody><tr class="totals"><td>Equipo</td>'+cells(t)+'</tr>'+roster.map(p=>'<tr><td><div class="player"><b>'+(sorted.findIndex(q=>rank(q,p)==0)+1)+'º</b>'+playerName(p.label)+'</div></td>'+cells(p)+'</tr>').join('')+'</tbody></table></article>'
  }).join('')+'</div><p>Puesto global entre los 14 jugadores · PJ: partidos jugados · PG: partidos ganados · PP: partidos perdidos · Pts: puntos ganados</p>'
 }
 function render(){
@@ -410,12 +432,13 @@ function render(){
  app.innerHTML='<nav>'+buttons+'</nav><div class="viewport"><div class="track" style="transform:'+position(view)+'">'+panel(0,view)+panel(1,view)+'</div></div>'
 }
 function panel(view,active){
- let {teams,players}=stats(cup),rs=cup.rounds,r=rs[idx],name=i=>esc(cup.names[i]),done=r.games.every(g=>g[2]),last=idx==rs.length-1
+ const labels=tournamentNames(cup.names)
+ let {teams,players}=stats(cup),rs=cup.rounds,r=rs[idx],name=i=>esc(labels[i].text),done=r.games.every(g=>g[2]),last=idx==rs.length-1
  let final=rs.length==7&&rs.every(t=>t.games.every(g=>g[2]))
  let sides=(cup.labels||defaults).map(esc)
  let h='<section '+(view===active?'':'inert ')+'class="'+(view==1?'ranking':'')+'"><div class="score"><div class="a">'+(view==0?teamTitle(sides[0],0):sides[0])+'</div><b>'+teams[0].p+' – '+teams[1].p+'</b><div class="b">'+(view==0?teamTitle(sides[1],1):sides[1])+'</div></div>'
  if(final)h+='<p class="note"><b>'+(rank(...teams)==0?'Empate final':'Campeón de la copa · '+esc([...teams].sort(rank)[0].name))+'</b></p>'
- if(view==1)h+=standings(teams,players,rs.at(-1).ids)
+ if(view==1)h+=standings(teams,players.map((p,i)=>({...p,label:labels[i]})),rs.at(-1).ids)
  else{
  h+='<div class="row"><h2>Ronda '+(idx+1)+' de 7</h2><select aria-label="Cambiar ronda" onchange="idx=+this.value;render()">'+rs.map((t,i)=>'<option value="'+i+'" '+(idx==i?'selected':'')+'>Ronda '+(i+1)+'</option>').join('')+'</select></div><p>Toca el marcador para anotar o corregir el resultado.</p>'
  h+=r.games.map(([a,b,s],i)=>'<div class="match"><small>Pista 0'+(i+1)+'</small><div class="a">'+a.map(name).join('<br>')+'</div><button onclick="score('+i+')">'+(s?s.join(' – '):'＋')+'</button><div class="b">'+b.map(name).join('<br>')+'</div></div>').join('')
@@ -432,8 +455,9 @@ function panel(view,active){
 }
 function reshuffle(){cup.rounds[0]=round(shuffle(range(14)),0);save();render()}
 function score(i){
+ const labels=tournamentNames(cup.names)
  let g=cup.rounds[idx].games[i],sides=(cup.labels||defaults).map(esc)
- pop('Pista '+(i+1)+' · Ronda '+(idx+1),'<p>Elige el resultado en la columna del ganador.</p><div class="grid">'+sides.map((s,k)=>'<div class="'+(k?'b':'a')+'"><b>'+s+'</b><br>'+g[k].map(j=>esc(cup.names[j])).join(' / ')+range(7).map(n=>'<button onclick="setScore('+i+','+k+','+n+')">'+(k?n+' – 7':'7 – '+n)+'</button>').join('')+'</div>').join('')+'</div>')
+ pop('Pista '+(i+1)+' · Ronda '+(idx+1),'<p>Elige el resultado en la columna del ganador.</p><div class="grid">'+sides.map((s,k)=>'<div class="'+(k?'b':'a')+'"><b>'+s+'</b><br>'+g[k].map(j=>esc(labels[j].text)).join(' / ')+range(7).map(n=>'<button onclick="setScore('+i+','+k+','+n+')">'+(k?n+' – 7':'7 – '+n)+'</button>').join('')+'</div>').join('')+'</div>')
 }
 function setScore(i,k,n){
  cup.rounds[idx].games[i][2]=k?[n,7]:[7,n];save();modal.close();render()
