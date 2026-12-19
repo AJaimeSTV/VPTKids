@@ -1,4 +1,4 @@
-# VPTkids Teams
+# VPTKids Teams
 
 [Abre la aplicación](https://ajaimestv.github.io/VPTKids/) y pulsa Menú → Instalar aplicación. El torneo se guarda en el navegador. El menú permite exportar e importar copias. Para borrar una copa pulsa la cruz de su fila en el historial y confirma.
 
