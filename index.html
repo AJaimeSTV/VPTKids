@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VPT Kids · Copa Davis de pádel</title>
+<meta name="theme-color" content="#102e29"><link rel="manifest" href="./app.webmanifest"><link rel="icon" href="./ball.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5ef;color:#102e29;font:16px/1.45 system-ui,sans-serif;--lime:#cefa54;--ink:#102e29}
+header{background:var(--ink);color:white}main,header>div,footer{width:min(820px,94%);margin:auto}
+.row,nav,label{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header .row{padding:14px 0;border-bottom:1px solid #ffffff26}
+strong{font-size:21px;font-style:italic;letter-spacing:-1px}em{color:var(--lime)}
+button,input,textarea,select{font:inherit;border:1px solid #d5dfd9;padding:10px;border-radius:11px;background:white;color:inherit;min-width:0}
+button,summary,select{cursor:pointer;font-weight:650}button:hover,button:focus-visible{outline:2px solid #72af90}
+header button{background:#ffffff10;border-color:#ffffff30;font-size:14px}
+.hero{position:relative;overflow:hidden;padding:32px 0 42px}
+.hero svg{position:absolute;width:43%;top:0;right:-4%;height:100%}
+h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(34px,6vw,58px);letter-spacing:-.06em;line-height:1.04;font-style:italic}
+small{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:800}
+.hero small{display:block;color:var(--lime);margin-bottom:10px}
+main{position:relative;margin-top:-18px}
+section,details,dialog,nav{background:white;border:1px solid #dfe6dc;border-radius:20px;padding:clamp(14px,3vw,26px);margin-bottom:14px;box-shadow:0 5px 14px #15372805}
+p,footer{color:#51665e;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 18px;margin:18px 0}
+label{background:#f5f7f4;padding-left:9px;border-radius:10px;color:#63776d;font-size:13px;font-weight:650}
+input{width:100%;font-size:16px;color:var(--ink);font-weight:500}
+.primary,.on{background:var(--ink);color:white;border-color:transparent}
+.primary{width:100%;padding:14px;color:var(--lime);font-weight:800}
+.pill{background:var(--lime);padding:5px 10px;border-radius:24px;white-space:nowrap;font-weight:bold}
+nav{padding:6px;gap:2px}nav button{flex:1;border:0;padding:11px 2px;font-size:14px}
+dialog{margin:auto;width:min(94%,470px);color:inherit}dialog::backdrop{background:#092723aa}
+dialog button,textarea,.wide{width:100%;margin-top:8px}
+dialog .row button{width:auto;margin:0}
+footer{padding:12px 0 40px;text-align:center}
+.a{color:#00665d}.b{color:#b43e21}
+.score{display:grid;grid-template-columns:1fr auto 1fr;text-align:center;align-items:center;gap:8px;margin:8px 0 20px;font-weight:750}
+.score b{font-size:34px;letter-spacing:-1px}
+.match{border-top:1px solid #e1e9e4;padding:14px 0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;gap:6px;font-weight:650;overflow-wrap:anywhere}
+.match small{grid-column:1/-1;color:#65786f}
+.match button{background:#eef4e9;border:0;font-size:18px;min-width:78px}
+.note{background:#edf5dd;border-radius:12px;padding:12px;text-align:center;color:#28432f}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:10px 0 22px}
+th,td{text-align:right;padding:10px 4px;border-bottom:1px solid #e4e9e5}
+th{font-size:12px;color:#51665e}td:first-child,th:first-child{text-align:left;overflow-wrap:anywhere;max-width:35vw}
+td:last-child{font-weight:800;background:#effad5}details p{margin:12px 0 0}
+@media(max-width:540px){.hero svg{width:36%}.hero{padding:24px 0 30px}.grid{gap:8px}label{gap:4px;padding-left:5px}input{padding:10px 6px}h2{font-size:20px}table,.match{font-size:14px}.row button{font-size:13px}.score b{font-size:28px}}
+</style>
+<header><div class="row"><strong><em>◉</em> VPT KIDS</strong><div><button onclick="installApp()">↓ Instalar</button> <button onclick="menu()">Menú ☰</button></div></div>
+<div class="hero"><small>Pádel por equipos</small><h1>Copa Davis</h1>14 jugadores · 7 rondas
+<svg viewBox="0 0 310 180" aria-hidden="true"><g transform="rotate(-24 155 90)" stroke="#509783" fill="#18493e" stroke-width="2"><rect x="12" y="12" width="286" height="156"/><path d="M56 12v156M254 12v156M56 90H254M155 6v168" fill="none"/></g><path d="M8 152Q56 142 154 52" stroke="white" fill="none" stroke-dasharray="6 6"/><ellipse cx="198" cy="128" rx="46" ry="12" fill="#08231e" opacity=".6"/><circle cx="181" cy="63" r="44" fill="#cefa54"/><path d="M142 43Q190 56 163 103M199 23Q172 71 220 83" stroke="white" stroke-width="5" fill="none"/></svg></div></header>
+<main id="app"></main><footer><details><summary>Reglas y puntuación</summary><p>Cada partido se juega a 7. El ganador suma 3 puntos y el perdedor 0, salvo con 7–6, que reparte 2 y 1. Cada jugador recibe los puntos de su pareja.</p><p>Al completar las tres pistas, el equipo con más victorias suma 2 puntos extra solo en la clasificación por equipos. A igualdad de puntos se ordena por victorias y diferencia de tantos.</p><p>Con equipos fijos, cada jugador descansa una vez, juega con sus seis compañeros y se enfrenta a sus siete rivales.</p></details>Datos guardados en este navegador · Copias en Menú</footer>
+<dialog id="modal"></dialog><input hidden type="file" id="file" accept=".json">
+<script>
+const $=id=>document.getElementById(id), app=$('app'),modal=$('modal'),key='vptKids.copa1',sides=['Verde','Coral'],range=n=>Array.from({length:n},(_,i)=>i)
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
+let cups=JSON.parse(localStorage.getItem(key)||'[]'),cup=cups[0],idx=(cup?.rounds.length||1)-1,view=0,draft=[],promptInstall
+function save(){try{localStorage.setItem(key,JSON.stringify(cups))}catch{alert('No se pudo guardar. Exporta una copia desde el menú.')}}
+function pop(title,body){modal.innerHTML='<div class="row"><h2>'+title+'</h2><button aria-label="Cerrar" onclick="modal.close()">✕</button></div>'+body;modal.showModal()}
+function shuffle(a){for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function round(ids,i){
+ const pair=(side,a,b)=>[a,b].map(x=>ids[7*side+(x+i)%7])
+ return {ids,games:[[1,3,1,5],[2,6,2,3],[4,5,4,6]].map(([a,b,c,d])=>[pair(0,a,b),pair(1,c,d),null])}
+}
+function stats(c){
+ const row=name=>({name,w:0,l:0,p:0,d:0,bonus:0})
+ let teams=sides.map(row),players=c.names.map(row)
+ for(let r of c.rounds){
+ let wins=[0,0]
+ for(let [a,b,s] of r.games)if(s){
+ let win=+(s[1]>s[0]),close=Math.min(...s)==6
+ wins[win]++
+ ;[a,b].forEach((pair,k)=>{
+ for(let t of [teams[k],...pair.map(i=>players[i])]){
+ t[k==win?'w':'l']++;t.d+=s[k]-s[1-k];t.p+=k==win?(close?2:3):(close?1:0)
+ }})}
+ if(wins[0]+wins[1]==3){let t=teams[+(wins[1]>wins[0])];t.p+=2;t.bonus+=2}
+ }
+ return {teams,players}
+}
+function setup(mode='start'){
+ modal.close()
+ draft=mode=='start'?Array(14).fill(''):cup.rounds.at(-1).ids.map(i=>cup.names[i])
+ app.innerHTML='<section><div class="row"><h2>Jugadores</h2><span class="pill" id="count"></span></div><p>'+(mode=='edit'?'Cada sustituto ocupa el puesto y el descanso del anterior. Los resultados previos conservan su nombre.':'Escribe los nombres o pega una lista para formar dos equipos de siete.')+'</p><button onclick="pasteList()">＋ Pegar lista</button><form id="form"><div class="grid">'+range(14).map(i=>'<label>'+String(i+1).padStart(2,'0')+'<input autocomplete="off" required maxlength="36" placeholder="Jugador '+(i+1)+'" value="'+esc(draft[i])+'" oninput="draft['+i+']=this.value;count()"></label>').join('')+'</div><button class="primary">'+(mode=='edit'?'Continuar con los cambios':'Sortear equipos →')+'</button></form>'+(cup?'<button class="wide" onclick="render()">Cancelar</button>':'')+'</section>'
+ count()
+ $('form').onsubmit=e=>{
+ e.preventDefault();draft=draft.map(x=>x.trim())
+ if(draft.includes('')||new Set(draft.map(x=>x.toLowerCase())).size!=14)return alert('Introduce 14 nombres distintos. Puedes añadir una inicial.')
+ if(mode=='edit'){
+ if(draft.some((x,i)=>cup.names.includes(x)&&cup.names[cup.rounds.at(-1).ids[i]]!=x))return alert("Usa nombres nuevos para las sustituciones. Para mezclar equipos, utiliza el sorteo.")
+ let ids=draft.map(x=>{let i=cup.names.indexOf(x);return i<0?cup.names.push(x)-1:i})
+ advance(ids)
+ }else start(shuffle([...draft]))
+ }
+}
+function count(){$('count').textContent=draft.filter(x=>x.trim()).length+' / 14'}
+function pasteList(){pop('Pegar lista','<p>Separa los 14 nombres con comas o saltos de línea.</p><textarea id="list" rows="8"></textarea><button class="primary" onclick="applyList()">Rellenar nombres</button>')}
+function applyList(){
+ let a=$('list').value.split(/[,;\n]/).map(x=>x.trim()).filter(Boolean)
+ if(a.length!=14||a.some(x=>x.length>36))return alert('Necesitas 14 nombres de hasta 36 caracteres.')
+ document.querySelectorAll('#form input').forEach((el,i)=>el.value=a[i]);draft=a;count();modal.close()
+}
+function start(names){
+ cup={names,rounds:[],date:new Date().toLocaleString('es')};cups.unshift(cup);advance(range(14));show(2)
+}
+function advance(ids){
+ idx=cup.rounds.length;cup.rounds.push(round(ids,idx));save();modal.close();show(0)
+}
+function redraw(){
+ let n=cup.rounds.length,ids=cup.rounds.at(-1).ids.slice()
+ for(let done of [true,false]){
+ let places=range(14).filter(i=>(i%7<n)==done),pool=shuffle(places.map(i=>ids[i]))
+ places.forEach(i=>ids[i]=pool.pop())
+ }
+ advance(ids)
+}
+function show(v){view=v;render();window.scrollTo(0,0)}
+const rank=(a,b)=>b.p-a.p||b.w-a.w||b.d-a.d
+function table(rows,team=false){
+ return '<table><tr><th>'+(team?'Equipo':'Jugador')+'</th><th>PJ</th><th>PG</th><th>PP</th><th>Dif.</th>'+(team?'<th>Extra</th>':'')+'<th>Pts</th></tr>'+[...rows].sort(rank).map((t,i)=>'<tr><td>'+(i+1)+'. '+esc(t.name)+'</td><td>'+(t.w+t.l)+'</td><td>'+t.w+'</td><td>'+t.l+'</td><td>'+t.d+'</td>'+(team?'<td>'+t.bonus+'</td>':'')+'<td>'+t.p+'</td></tr>').join('')+'</table>'
+}
+function render(){
+ if(!cup)return setup()
+ let {teams,players}=stats(cup),rs=cup.rounds,r=rs[idx],name=i=>esc(cup.names[i]),done=r.games.every(g=>g[2]),last=idx==rs.length-1
+ let final=rs.length==7&&rs.every(t=>t.games.every(g=>g[2]))
+ let h='<nav>'+['Partidos','Clasificación','Equipos'].map((x,i)=>'<button class="'+(view==i?'on':'')+'" onclick="show('+i+')">'+x+'</button>').join('')+'</nav><section><div class="score"><div class="a">Verde</div><b>'+teams[0].p+' – '+teams[1].p+'</b><div class="b">Coral</div></div>'
+ if(final)h+='<p class="note"><b>Campeón de la copa · '+[...teams].sort(rank)[0].name+'</b></p>'
+ if(view==1)h+='<h2>Equipos</h2>'+table(teams,true)+'<h2>Individual</h2>'+table(players)+'<p>PJ jugados · PG ganados · PP perdidos · Dif. tantos a favor menos tantos en contra · Extra incluido en Pts</p>'
+ else if(view==2){
+ let ids=rs.at(-1).ids
+ h+='<h2>Equipos de la ronda '+rs.length+'</h2><div class="grid">'+sides.map((s,k)=>'<div class="'+(k?'b':'a')+'"><h3>'+s+'</h3>'+ids.slice(k*7,k*7+7).map(i=>'<div style="overflow-wrap:anywhere;padding:6px">'+name(i)+'</div>').join('')+'</div>').join('')+'</div><button class="primary" onclick="idx=cup.rounds.length-1;show(0)">Ver partidos →</button>'
+ if(rs.length==1&&!r.games.some(g=>g[2]))h+='<button class="wide" onclick="reshuffle()">Volver a sortear</button>'
+ }else{
+ h+='<div class="row"><h2>Ronda '+(idx+1)+' de 7</h2><select aria-label="Cambiar ronda" onchange="idx=+this.value;render()">'+rs.map((t,i)=>'<option value="'+i+'" '+(idx==i?'selected':'')+'>Ronda '+(i+1)+'</option>').join('')+'</select></div><p>Toca el marcador para anotar o corregir el resultado.</p>'
+ h+=r.games.map(([a,b,s],i)=>'<div class="match"><small>Pista 0'+(i+1)+'</small><div class="a">'+a.map(name).join('<br>')+'</div><button onclick="score('+i+')">'+(s?s.join(' – '):'＋')+'</button><div class="b">'+b.map(name).join('<br>')+'</div></div>').join('')
+ h+='<p class="note">Descansan <b>'+name(r.ids[idx])+' y '+name(r.ids[idx+7])+'</b></p>'
+ if(done){
+ let w=r.games.filter(g=>g[2][0]==7).length
+ h+='<p>Victorias · Verde '+w+' – '+(3-w)+' Coral · <b>+2 para '+sides[+(w<2)]+'</b></p>'
+ if(last)h+='<button class="primary" onclick="next()">'+(final?'Nueva copa':'Preparar ronda '+(idx+2))+' →</button>'
+ }
+ if(!last)h+='<button class="wide" onclick="idx++;render()">Ronda siguiente →</button>'
+ }
+ app.innerHTML=h+'</section>'
+}
+function reshuffle(){cup.rounds[0]=round(shuffle(range(14)),0);save();render()}
+function score(i){
+ let g=cup.rounds[idx].games[i]
+ pop('Pista '+(i+1)+' · Ronda '+(idx+1),'<p>Elige el resultado en la columna del ganador.</p><div class="grid">'+sides.map((s,k)=>'<div class="'+(k?'b':'a')+'"><b>'+s+'</b><br>'+g[k].map(j=>esc(cup.names[j])).join(' / ')+range(7).map(n=>'<button onclick="setScore('+i+','+k+','+n+')">'+(k?n+' – 7':'7 – '+n)+'</button>').join('')+'</div>').join('')+'</div>')
+}
+function setScore(i,k,n){
+ cup.rounds[idx].games[i][2]=k?[n,7]:[7,n];save();modal.close();render()
+}
+function next(){
+ let end=cup.rounds.length==7
+ pop(end?'Nueva copa':'Ronda '+(cup.rounds.length+1),'<p>'+(end?'La copa actual quedará en el historial. La nueva empieza a cero.':'Se conservan los puntos. Si cambias los equipos pueden repetirse parejas y rivales.')+'</p><button class="primary" onclick="same()">Mantener equipos</button><button onclick="'+(end?'fresh()':'redraw()')+'">Sortear de nuevo</button><button onclick="setup(\''+(end?'new':'edit')+'\')">Editar jugadores</button>')
+}
+function same(){let ids=cup.rounds.at(-1).ids;if(cup.rounds.length==7)start(ids.map(i=>cup.names[i]));else advance(ids)}
+function fresh(){start(shuffle(cup.rounds.at(-1).ids.map(i=>cup.names[i])))}
+function menu(){
+ pop('Gestión','<p>Los datos se guardan en este navegador. Exporta una copia para trasladarlos a otro dispositivo.</p>'+(cup?'<button onclick="backup()">Exportar copia</button><button onclick="setup(\'new\')">Nueva copa y guardar actual</button>':'')+'<button onclick="$(\'file\').click()">Importar copia</button><h3 style="margin-top:20px">Historial</h3>'+cups.map((c,i)=>'<button onclick="resume('+i+')">'+esc(c.date)+' · '+stats(c).teams.map(t=>t.p).join(' – ')+(i?'':' · Actual')+'</button>').join(''))
+}
+function resume(i){cups.unshift(cups.splice(i,1)[0]);cup=cups[0];idx=cup.rounds.length-1;modal.close();save();show(0)}
+function backup(){
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(cups)],{type:'application/json'}));a.download='VPTKids-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+$('file').onchange=async e=>{
+ try{
+ let data=JSON.parse(await e.target.files[0].text())
+ if(!Array.isArray(data)||!data.length)throw Error()
+ for(let c of data){
+ if(!Array.isArray(c.names)||!c.names.every(x=>typeof x=='string')||!Array.isArray(c.rounds)||!c.rounds.length||c.rounds.length>7)throw Error()
+ c.rounds=c.rounds.map((r,i)=>{
+ if(!Array.isArray(r.ids)||r.ids.length!=14||new Set(r.ids).size!=14||!r.ids.every(j=>Number.isInteger(j)&&c.names[j]))throw Error()
+ let t=round(r.ids,i)
+ t.games.forEach((g,j)=>{let s=r.games[j][2];if(s!==null&&!(Array.isArray(s)&&s.length==2&&s.every(Number.isInteger)&&Math.max(...s)==7&&Math.min(...s)>=0&&Math.min(...s)<7))throw Error();g[2]=s})
+ return t})
+ }
+ cups=data.concat(cups);resume(0)
+ }catch{alert('Copia no válida. Selecciona un archivo exportado por VPT Kids.')}
+ e.target.value=''
+}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptInstall=e})
+function installApp(){
+ if(promptInstall){promptInstall.prompt();promptInstall=null;return}
+ pop('Instalar VPT Kids','<p>En iPhone o iPad, abre la web en Safari y pulsa Compartir → Añadir a pantalla de inicio.</p><p>En Android o en el ordenador, abre el menú de Chrome y elige Instalar aplicación o Añadir a pantalla de inicio.</p><p>Instala antes de empezar o exporta los datos si cambias de navegador.</p>')
+}
+if('serviceWorker' in navigator&&location.protocol=='https:')navigator.serviceWorker.register('./sw.js')
+render()
+</script></html>
