@@ -433,6 +433,10 @@ function render(){
  const buttons=['Partidos','Clasificación'].map((x,i)=>'<button aria-pressed="'+(view===i)+'" class="'+(view===i?'on':'')+'" onclick="switchTab('+i+')">'+x+'</button>').join('')
  app.innerHTML='<nav>'+buttons+'</nav><div class="viewport"><div class="track" style="transform:'+position(view)+'">'+panel(0,view)+panel(1,view)+'</div></div>'
 }
+function conjunction(nextName){
+ const word=nextName.trimStart().normalize('NFC')
+ return /^h?(?:í|i(?![aeiouáéíóú]))/iu.test(word)?' e ':' y '
+}
 function panel(view,active){
  const labels=tournamentNames(cup.names)
  let {teams,players}=stats(cup),rs=cup.rounds,r=rs[idx],name=i=>esc(labels[i].text),done=r.games.every(g=>g[2]),last=idx==rs.length-1
@@ -444,7 +448,7 @@ function panel(view,active){
  else{
  h+='<div class="row"><h2>Ronda '+(idx+1)+' de 7</h2><select aria-label="Cambiar ronda" onchange="idx=+this.value;render()">'+rs.map((t,i)=>'<option value="'+i+'" '+(idx==i?'selected':'')+'>Ronda '+(i+1)+'</option>').join('')+'</select></div><p>Toca el marcador para anotar o corregir el resultado.</p>'
  h+=r.games.map(([a,b,s],i)=>'<div class="match"><small>Pista 0'+(i+1)+'</small><div class="a">'+a.map(name).join('<br>')+'</div><button onclick="score('+i+')">'+(s?s.join(' – '):'＋')+'</button><div class="b">'+b.map(name).join('<br>')+'</div></div>').join('')
- h+='<p class="note">Descansan <b>'+name(r.ids[idx])+' y '+name(r.ids[idx+7])+'</b></p>'
+ h+='<p class="note">Descansan <b>'+name(r.ids[idx])+conjunction(labels[r.ids[idx+7]].text)+name(r.ids[idx+7])+'</b></p>'
  if(done){
  let pts=[0,1].map(k=>r.games.reduce((a,g)=>a+g[2][k],0))
  h+='<p>Ronda '+(idx+1)+' · '+sides[0]+' '+pts[0]+' – '+pts[1]+' '+sides[1]+'</p>'
