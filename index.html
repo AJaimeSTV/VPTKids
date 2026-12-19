@@ -55,14 +55,17 @@ article{min-width:0;padding:0 12px 12px;border:1px solid #ddd;border-radius:14px
 article h3{margin:0 -12px 10px;background:#111;color:white;padding:13px;font-size:19px}
 article:first-child h3{background:#d30734}
 article h3 b{white-space:nowrap}
-article table{table-layout:fixed;margin:0;font-size:15px}
+article table{table-layout:fixed;margin:0;font-size:17px;font-weight:550}
+article th{font-size:14px}
+article th:last-child{width:15%}
+article td:last-child{font-size:18px}
 article th,article td{padding:9px 2px;text-align:center}
-article :is(th,td):first-child{width:53%;text-align:left}
+article :is(th,td):first-child{width:52%;text-align:left}
 article td:last-child{background:#f4f4f4}
 article:first-child td:last-child{background:#fff0f3}
 article .totals td{background:#eee;font-weight:800;border-bottom:2px solid #ccc}
 article:first-child .totals td{background:#ffe5ec;border-color:#ffc1cd}
-.player{display:flex;align-items:center;gap:6px;line-height:1.12}
+.player{display:flex;align-items:center;gap:10px;line-height:1.12}
 .player b{font-size:21px;min-width:1.55em;letter-spacing:-.05em}
 article:first-child .player b{color:#c60631}
 .person{min-width:0;font-size:17px;font-weight:650}
@@ -79,19 +82,26 @@ dialog .grid{overflow-wrap:anywhere}
 section.ranking{padding:10px 4px}
 .dual{gap:4px}article{padding:0 3px 4px;border-radius:9px}
 article h3{font-size:16px;margin:0 -3px 5px;padding:7px}
-article th,article td{padding:8px 0;font-size:12px}
-article th{font-size:10px}
-article :is(th,td):first-child{width:54%}
-.player{gap:2px}.player b{font-size:16px}
-.person{font-size:14px}
+article table{--size:clamp(14px,3.8vw,17px);font-size:var(--size)}
+article th,article td{padding:10px 0;font-size:var(--size)}
+article th{font-size:clamp(11px,3vw,14px)}
+article td:last-child{font-size:var(--size)}
+article th:last-child{width:2.55em}
+article :is(th,td):first-child{width:auto}
+article th:nth-child(n+2):nth-child(-n+4){width:1.55em}
+.player{gap:7px}.player b{font-size:calc(var(--size) + 2px);min-width:1.48em}
+.person{font-size:var(--size)}
 .ranking>p{padding:6px}
 }
 @media(max-width:480px){
 main:has(.ranking){width:99%}
-article th,article td{font-size:11px;letter-spacing:-.4px}
+article td{letter-spacing:-.3px}
+.player{gap:6px}
+}
+@media(max-width:360px){
+article table{--size:13px}
 article th{font-size:10px}
-article td:last-child{font-size:12px}
-.player b{min-width:1.4em}
+.player{gap:5px}
 }
 </style>
 <header><div class="row"><div><button onclick="menu()">Menú ☰</button></div></div>
@@ -144,7 +154,7 @@ function applyList(){
  document.querySelectorAll('#form input').forEach((el,i)=>el.value=a[i]);draft=a;count();modal.close()
 }
 function start(names,labels=cup?.labels||defaults){
- cup={names,labels:[...labels],rounds:[],date:new Date().toLocaleString('es')};cups.unshift(cup);advance(range(14));show(2)
+ cup={names,labels:[...labels],rounds:[],date:new Date().toLocaleString('es')};cups.unshift(cup);advance(range(14));show(1)
 }
 function advance(ids){
  idx=cup.rounds.length;cup.rounds.push(round(ids,idx));save();modal.close();show(0)
@@ -182,14 +192,10 @@ function render(){
  let {teams,players}=stats(cup),rs=cup.rounds,r=rs[idx],name=i=>esc(cup.names[i]),done=r.games.every(g=>g[2]),last=idx==rs.length-1
  let final=rs.length==7&&rs.every(t=>t.games.every(g=>g[2]))
  let sides=(cup.labels||defaults).map(esc)
- let h='<nav>'+['Partidos','Clasificación','Equipos'].map((x,i)=>'<button class="'+(view==i?'on':'')+'" onclick="show('+i+')">'+x+'</button>').join('')+'</nav><section class="'+(view==1?'ranking':'')+'"><div class="score"><div class="a">'+(view==0?teamTitle(sides[0],0):sides[0])+'</div><b>'+teams[0].p+' – '+teams[1].p+'</b><div class="b">'+(view==0?teamTitle(sides[1],1):sides[1])+'</div></div>'
+ let h='<nav>'+['Partidos','Clasificación'].map((x,i)=>'<button class="'+(view==i?'on':'')+'" onclick="show('+i+')">'+x+'</button>').join('')+'</nav><section class="'+(view==1?'ranking':'')+'"><div class="score"><div class="a">'+(view==0?teamTitle(sides[0],0):sides[0])+'</div><b>'+teams[0].p+' – '+teams[1].p+'</b><div class="b">'+(view==0?teamTitle(sides[1],1):sides[1])+'</div></div>'
  if(final)h+='<p class="note"><b>'+(rank(...teams)==0?'Empate final':'Campeón de la copa · '+esc([...teams].sort(rank)[0].name))+'</b></p>'
  if(view==1)h+=standings(teams,players,rs.at(-1).ids)
- else if(view==2){
- let ids=rs.at(-1).ids
- h+='<h2>Equipos de la ronda '+rs.length+'</h2><div class="grid">'+sides.map((s,k)=>'<div class="'+(k?'b':'a')+'"><h3>'+teamTitle(s,k)+'</h3>'+ids.slice(k*7,k*7+7).map(i=>'<div style="overflow-wrap:anywhere;padding:6px">'+name(i)+'</div>').join('')+'</div>').join('')+'</div>'
- if(rs.length==1&&!r.games.some(g=>g[2]))h+='<button class="wide" onclick="reshuffle()">Volver a sortear</button>'
- }else{
+ else{
  h+='<div class="row"><h2>Ronda '+(idx+1)+' de 7</h2><select aria-label="Cambiar ronda" onchange="idx=+this.value;render()">'+rs.map((t,i)=>'<option value="'+i+'" '+(idx==i?'selected':'')+'>Ronda '+(i+1)+'</option>').join('')+'</select></div><p>Toca el marcador para anotar o corregir el resultado.</p>'
  h+=r.games.map(([a,b,s],i)=>'<div class="match"><small>Pista 0'+(i+1)+'</small><div class="a">'+a.map(name).join('<br>')+'</div><button onclick="score('+i+')">'+(s?s.join(' – '):'＋')+'</button><div class="b">'+b.map(name).join('<br>')+'</div></div>').join('')
  h+='<p class="note">Descansan <b>'+name(r.ids[idx])+' y '+name(r.ids[idx+7])+'</b></p>'
@@ -200,6 +206,7 @@ function render(){
  }
  if(!last)h+='<button class="wide" onclick="idx++;render()">Ronda siguiente →</button>'
  }
+ if(rs.length==1&&!r.games.some(g=>g[2]))h+='<button class="wide" onclick="reshuffle()">Volver a sortear</button>'
  app.innerHTML=h+'</section>'
 }
 function reshuffle(){cup.rounds[0]=round(shuffle(range(14)),0);save();render()}
