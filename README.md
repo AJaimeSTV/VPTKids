@@ -14,4 +14,4 @@ Cada equipo suma sus tantos de las tres pistas (0–21 por ronda). Cada jugador 
 
 Al acabar el partido 21 puedes consultar la clasificación final o empezar otra copa manteniendo equipos, sorteando o editando los jugadores.
 
-Escudo e icono procedentes del [Stadium Venecia](https://www.stadiumvenecia.com/).
+El encabezado conserva el escudo del [Stadium Venecia](https://www.stadiumvenecia.com/).
