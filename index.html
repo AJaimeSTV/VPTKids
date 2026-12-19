@@ -124,7 +124,8 @@ nav button{transition:background-color .2s,color .2s}
 .track>section:nth-child(2){position:relative;left:calc(100% + 12px)}
 .track>section:nth-child(2)[inert]{position:absolute}
 .track.drag{transition:none;will-change:transform}
-main:has(nav){user-select:none;-webkit-user-select:none}
+*{-webkit-user-select:none;user-select:none}
+input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:text}
 .track>section:first-child[inert]{left:0}
 @media(prefers-reduced-motion:reduce){.track,.viewport,nav button{transition:none}}
 #playerForm{margin:14px 0 8px}
