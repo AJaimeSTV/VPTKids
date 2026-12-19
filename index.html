@@ -20,6 +20,9 @@ main{position:relative;margin-top:-18px}
 section,details,dialog,nav{background:white;border:1px solid #dedede;border-radius:20px;padding:clamp(14px,3vw,26px);margin-bottom:14px;box-shadow:0 5px 14px #00000008}
 p,footer{color:#56565c;font-size:14px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 18px;margin:18px 0}
+#form label{min-width:0}
+#form .player-number{flex:none;white-space:nowrap;overflow-wrap:normal;font-variant-numeric:tabular-nums}
+#form input{flex:1 1 0;min-width:0}
 label{background:#f7f7f8;padding-left:9px;border-radius:10px;color:#555555;font-size:13px;font-weight:650}
 input{width:100%;font-size:16px;color:var(--ink);font-weight:500}
 .primary,.on{background:var(--ink);color:white;border-color:transparent}
@@ -153,7 +156,7 @@ function stats(c){
 function setup(mode='start'){
  modal.close()
  draft=mode=='start'?Array(14).fill(''):cup.rounds.at(-1).ids.map(i=>cup.names[i])
- app.innerHTML='<section><div class="row"><h2>Jugadores</h2><span class="pill" id="count"></span></div><p>'+('Escribe los nombres o pega una lista para formar dos equipos de siete.')+'</p><button onclick="pasteList()">＋ Pegar lista</button><form id="form"><div class="grid">'+range(14).map(i=>'<label>'+String(i+1).padStart(2,'0')+'<input autocomplete="off" required maxlength="36" placeholder="Jugador '+(i+1)+'" value="'+esc(draft[i])+'" oninput="draft['+i+']=this.value;count()"></label>').join('')+'</div><button class="primary">'+'Sortear equipos →'+'</button></form>'+(cup?'<button class="wide" onclick="render()">Cancelar</button>':'')+'</section>'
+ app.innerHTML='<section><div class="row"><h2>Jugadores</h2><span class="pill" id="count"></span></div><p>'+('Escribe los nombres o pega una lista para formar dos equipos de siete.')+'</p><button onclick="pasteList()">＋ Pegar lista</button><form id="form"><div class="grid">'+range(14).map(i=>'<label><span class="player-number">'+String(i+1).padStart(2,'0')+'</span><input autocomplete="off" required maxlength="36" placeholder="Jugador '+(i+1)+'" value="'+esc(draft[i])+'" oninput="draft['+i+']=this.value;count()"></label>').join('')+'</div><button class="primary">'+'Sortear equipos →'+'</button></form>'+(cup?'<button class="wide" onclick="render()">Cancelar</button>':'')+'</section>'
  count()
  $('form').onsubmit=e=>{
  e.preventDefault();draft=draft.map(x=>x.trim())
