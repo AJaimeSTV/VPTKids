@@ -15,3 +15,11 @@ Cada equipo suma sus tantos de las tres pistas (0–21 por ronda). Cada jugador 
 Al acabar el partido 21 puedes consultar la clasificación final o empezar otra copa manteniendo equipos, sorteando o editando los jugadores.
 
 El encabezado conserva el escudo del [Stadium Venecia](https://www.stadiumvenecia.com/).
+
+## Torneos y descansos
+
+Asigna un nombre al crear el torneo. Menú → Crear nuevo torneo conserva el anterior, incluso si hay una ronda a medias. En Historial, selecciona Retomar torneo para seguir jugando o Ver clasificación para consultar uno cerrado.
+
+Menú → Finalizar torneo solo está disponible con las tres pistas anotadas en cada ronda iniciada. El cierre es definitivo. Gana el equipo con más puntos, seguido de victorias y diferencia de tantos. En empate total, la moneda decide automáticamente. La cara VPTKids corresponde al primer equipo y el escudo al segundo. Menú → Lanzar moneda funciona de forma independiente y no altera los torneos.
+
+En un cierre anticipado, quien haya descansado suma su media individual de puntos como un partido adicional. Cuenta como victoria si lleva tantas victorias como derrotas o más. En otro caso cuenta como derrota. Si todavía no ha jugado, suma cero puntos y una victoria. El ajuste no afecta al equipo ni a la diferencia de tantos. La clasificación usa la media sin redondear y muestra hasta dos decimales.
