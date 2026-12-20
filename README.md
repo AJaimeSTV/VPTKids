@@ -18,6 +18,10 @@ De 4 a 20 jugadores. Clasificación única por diferencia de puntos, victorias y
 
 Todos juegan y descansan el mismo número de veces al completar el calendario. Todos forman pareja con todos. Con 6, 10, 14 o 18 jugadores cada uno repite con un compañero. Con 7, 11, 15 o 19 repite con dos distintos. En los demás casos no se repiten parejas. Con todas las pistas posibles, hay un descanso por persona para 5, 8, 9, 12, 13, 16, 17 y 20 jugadores. Con cuatro no hay descansos. Con menos pistas o las demás cantidades, se reparten los descansos según el calendario. Todos se enfrentan a cada rival entre una y tres veces.
 
+## Partidos
+
+Los dos formatos muestran todas las rondas desde el principio. Desplázate por la lista o pulsa «Ir a la primera pendiente». Toca un marcador para anotar o corregir un resultado en cualquier orden. El torneo termina automáticamente cuando se completan todos los partidos. Para cerrar antes de tiempo debe haber al menos una ronda completa y ninguna a medias. Las rondas sin empezar se excluyen del resultado final.
+
 ## Historial
 
 Menú → Crear nuevo torneo conserva el anterior, incluso si hay una ronda a medias. En Historial puedes retomar torneos o consultar su clasificación final. La cruz permite borrar una copa sin eliminar jugadores. Los torneos antiguos conservan su calendario.

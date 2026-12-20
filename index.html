@@ -234,6 +234,46 @@ button:disabled:hover{outline:none}
 #newPlayer{position:relative;display:grid;place-items:center;width:27px;height:27px;border:0;border-radius:50%;background:#cd0022;color:#fff;font-size:20px;line-height:1;padding:0}
 #newPlayer::after{content:"";position:absolute;inset:-7px}
 #courtSelect + .row{margin-bottom:12px}
+nav{position:sticky;top:0;z-index:5}
+.jump{position:sticky;top:58px;background:white;padding:6px 0;z-index:2}
+.jump button{width:100%;border:0;background:#c60631;color:white;font-size:15px;font-weight:700;padding:10px}
+.roundBlock{scroll-margin-top:120px;padding:14px 0 8px}
+.roundBlock+.roundBlock{border-top:4px solid #eee;margin-top:8px;padding-top:22px}
+.roundBlock h2{margin:0;font-size:clamp(18px,4.7vw,22px)}
+.roundBlock>.row{margin-bottom:12px}
+.progress{padding:4px 10px;border-radius:20px;background:#eee;font-size:13px;font-weight:700;white-space:nowrap}
+.progress.done{background:#171717;color:white}
+.roundScore{font-size:16px;font-weight:700;text-align:center;color:#181818;overflow-wrap:anywhere}
+.ranking th,.ranking td:not(:first-child),.ranking .person span{white-space:nowrap}
+.ranking table{--text:19px;--pad:7px;--head:15px;--rank:23px}
+.ranking :is(td,th){padding:var(--pad) 3px;line-height:1.17}
+.ranking th{font-size:var(--head)}
+.ranking td{font-size:var(--text)}
+.ranking .player{min-height:calc(var(--text)*2.1);gap:7px}
+.ranking .player b{font-size:var(--rank);min-width:1.35em}
+.ranking .person{font-size:var(--text);flex:1}
+.ranking .person span{line-height:1.04}
+.ranking .person span+span{margin-top:1px}
+.ranking article h3{font-size:21px;padding:11px 13px}
+.ranking .american table{--pad:10px;--rank:24px}
+.ranking>p{font-size:15px;line-height:1.45}
+@media(max-width:700px){
+ .ranking article table{--text:calc(var(--size) + 1.5px);--rank:calc(var(--size) + 4px);--head:clamp(12px,3.35vw,15px);--pad:9px}
+ .ranking article h3{font-size:18px;padding:5px 8px}
+ .ranking article :is(td,th){padding-inline:2px}
+ .ranking article :is(th,td):first-child{padding-left:3px}
+ .ranking article th:nth-child(n+3){width:calc(var(--size)*1.8)}
+ .ranking .player{gap:5px}
+ .ranking .player b{min-width:1.29em}
+ .ranking .dual td.record{font-size:calc(var(--size) + .5px)}
+ .ranking .dual tr.totals td{font-size:var(--size)}
+ .ranking .dual article{padding-inline:4px}
+}
+@media(max-width:540px){
+ .ranking .american table{--text:16px;--head:13px;--rank:20px;--pad:9px}
+ .ranking .american :is(th,td){padding-inline:3px}
+ .ranking .american :is(th,td):first-child{padding-left:5px}
+}
 </style>
 <header><div class="row"><div><button onclick="menu()">Menú ☰</button></div></div>
 <div class="hero"><div><span id="formatTag"></span><h1 id="cupTitle">VPTKids</h1><div id="brandSubtitle" hidden class="subtitle">VPTKids Teams</div></div><img width="112" height="112" alt="Stadium Venecia" src="data:image/png;base64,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"></div></header>
@@ -268,7 +308,7 @@ function readData(){
  return {version:2,players,cups:old}
 }
 let {players:roster,cups}=readData()
-let cup=cups[0],idx=(cup?.rounds.length||1)-1,view=cup?.finished?1:0,draft=[],promptInstall
+let cup=cups[0],idx=0,view=cup?.finished?1:0,draft=[],promptInstall
 const snapshot=()=>JSON.stringify({version:2,players:roster,cups})
 function save(){try{localStorage.setItem(dbKey,snapshot())}catch{alert('No se pudo guardar. Exporta una copia desde el menú.')}}
 if(cups.length&&!localStorage.getItem(dbKey))save()
@@ -320,9 +360,25 @@ function resting(r){
  const active=new Set(r.games.flatMap(([a,b])=>a.concat(b)))
  return r.ids.filter(id=>!active.has(id))
 }
-function complete(c){return c.rounds.length>0&&c.rounds.every(r=>r.games.every(g=>g[2]))}
+const started=r=>r.games.some(g=>g[2])
+const roundDone=r=>r.games.every(g=>g[2])
+const completedCount=c=>c.rounds.filter(roundDone).length
+const canFinish=c=>c.rounds.some(roundDone)&&c.rounds.every(r=>!started(r)||roundDone(r))
+const complete=c=>completedCount(c)===totalRounds(c)
+function fillRounds(c,ids=c.rounds.at(-1)?.ids){
+ if(c.finished)return
+ while(c.rounds.length<totalRounds(c))c.rounds.push(buildRound(c,c.rounds.length,ids))
+}
+function firstPending(){
+ const index=cup.rounds.findIndex(r=>!roundDone(r))
+ return index<0?null:index
+}
+function jumpPending(){
+ const i=firstPending()
+ if(i!==null)$('round-'+i).scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+}
 function points(value){return value.toLocaleString('es-ES',{maximumFractionDigits:2})}
-function stats(c,adjust=c.finished&&c.rounds.length<totalRounds(c)){
+function stats(c,adjust=c.finished&&!complete(c)){
  const row=name=>({name,w:0,l:0,draws:0,p:0,d:0,against:0})
  let teams=(c.labels||defaults).map(row),players=c.names.map(row)
  for(let r of c.rounds){
@@ -336,7 +392,7 @@ function stats(c,adjust=c.finished&&c.rounds.length<totalRounds(c)){
  }})}
 
  }
- if(adjust&&!isA(c)&&complete(c)){
+ if(adjust&&!isA(c)&&canFinish(c)){
   const ids=c.rounds.at(-1).ids,cut=Math.floor(ids.length/2)
   for(const group of [ids.slice(0,cut),ids.slice(cut)]){
    const max=Math.max(...group.map(i=>players[i].w+players[i].l+players[i].draws))
@@ -438,9 +494,9 @@ function toggleCourt(n){
  chosenCourts=chosenCourts.includes(n)?chosenCourts.filter(x=>x!==n):[...chosenCourts,n].sort((a,b)=>a-b)
  refreshSetup()
 }
-function courtNumber(i){
+function courtNumber(i,roundIndex=idx){
  if(!cup.courtIds)return i+1
- const offset=cup.courtIds.length>Math.floor(cup.names.length/4)?cup.schedule.slice(0,idx).reduce((a,r)=>a+r.length,0):0
+ const offset=cup.courtIds.length>Math.floor(cup.names.length/4)?cup.schedule.slice(0,roundIndex).reduce((a,r)=>a+r.length,0):0
  return cup.courtIds[(offset+i)%cup.courtIds.length]
 }
 function updateHeader(c){
@@ -504,31 +560,25 @@ function start(names,labels=defaults,title='Torneo '+(cups.length+1),mode='teams
  const courts=Math.min(available,Math.floor(names.length/4))
  const schedule=template(mode,names.length,courts)
  cup={title,mode,courts:available,courtIds:courtIds?[...courtIds]:undefined,schedule,names,labels:[...labels],rounds:[],date:new Date().toLocaleString('es')}
- linkCup(cup,roster);cups.unshift(cup);advance(range(names.length));show(isA(cup)?0:1)
+ linkCup(cup,roster);cups.unshift(cup);idx=0;fillRounds(cup,range(names.length));save();modal.close();show(isA(cup)?0:1)
 }
-function advance(ids){
- idx=cup.rounds.length;cup.rounds.push(buildRound(cup,idx,ids));save();modal.close();show(0)
-}
+
 let gesture=null
 function position(i){return i?'translate3d(calc(-100% - 12px),0,0)':'translate3d(0,0,0)'}
 function switchTab(i){
  const track=app.querySelector('.track')
  if(!track)return
- const box=track.parentElement
  gesture=null
  track.classList.remove('drag')
  if(i!==view){
-  box.style.height=box.offsetHeight+'px'
-  void box.offsetHeight
+  const top=app.getBoundingClientRect().top
+  if(top<0)window.scrollBy(0,top)
   view=i
   Array.from(track.children).forEach((el,k)=>el.inert=k!==i)
   app.querySelectorAll('nav button').forEach((el,k)=>{
    el.classList.toggle('on',i===k)
    el.setAttribute('aria-pressed',String(i===k))
   })
-  box.style.height=track.children[i].offsetHeight+'px'
-  clearTimeout(box.release)
-  box.release=setTimeout(()=>box.style.height='',330)
  }
  track.style.transform=position(i)
 }
@@ -636,12 +686,32 @@ function standings(teams,players,ids){
  return '<article><h3>'+teamTitle(esc(t.name),k)+'</h3><table><thead><tr><th>Puesto</th>'+statHeaders+'</tr></thead><tbody><tr class="totals"><td>Equipo</td>'+cells(t)+'</tr>'+roster.map(p=>'<tr><td><div class="player"><b>'+(sorted.findIndex(q=>rank(q,p)==0)+1)+'º</b>'+playerName(p.label)+'</div></td>'+cells(p)+'</tr>').join('')+'</tbody></table></article>'
  }).join('')+'</div><p>Puesto global entre los '+ids.length+' jugadores · '+statLegend+'</p>'+breakdown(players)
 }
+function fitStandings(){
+ const items=[...document.querySelectorAll('.ranking .person span,.ranking th,.ranking td:not(:first-child)')]
+ for(const el of items){el.style.fontSize='';el.style.whiteSpace=''}
+ const sizes=items.map(el=>{
+  const style=getComputedStyle(el)
+  const width=el.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight)
+  const range=document.createRange()
+  range.selectNodeContents(el)
+  const needed=range.getBoundingClientRect().width
+  if(width>0&&needed>width)return Math.floor(parseFloat(style.fontSize)*width/needed*10)/10
+ })
+ sizes.forEach((size,i)=>{
+  if(size===undefined)return
+  items[i].style.fontSize=Math.max(10,size)+'px'
+  if(size<10)items[i].style.whiteSpace='normal'
+ })
+}
+window.addEventListener('resize',fitStandings)
 function render(){
  gesture=null
  if(!cup)return setup()
+ fillRounds(cup)
  updateHeader({mode:cup.mode,title:titleOf(cup)})
  const buttons=['Partidos','Clasificación'].map((x,i)=>'<button aria-pressed="'+(view===i)+'" class="'+(view===i?'on':'')+'" onclick="switchTab('+i+')">'+x+'</button>').join('')
  app.innerHTML='<nav>'+buttons+'</nav><div class="viewport"><div class="track" style="transform:'+position(view)+'">'+panel(0,view)+panel(1,view)+'</div></div>'
+ fitStandings()
 }
 function conjunction(nextName){
  const word=nextName.trimStart().normalize('NFC')
@@ -677,35 +747,47 @@ function americanTable(players,labels){
 function panel(view,active){
  const am=isA(cup),total=totalRounds(cup)
  const labels=tournamentNames(cup.names)
- let {teams,players}=stats(cup),rs=cup.rounds,r=rs[idx],name=i=>esc(labels[i].text),done=r.games.every(g=>g[2]),last=idx==rs.length-1
+ const {teams,players}=stats(cup),rs=cup.rounds,name=i=>esc(labels[i].text)
  let final=!!cup.finished
  let sides=(cup.labels||defaults).map(esc)
  let h='<section '+(view===active?'':'inert ')+'class="'+(view==1?'ranking':'')+'">';if(!am)h+='<div class="score"><div class="a">'+(view==0?teamTitle(sides[0],0):sides[0])+'</div><b>'+teams[0].p+' – '+teams[1].p+'</b><div class="b">'+(view==0?teamTitle(sides[1],1):sides[1])+'</div></div>'
- if(final)h+='<div class="note finalResult"><b>'+esc(champion(cup,teams))+'</b>Finalizado · '+rs.length+' de '+total+' rondas'+method(cup)+'</div>'
- else if(rs.length===total&&complete(cup))h+='<button class="primary" onclick="confirmFinish()">Finalizar torneo</button>'
+ if(final)h+='<div class="note finalResult"><b>'+esc(champion(cup,teams))+'</b>Finalizado · '+completedCount(cup)+' de '+total+' rondas'+method(cup)+'</div>'
+ else if(complete(cup))h+='<button class="primary" onclick="confirmFinish()">Finalizar torneo</button>'
  if(view==1)h+=am?americanTable(players,labels):standings(teams,players.map((p,i)=>({...p,label:labels[i]})),rs.at(-1).ids)
  else{
- h+='<div class="row"><h2>Ronda '+(idx+1)+' de '+total+'</h2><select aria-label="Cambiar ronda" onchange="idx=+this.value;render()">'+rs.map((t,i)=>'<option value="'+i+'" '+(idx==i?'selected':'')+'>Ronda '+(i+1)+'</option>').join('')+'</select></div>'+(final?'':'<p>Toca el marcador para anotar o corregir el resultado.</p>')
- h+=r.games.map(([a,b,s],i)=>'<div class="match"><small>Pista 0'+courtNumber(i)+'</small><div class="a">'+a.map(name).join('<br>')+'</div><button '+(final?'disabled style="opacity:1"':'onclick="score('+i+')"')+'>'+(s?s.join(' – '):'＋')+'</button><div class="b">'+b.map(name).join('<br>')+'</div></div>').join('')
- const off=resting(r)
- if(off.length){
-  const lastId=off.at(-1)
-  h+='<p class="note">'+(off.length===1?'Descansa':'Descansan')+' <b>'+(off.length===1?'':off.slice(0,-1).map(name).join(', ')+conjunction(labels[lastId].text))+name(lastId)+'</b></p>'
- }
- if(done){
- let pts=[0,1].map(k=>r.games.reduce((a,g)=>a+g[2][k],0))
- if(!am)h+='<p>Ronda '+(idx+1)+' · '+sides[0]+' '+pts[0]+' – '+pts[1]+' '+sides[1]+'</p>'
- if(last&&!final&&rs.length<total)h+='<button class="primary" onclick="same()">Jugar ronda '+(idx+2)+' →</button>'
- }
- if(!last)h+='<button class="wide" onclick="idx++;render()">Ronda siguiente →</button>'
+ const pending=firstPending()
+ if(!final&&pending!==null)h+='<div class="jump"><button type="button" onclick="jumpPending()">Ir a la primera pendiente · Ronda '+(pending+1)+'</button></div>'
+ rs.forEach((r,index)=>{
+  const done=roundDone(r)
+  if(final&&!done)return
+  const recorded=r.games.filter(g=>g[2]).length
+  h+='<div class="roundBlock" id="round-'+index+'"><div class="row"><h2>Ronda '+(index+1)+' de '+total+'</h2><span class="progress'+(done?' done':'')+'">'+(done?'✓ Completa':recorded+' / '+r.games.length)+'</span></div>'
+  h+=r.games.map(([a,b,s],i)=>'<div class="match"><small>Pista 0'+courtNumber(i,index)+'</small><div class="a">'+a.map(name).join('<br>')+'</div><button '+(final?'disabled style="opacity:1"':'aria-label="Resultado de la ronda '+(index+1)+', pista '+courtNumber(i,index)+(s?', '+s.join(' a '):'')+'" onclick="score('+i+','+index+')"')+'>'+(s?s.join(' – '):'＋')+'</button><div class="b">'+b.map(name).join('<br>')+'</div></div>').join('')
+  const off=resting(r)
+  if(off.length){
+   const lastId=off.at(-1)
+   h+='<p class="note">'+(off.length===1?'Descansa':'Descansan')+' <b>'+(off.length===1?'':off.slice(0,-1).map(name).join(', ')+conjunction(labels[lastId].text))+name(lastId)+'</b></p>'
+  }
+  if(done&&!am){
+   const pts=[0,1].map(k=>r.games.reduce((a,g)=>a+g[2][k],0))
+   h+='<p class="roundScore">'+sides[0]+' '+pts[0]+' – '+pts[1]+' '+sides[1]+'</p>'
+  }
+  h+='</div>'
+ })
  }
  if(final)h+='<button class="wide" onclick="next()">Otro torneo</button>'
- if(rs.length==1&&!r.games.some(g=>g[2]))h+='<button class="wide" onclick="reshuffle()">Volver a sortear</button>'
+ if(!final&&!rs.some(started))h+='<button class="wide" onclick="reshuffle()">Volver a sortear</button>'
  return h+'</section>'
 }
-function reshuffle(){cup.rounds[0]=buildRound(cup,0,shuffle(range(cup.names.length)));save();render()}
-function score(i){
+function reshuffle(){
+ if(cup.finished||cup.rounds.some(started))return
+ cup.rounds=[]
+ fillRounds(cup,shuffle(range(cup.names.length)))
+ save();render()
+}
+function score(i,roundIndex=idx){
  if(cup.finished)return
+ idx=roundIndex
  const labels=tournamentNames(cup.names)
  let g=cup.rounds[idx].games[i],sides=(cup.labels||defaults).map(esc)
  const colors=['a','b']
@@ -718,21 +800,21 @@ function setScore(i,k,n){
  if(cup.finished)return
  cup.rounds[idx].games[i][2]=k?[n,7]:[7,n]
  save();modal.close();render()
- if(cup.rounds.length===totalRounds(cup)&&complete(cup)){
+ if(complete(cup)){
   closeCup()
  }
 }
 function confirmFinish(){
- if(!cup||cup.finished||!complete(cup))return
+ if(!cup||cup.finished||!canFinish(cup))return
  modal.close()
  if(isA(cup)){
-  pop('Finalizar americano','<p>'+esc(titleOf(cup))+' · '+cup.rounds.length+' de '+totalRounds(cup)+' rondas</p><p>Solo cuentan los partidos jugados. Se ordenará por diferencia de puntos, victorias y puntos ganados. Los empates restantes se resolverán por sorteo. El cierre es definitivo.</p><button class="primary" onclick="closeCup()">Finalizar torneo</button><button onclick="modal.close()">Cancelar</button>')
+  pop('Finalizar americano','<p>'+esc(titleOf(cup))+' · '+completedCount(cup)+' de '+totalRounds(cup)+' rondas</p><p>Solo cuentan los partidos jugados. Se ordenará por diferencia de puntos, victorias y puntos ganados. Los empates restantes se resolverán por sorteo. El cierre es definitivo.</p><button class="primary" onclick="closeCup()">Finalizar torneo</button><button onclick="modal.close()">Cancelar</button>')
   return
  }
- const early=cup.rounds.length<totalRounds(cup),{teams,players}=stats(cup,early),win=leader(teams)
+ const early=!complete(cup),{teams,players}=stats(cup,early),win=leader(teams)
  const labels=tournamentNames(cup.names)
- let body='<p>'+esc(titleOf(cup))+' · '+cup.rounds.length+' de '+totalRounds(cup)+' rondas</p><p class="note">'+esc(teams[0].name)+' '+teams[0].p+' – '+teams[1].p+' '+esc(teams[1].name)+'</p>'
- if(early)body+='<p>Se compensarán los descansos en la clasificación individual. El marcador de los equipos se mantiene.</p>'+(cup.rounds.length===1?'<p>Sin partidos jugados, la compensación es de 0 puntos y una victoria por el empate 0–0 en partidos.</p>':'')+breakdown(players.map((p,i)=>({...p,label:labels[i]})))
+ let body='<p>'+esc(titleOf(cup))+' · '+completedCount(cup)+' de '+totalRounds(cup)+' rondas</p><p class="note">'+esc(teams[0].name)+' '+teams[0].p+' – '+teams[1].p+' '+esc(teams[1].name)+'</p>'
+ if(early)body+='<p>Se compensarán los descansos en la clasificación individual. El marcador de los equipos se mantiene.</p>'+(completedCount(cup)===1?'<p>Sin partidos jugados, la compensación es de 0 puntos y una victoria por el empate 0–0 en partidos.</p>':'')+breakdown(players.map((p,i)=>({...p,label:labels[i]})))
  body+='<p>Al finalizar, los resultados quedarán cerrados en el historial.</p>'
  if(win===null){
   body+='<p><b>Empate en puntos, victorias y diferencia de tantos.</b> Al finalizar, la moneda decidirá el ganador.</p>'+coinPreview(teams)
@@ -741,7 +823,7 @@ function confirmFinish(){
  pop('Finalizar torneo',body+'<button onclick="modal.close()">Cancelar</button>')
 }
 function closeCup(){
- if(!cup||cup.finished||!complete(cup))return
+ if(!cup||cup.finished||!canFinish(cup))return
  if(isA(cup))return recordWinner(resolveAmerican(cup),false)
  const win=leader(stats(cup).teams)
  if(win===null)return toss(true)
@@ -752,7 +834,7 @@ function recordWinner(winner,coin){
  cup.winner=winner
  cup.method=coin?'coin':cup.tieOrder?'random':'score'
  cup.closedAt=new Date().toISOString()
- save();modal.close();idx=cup.rounds.length-1;show(1)
+ save();modal.close();idx=0;show(1)
  if(!coin)next()
 }
 function coinFace(k){
@@ -764,7 +846,7 @@ function coinPreview(teams){
  return '<div class="coinPair">'+teams.map((t,k)=>'<div><div class="coin">'+coinFace(k)+'</div><b>'+esc(t.name)+'</b></div>').join('')+'</div>'
 }
 function toss(decide=false){
- if(decide&&(!cup||cup.finished||!complete(cup)||leader(stats(cup).teams)!==null))return
+ if(decide&&(!cup||cup.finished||!canFinish(cup)||leader(stats(cup).teams)!==null))return
  const k=crypto.getRandomValues(new Uint8Array(1))[0]%2
  const name=decide?stats(cup).teams[k].name:''
  if(decide)recordWinner(k,true)
@@ -786,7 +868,6 @@ function next(){
  const teams=stats(cup).teams
  pop('Torneo finalizado','<p class="note"><b>'+esc(champion(cup,teams))+'</b><br>'+teams[0].p+' – '+teams[1].p+method(cup)+'</p><button onclick="modal.close();show(1)">Ver clasificación final</button><h3 style="margin-top:16px">¿Otro torneo?</h3><button class="primary" onclick="setup(\'keep\')">Mantener equipos</button><button onclick="repeatDraw()">Sortear de nuevo</button><button onclick="setup(\'new\')">Editar jugadores</button>')
 }
-function same(){if(!cup.finished&&complete(cup)&&cup.rounds.length<totalRounds(cup))advance(cup.rounds.at(-1).ids)}
 function repeatDraw(){
  modal.close()
  pop('Nuevo sorteo','<p>Se mantienen los participantes y se vuelven a sortear los equipos.</p><input id="repeatTitle" aria-label="Nombre del torneo" maxlength="60" value="Torneo '+(cups.length+1)+'"><button class="primary" onclick="fresh()">Sortear equipos</button>')
@@ -798,15 +879,15 @@ function fresh(){
 }
 function historyEntry(c,i){
  const teams=stats(c).teams
- const state=c.finished?'Finalizado · '+esc(champion(c,teams))+method(c):'En curso · Ronda '+c.rounds.length+' de '+totalRounds(c)
+ const state=c.finished?'Finalizado · '+esc(champion(c,teams))+method(c):'En curso · '+completedCount(c)+' de '+totalRounds(c)+' rondas completas'
  return '<div class="history"><button onclick="resume('+i+')"><small>'+formatName(c)+'</small><b>'+esc(titleOf(c))+'</b><span>'+esc(c.date)+' · '+(isA(c)?c.names.length+' jugadores':teams.map(t=>esc(t.name)+' '+t.p).join(' – '))+'</span><span class="status">'+state+'</span><span>'+(c.finished?'Ver clasificación':'Retomar torneo')+(i===0?' · Actual':'')+'</span></button><button class="remove" aria-label="Borrar '+esc(titleOf(c))+'" onclick="askDelete('+i+')">×</button></div>'
 }
 function menu(){
  const playing=cup&&!cup.finished&&!$('form')
  let actions='<button class="primary" onclick="setup()">Crear nuevo torneo</button>'
  if(playing){
-  const ready=complete(cup)
-  actions+='<button '+(ready?'onclick="confirmFinish()"':'disabled')+'>Finalizar torneo</button><p class="finishHint">'+(ready?'Puedes crear otro torneo y retomar este desde el historial.':'Completa todas las pistas de la ronda para finalizar. Puedes retomarla desde el historial.')+'</p>'
+  const ready=canFinish(cup)
+  actions+='<button '+(ready?'onclick="confirmFinish()"':'disabled')+'>Finalizar torneo</button><p class="finishHint">'+(ready?'Puedes crear otro torneo y retomar este desde el historial.':'Para finalizar, completa al menos una ronda y todas las que hayas empezado.')+'</p>'
  }
  pop('Gestión',actions+'<button onclick="toss()">Lanzar moneda</button><button onclick="openPlayers()">Jugadores guardados · '+roster.length+'</button><button onclick="installApp()">Instalar aplicación</button><p style="margin-top:14px">Los datos se guardan en este navegador. Exporta una copia para trasladarlos a otro dispositivo.</p>'+(cup||roster.length?'<button onclick="backup()">Exportar copia</button>':'')+'<button onclick="$(\'file\').click()">Importar copia</button><h3 style="margin-top:20px">Historial</h3>'+cups.map(historyEntry).join(''))
 }
@@ -818,10 +899,10 @@ function askDelete(i){
 function deleteCup(i){
  cups.splice(i,1)
  save();modal.close()
- if(i===0){cup=cups[0];idx=(cup?.rounds.length||1)-1;show(cup?.finished?1:0)}
+ if(i===0){cup=cups[0];idx=0;show(cup?.finished?1:0)}
  if(cups.length)menu()
 }
-function resume(i){cups.unshift(cups.splice(i,1)[0]);cup=cups[0];idx=cup.rounds.length-1;modal.close();save();show(cup.finished?1:0)}
+function resume(i){cups.unshift(cups.splice(i,1)[0]);cup=cups[0];idx=0;modal.close();save();show(cup.finished?1:0)}
 function backup(){
  let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([snapshot()],{type:'application/json'}));a.download='VPTKids-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
@@ -856,7 +937,7 @@ $('file').onchange=async e=>{
  if(!Array.isArray(r.games)||r.games.length!==t.games.length)throw Error()
  t.games.forEach((g,j)=>{let s=r.games[j][2];if(s!==null&&!(Array.isArray(s)&&s.length==2&&s.every(Number.isInteger)&&Math.max(...s)==7&&Math.min(...s)>=0&&Math.min(...s)<7))throw Error();g[2]=s})
  return t})
- if(c.finished&&!complete(c))throw Error()
+ if(c.finished&&!canFinish(c))throw Error()
  }
  mergeCopy(data,players)
  if(data.length)resume(0)
