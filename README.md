@@ -30,7 +30,7 @@ Menú → Sorteo elige a una persona entre las seleccionadas durante la creació
 
 Menú → Crear nuevo torneo conserva el anterior, incluso si hay una ronda a medias. En Historial puedes retomar torneos o consultar su clasificación final. La cruz permite borrar una copa sin eliminar jugadores. Los torneos antiguos conservan su calendario.
 
-Menú → Finalizar torneo solo está disponible con todas las pistas anotadas en cada ronda iniciada. El cierre es definitivo. Menú → Lanzar moneda funciona de forma independiente.
+En Partidos, «Terminar torneo» sustituye a «Volver a sortear» al registrar el primer marcador. Solo se habilita cuando se han completado todas las rondas iniciadas. Si se borran todos los resultados, vuelve «Volver a sortear». La ventana de resultados muestra los partidos, las victorias, derrotas y empates, los puntos ganados y perdidos y la diferencia de puntos de cada participante destacado y del equipo ganador. El cierre es definitivo. Menú → Lanzar moneda funciona de forma independiente.
 
 El encabezado conserva el escudo del [Stadium Venecia](https://www.stadiumvenecia.com/).
 

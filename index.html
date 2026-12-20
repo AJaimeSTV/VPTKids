@@ -162,7 +162,7 @@ input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:tex
 .history .status{color:#ad092b;font-weight:700}
 button:disabled{opacity:.55;cursor:default}
 button:disabled:hover{outline:none}
-.finishHint{margin:6px 0 12px}
+#finishHint{margin:8px 0 0;text-align:center}
 .finalResult{border-left:4px solid #e7093a;text-align:left;overflow-wrap:anywhere}
 .finalResult b{display:block;font-size:17px}
 .adjusted{color:#b40630}
@@ -326,13 +326,19 @@ nav{position:sticky;top:var(--tab-top);z-index:5}
 .reviewHead strong{display:block;font-style:italic;letter-spacing:-.04em;font-size:clamp(26px,7vw,34px);line-height:1.12;margin-top:3px}
 .topPair{text-align:center;margin:14px 0 8px;font-weight:650}
 .podium{display:grid;gap:6px;list-style:none;padding:0;margin:10px 0}
-.podium li{display:flex;align-items:center;gap:11px;border-radius:11px;background:#f5f5f6;padding:10px}
+.podiumName{display:flex;align-items:center;gap:10px}
+.podium li{border-radius:11px;background:#f5f5f6;padding:10px}
 .podium li:first-child{background:#fff0f3}
 .podium b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none;background:#d9aa48;color:#171717}
 .podium li:nth-child(2) b{background:#d4d7dd}
 .podium li:nth-child(3) b{background:#dfad89}
 .podium strong{min-width:0;font-size:17px}
-.podium span{margin-left:auto;font-size:14px;font-weight:700;white-space:nowrap}
+.resultStats{display:grid;grid-template-columns:1fr 1.65fr 1fr 1fr 1fr;gap:4px;text-align:center;font-variant-numeric:tabular-nums;margin:8px 0 0;line-height:1.2}
+.resultStats dt{font-size:11px;font-weight:700;color:#5d5d63}
+.resultStats dd{font-size:clamp(14px,4vw,17px);font-weight:750;margin:3px 0 0;white-space:nowrap}
+.reviewHead .resultStats dt{color:#ffc3d1}
+.earlyReview{text-align:center}
+@media(max-height:730px){.reviewHead{padding:9px;margin:6px 0}.podium li{padding:7px 9px}.podium b{width:26px;height:26px}.resultStats{margin-top:5px}}
 .reviewCoin{display:flex;gap:12px;align-items:center;justify-content:center;font-size:14px}
 .reviewCoin .coin{font-size:60px;flex:none;margin:0}
 </style>
@@ -898,7 +904,11 @@ function panel(view,active){
   h+='</div>'
  })
  }
- if(!final&&complete(cup))h+='<button class="primary finishReview" onclick="reviewResults()">Terminar torneo</button>'
+ if(!final&&view===0&&rs.some(started)){
+  const ready=canFinish(cup)
+  h+='<button class="primary finishReview" '+(ready?'onclick="reviewResults()"':'disabled aria-describedby="finishHint"')+'>Terminar torneo</button>'
+  if(!ready)h+='<p id="finishHint">Completa todas las rondas que hayas empezado para poder terminar.</p>'
+ }
  if(final)h+='<button class="wide" onclick="next()">Otro torneo</button>'
  if(!final&&!rs.some(started))h+='<button class="wide" onclick="reshuffle()">Volver a sortear</button>'
  return h+'</section>'
@@ -924,6 +934,7 @@ function score(i,roundIndex=idx){
 function clearScore(i){
  if(cup.finished)return
  cup.rounds[idx].games[i][2]=null
+ if(!cup.rounds.some(started)){delete cup.editingResults;delete cup.previewCoin;delete cup.previewOrder}
  delete cup.tieOrder
  save();modal.close();render()
 }
@@ -938,14 +949,18 @@ function setScore(i,k,n){
 }
 function editResults(){
  modal.close()
- cup.editingResults=true
+ cup.editingResults=complete(cup)
  save()
  if(view!==0)switchTab(0)
 }
+function resultStats(t){
+ const fields=[['PJ','Partidos',t.w+t.l+t.draws],['V-D-E','Victorias, derrotas y empates',[t.w,t.l,t.draws].join('-')],['PG','Puntos ganados',points(t.p)],['PP','Puntos perdidos',t.against],['Dif.','Diferencia de puntos',(t.d>0?'+':'')+t.d]]
+ return '<dl class="resultStats">'+fields.map(([label,desc,value])=>'<div><dt aria-label="'+desc+'">'+label+'</dt><dd>'+value+'</dd></div>').join('')+'</dl>'
+}
 function reviewResults(){
- if(!cup||cup.finished||!complete(cup))return
- const am=isA(cup),{teams,players}=stats(cup),labels=tournamentNames(cup.names)
- let podium,heading,detail=''
+ if(!cup||cup.finished||!canFinish(cup))return
+ const early=!complete(cup),am=isA(cup),{teams,players}=stats(cup,early),labels=tournamentNames(cup.names)
+ let podium,heading,teamStats='',detail=''
  if(am){
   resolveAmerican(cup)
   podium=orderAmerican(cup,players).slice(0,3)
@@ -961,31 +976,14 @@ function reviewResults(){
   const ids=cup.rounds.at(-1).ids,cut=Math.floor(ids.length/2)
   podium=(winner?ids.slice(cut):ids.slice(0,cut)).map(id=>({...players[id],id})).sort(rank).slice(0,2)
   heading=esc(teams[winner].name)
+  teamStats=resultStats(teams[winner])
  }
  save();modal.close();render()
- const rows=podium.map((p,i)=>'<li><b>'+(i+1)+'º</b><strong>'+esc(labels[p.id].text)+'</strong><span>'+(am?(p.d>0?'+':'')+p.d+' Dif.':points(p.p)+' PG')+'</span></li>').join('')
- pop('Resultados','<div class="reviewHead"><small>'+(am?'Americano':'Equipo ganador')+'</small><strong>'+heading+'</strong></div>'+detail+
-  (am?'':'<p class="topPair">Mejores jugadores del equipo</p>')+'<ol class="podium">'+rows+'</ol>'+
+ const rows=podium.map((p,i)=>'<li><div class="podiumName"><b>'+(i+1)+'º</b><strong>'+esc(labels[p.id].text)+'</strong></div>'+resultStats(p)+'</li>').join('')
+ const info=early?'<p class="earlyReview">Cierre anticipado · '+completedCount(cup)+' de '+totalRounds(cup)+' rondas<br>'+(am?'Solo cuentan los partidos jugados.':esc(teams[0].name)+' '+teams[0].p+' – '+teams[1].p+' '+esc(teams[1].name))+'</p>'+breakdown(players.map((p,i)=>({...p,label:labels[i]}))):''
+ pop('Resultados','<div class="reviewHead"><small>'+(am?'Americano':'Equipo ganador')+'</small><strong>'+heading+'</strong>'+teamStats+'</div>'+detail+
+  (am?'':'<p class="topPair">Mejores jugadores del equipo</p>')+'<ol class="podium">'+rows+'</ol>'+info+
   '<button class="primary" onclick="closeCup()">Cerrar torneo</button><button onclick="editResults()">Editar resultados</button><button disabled>Añadir más rondas</button>')
-}
-function confirmFinish(){
- if(cup&&complete(cup))return reviewResults()
- if(!cup||cup.finished||!canFinish(cup))return
- modal.close()
- if(isA(cup)){
-  pop('Finalizar americano','<p>'+esc(titleOf(cup))+' · '+completedCount(cup)+' de '+totalRounds(cup)+' rondas</p><p>Solo cuentan los partidos jugados. Se ordenará por diferencia de puntos, victorias y puntos ganados. Los empates restantes se resolverán por sorteo. El cierre es definitivo.</p><button class="primary" onclick="closeCup()">Finalizar torneo</button><button onclick="modal.close()">Cancelar</button>')
-  return
- }
- const early=!complete(cup),{teams,players}=stats(cup,early),win=leader(teams)
- const labels=tournamentNames(cup.names)
- let body='<p>'+esc(titleOf(cup))+' · '+completedCount(cup)+' de '+totalRounds(cup)+' rondas</p><p class="note">'+esc(teams[0].name)+' '+teams[0].p+' – '+teams[1].p+' '+esc(teams[1].name)+'</p>'
- if(early)body+='<p>Se compensarán los descansos en la clasificación individual. El marcador de los equipos se mantiene.</p>'+(completedCount(cup)===1?'<p>Sin partidos jugados, la compensación es de 0 puntos y una victoria por el empate 0–0 en partidos.</p>':'')+breakdown(players.map((p,i)=>({...p,label:labels[i]})))
- body+='<p>Al finalizar, los resultados quedarán cerrados en el historial.</p>'
- if(win===null){
-  body+='<p><b>Empate en puntos, victorias y diferencia de tantos.</b> Al finalizar, la moneda decidirá el ganador.</p>'+coinPreview(teams)
- }else body+='<p class="note">Gana <b>'+esc(teams[win].name)+'</b></p>'
- body+='<button class="primary" onclick="closeCup()">Finalizar torneo</button>'
- pop('Finalizar torneo',body+'<button onclick="modal.close()">Cancelar</button>')
 }
 function closeCup(){
  if(!cup||cup.finished||!canFinish(cup))return
@@ -1125,12 +1123,7 @@ function drawPlayer(){
  requestAnimationFrame(tick)
 }
 function menu(){
- const playing=cup&&!cup.finished&&!$('form')
- let actions='<button class="primary" onclick="setup()">Crear nuevo torneo</button>'
- if(playing){
-  const ready=canFinish(cup)
-  actions+='<button '+(ready?'onclick="confirmFinish()"':'disabled')+'>Finalizar torneo</button><p class="finishHint">'+(ready?'Puedes crear otro torneo y retomar este desde el historial.':'Para finalizar, completa al menos una ronda y todas las que hayas empezado.')+'</p>'
- }
+ const actions='<button class="primary" onclick="setup()">Crear nuevo torneo</button>'
  pop('Gestión',actions+'<button onclick="drawPlayer()">Sorteo</button><button onclick="toss()">Lanzar moneda</button><button onclick="openPlayers()">Jugadores guardados · '+roster.length+'</button><button onclick="installApp()">Instalar aplicación</button><p style="margin-top:14px">Los datos se guardan en este navegador. Exporta una copia para trasladarlos a otro dispositivo.</p>'+(cup||roster.length?'<button onclick="backup()">Exportar copia</button>':'')+'<button onclick="$(\'file\').click()">Importar copia</button><h3 style="margin-top:20px">Historial</h3>'+cups.map(historyEntry).join(''))
 }
 function askDelete(i){
