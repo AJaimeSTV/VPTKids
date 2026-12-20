@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VPTKids Teams</title>
-<meta name="theme-color" content="#101010"><link rel="manifest" href="./app.webmanifest"><link rel="icon" type="image/png" sizes="48x48" href="./icon-48.png"><link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png"><meta name="apple-mobile-web-app-title" content="VPTKids Teams">
+<title>VPTKids</title>
+<meta name="theme-color" content="#101010"><link rel="manifest" href="./app.webmanifest"><link rel="icon" type="image/png" sizes="48x48" href="./icon-48.png"><link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png"><meta name="apple-mobile-web-app-title" content="VPTKids">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f4f5;color:#101010;font:16px/1.45 system-ui,sans-serif;--lime:#ffffff;--ink:#101010}
 header{background:var(--ink);color:white}main,header>div{width:min(820px,94%);margin:auto}
@@ -289,10 +289,40 @@ nav{position:sticky;top:var(--tab-top);z-index:5}
  .ranking .american :is(th,td){padding-inline:3px}
  .ranking .american :is(th,td):first-child{padding-left:5px}
 }
+#modal[open]:has(#raffle){display:flex;flex-direction:column;overflow:hidden;padding:clamp(12px,3vw,20px)}
+#modal:has(#raffle)>.row{flex:none;margin-bottom:10px}
+#modal:has(#raffle) h2{margin:0}
+#raffle{display:flex;flex-direction:column;gap:12px;min-height:0}
+#drawResult{background:#121212;color:white;text-align:center;border-radius:14px;border-top:4px solid #e7093a;min-height:90px;padding:12px;display:grid;align-content:center;flex:none}
+#drawResult small{color:#ff95ae;font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:800}
+#drawResult strong{display:block;font-size:clamp(25px,7vw,34px);line-height:1.1;letter-spacing:-.04em;font-style:italic;margin-top:3px}
+#drawList{position:relative;display:grid;list-style:none;padding:0;margin:0;gap:5px;min-height:0;overflow:auto;overscroll-behavior:contain}
+#drawList.columns{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(var(--rows),max-content);grid-auto-flow:column}
+#drawList li{border-radius:8px;display:flex;align-items:center;gap:5px;min-width:0;background:#f4f4f5;min-height:clamp(31px,4.7dvh,42px);padding:5px 7px;font-size:clamp(14px,3.8vw,16px);font-weight:650;line-height:1.15}
+#drawList li span{min-width:0}
+#drawList svg{flex:none;visibility:hidden}
+#drawList .pointed{background:#ffe5ec;color:#ba032e}
+#drawList .pointed svg{visibility:visible}
+#drawList .picked{background:#cf0733;color:white}
+#drawAgain{margin:0;flex:none}
+#confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#confetti i{position:absolute;left:0;top:0;width:7px;height:12px;border-radius:1px;will-change:transform,opacity;transform:translateY(-20px)}
+#confetti i:nth-child(3n){height:7px;border-radius:50%}
+@media(max-height:700px){
+ #raffle{gap:7px}
+ #drawResult{min-height:66px;padding:6px}
+ #drawList{gap:3px}
+ #drawList li{min-height:27px;padding-block:4px}
+ #drawAgain{padding:9px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #drawResult.revealed strong{animation:drawReveal .42s ease-out}
+ @keyframes drawReveal{0%{opacity:0;transform:scale(.7)}65%{transform:scale(1.05)}100%{opacity:1;transform:scale(1)}}
+}
 </style>
 <header id="mast"><div class="row"><div><button onclick="menu()">Menú ☰</button></div></div>
-<div class="hero"><div><span id="formatTag"></span><h1 id="cupTitle">VPTKids</h1><div id="brandSubtitle" hidden class="subtitle">VPTKids Teams</div></div><img width="112" height="112" alt="Stadium Venecia" src="data:image/png;base64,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"></div><div id="shortHeader" aria-hidden="true"><div><div id="shortInfo"><span id="shortFormat"></span><div id="shortTitle"></div></div><img id="shortBadge" width="112" height="112" alt=""></div></div></header>
-<main id="app"><div style="position:fixed;inset:0;z-index:5;display:grid;place-content:center;background:#0b0b0b;color:white;text-align:center"><img src="./icon-192.png" width="144" height="144" style="margin:auto" alt=""><strong>VPTKids Teams</strong></div></main>
+<div class="hero"><div><span id="formatTag"></span><h1 id="cupTitle">VPTKids</h1><div id="brandSubtitle" hidden class="subtitle">VPTKids</div></div><img width="112" height="112" alt="Stadium Venecia" src="data:image/png;base64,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"></div><div id="shortHeader" aria-hidden="true"><div><div id="shortInfo"><span id="shortFormat"></span><div id="shortTitle"></div></div><img id="shortBadge" width="112" height="112" alt=""></div></div></header>
+<main id="app"><div style="position:fixed;inset:0;z-index:5;display:grid;place-content:center;background:#0b0b0b;color:white;text-align:center"><img src="./icon-192.png" width="144" height="144" style="margin:auto" alt=""><strong>VPTKids</strong></div></main>
 <dialog id="modal"></dialog><input hidden type="file" id="file" accept=".json">
 <script>
 const $=id=>document.getElementById(id), app=$('app'),modal=$('modal'),key='vptKids.copa1',defaults=['Rojo','Negro'],range=n=>Array.from({length:n},(_,i)=>i)
@@ -554,7 +584,7 @@ function updateHeader(c){
  $('shortTitle').textContent=c?c.title:''
  $('shortFormat').textContent=c?formatName(c):''
  if(!c)measureHeader()
- document.title=c?c.title+' · VPTKids Teams':'VPTKids'
+ document.title=c?c.title+' · VPTKids':'VPTKids'
 }
 function setup(mode='start'){
  modal.close()
@@ -948,6 +978,81 @@ function historyEntry(c,i){
  const state=c.finished?'Finalizado · '+esc(champion(c,teams))+method(c):'En curso · '+completedCount(c)+' de '+totalRounds(c)+' rondas completas'
  return '<div class="history"><button onclick="resume('+i+')"><small>'+formatName(c)+'</small><b>'+esc(titleOf(c))+'</b><span>'+esc(c.date)+' · '+(isA(c)?c.names.length+' jugadores':teams.map(t=>esc(t.name)+' '+t.p).join(' – '))+'</span><span class="status">'+state+'</span><span>'+(c.finished?'Ver clasificación':'Retomar torneo')+(i===0?' · Actual':'')+'</span></button><button class="remove" aria-label="Borrar '+esc(titleOf(c))+'" onclick="askDelete('+i+')">×</button></div>'
 }
+function drawParticipants(){
+ return $('form')?[...draft]:[...(cup?.names||[])]
+}
+function randomParticipant(count){
+ if(!Number.isInteger(count)||count<1||count>20)throw RangeError('Número de participantes no válido')
+ // Se descarta el tramo final que no permite asignar igual cantidad de valores a cada persona.
+ const limit=256-256%count,byte=new Uint8Array(1)
+ do{crypto.getRandomValues(byte)}while(byte[0]>=limit)
+ return byte[0]%count
+}
+function celebrateDraw(layer){
+ const colors=['#ef1546','#ffce46','#fff','#151515','#ff8199','#e30738']
+ const width=layer.clientWidth,height=layer.clientHeight
+ for(let i=0;i<78;i++){
+  const piece=document.createElement('i'),side=i%2?1:-1
+  const x=width*(side===1 ? .06 : .94),y=height*.64
+  const dx=side*width*(.12+Math.random()*.91),rise=height*(.35+Math.random()*.44)
+  const spin=(Math.random()>.5?1:-1)*(320+Math.random()*800)
+  piece.style.background=colors[i%colors.length]
+  layer.appendChild(piece)
+  const frames=range(25).map(step=>{
+   const t=step/24
+   const left=x+dx*(1-Math.pow(1-t,2)),top=y-4*rise*t*(1-t)+height*.5*t*t
+   return {transform:'translate3d('+left+'px,'+top+'px,0) rotate('+spin*t+'deg) rotateY('+spin*1.6*t+'deg)',opacity:Math.min(1,(1-t)*5)}
+  })
+  piece.animate(frames,{duration:1300+Math.random()*650,delay:Math.random()*180}).onfinish=()=>piece.remove()
+ }
+}
+function drawPlayer(){
+ const names=drawParticipants()
+ modal.close()
+ if(!names.length){
+  pop('Sorteo','<p>Selecciona al menos un jugador para hacer el sorteo.</p><button class="primary" onclick="openPlayers(true)">Elegir jugadores</button>')
+  return
+ }
+ const labels=tournamentNames(names).map(p=>p.text)
+ const count=labels.length,winner=randomParticipant(count)
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches
+ const arrow='<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24"><path d="M2 9h11V3l10 9-10 9v-6H2z" fill="currentColor"/></svg>'
+ pop('Sorteo','<div id="raffle"><div id="drawResult" aria-live="polite" aria-atomic="true"><small>'+count+(count===1?' participante':' participantes')+'</small><strong>Sorteando…</strong></div>'+
+  '<ol id="drawList"'+(count>8?' class="columns" style="--rows:'+Math.ceil(count/2)+'"':'')+'>'+labels.map(name=>'<li>'+arrow+'<span>'+esc(name)+'</span></li>').join('')+'</ol>'+
+  '<button id="drawAgain" class="primary" onclick="drawPlayer()" disabled>Repetir sorteo</button></div><div id="confetti" aria-hidden="true"></div>')
+ const list=$('drawList'),result=$('drawResult'),again=$('drawAgain')
+ modal.scrollTop=0
+ let active=null
+ function point(index){
+  if(active)active.classList.remove('pointed')
+  active=list.children[index]
+  active.classList.add('pointed')
+  const top=active.offsetTop,bottom=top+active.offsetHeight
+  if(top<list.scrollTop)list.scrollTop=top
+  else if(bottom>list.scrollTop+list.clientHeight)list.scrollTop=bottom-list.clientHeight
+ }
+ function finish(){
+  point(winner)
+  active.classList.add('picked')
+  result.innerHTML='<small>Ha salido</small><strong>'+esc(labels[winner])+'</strong>'
+  result.classList.add('revealed')
+  again.disabled=false
+  if(!reduced&&typeof result.animate==='function')celebrateDraw($('confetti'))
+ }
+ if(reduced||count===1){finish();return}
+ const steps=count*Math.max(2,Math.ceil(22/count))+winner,duration=3600
+ let startTime,previous=-1
+ function tick(now){
+  if(!modal.open||!list.isConnected)return
+  if(startTime===undefined)startTime=now
+  const t=Math.min(1,(now-startTime)/duration)
+  if(t===1){finish();return}
+  const step=Math.floor(steps*(1-Math.pow(1-t,1.9)))
+  if(step!==previous){point(step%count);previous=step}
+  requestAnimationFrame(tick)
+ }
+ requestAnimationFrame(tick)
+}
 function menu(){
  const playing=cup&&!cup.finished&&!$('form')
  let actions='<button class="primary" onclick="setup()">Crear nuevo torneo</button>'
@@ -955,7 +1060,7 @@ function menu(){
   const ready=canFinish(cup)
   actions+='<button '+(ready?'onclick="confirmFinish()"':'disabled')+'>Finalizar torneo</button><p class="finishHint">'+(ready?'Puedes crear otro torneo y retomar este desde el historial.':'Para finalizar, completa al menos una ronda y todas las que hayas empezado.')+'</p>'
  }
- pop('Gestión',actions+'<button onclick="toss()">Lanzar moneda</button><button onclick="openPlayers()">Jugadores guardados · '+roster.length+'</button><button onclick="installApp()">Instalar aplicación</button><p style="margin-top:14px">Los datos se guardan en este navegador. Exporta una copia para trasladarlos a otro dispositivo.</p>'+(cup||roster.length?'<button onclick="backup()">Exportar copia</button>':'')+'<button onclick="$(\'file\').click()">Importar copia</button><h3 style="margin-top:20px">Historial</h3>'+cups.map(historyEntry).join(''))
+ pop('Gestión',actions+'<button onclick="drawPlayer()">Sorteo</button><button onclick="toss()">Lanzar moneda</button><button onclick="openPlayers()">Jugadores guardados · '+roster.length+'</button><button onclick="installApp()">Instalar aplicación</button><p style="margin-top:14px">Los datos se guardan en este navegador. Exporta una copia para trasladarlos a otro dispositivo.</p>'+(cup||roster.length?'<button onclick="backup()">Exportar copia</button>':'')+'<button onclick="$(\'file\').click()">Importar copia</button><h3 style="margin-top:20px">Historial</h3>'+cups.map(historyEntry).join(''))
 }
 function askDelete(i){
  const c=cups[i]
@@ -1008,14 +1113,14 @@ $('file').onchange=async e=>{
  mergeCopy(data,players)
  if(data.length)resume(0)
  else{save();openPlayers(!!$('form'))}
- }catch{alert('Copia no válida. Selecciona un archivo exportado por VPTKids Teams.')}
+ }catch{alert('Copia no válida. Selecciona un archivo exportado por VPTKids.')}
  e.target.value=''
 }
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptInstall=e})
 function installApp(){
  modal.close()
  if(promptInstall){promptInstall.prompt();promptInstall=null;return}
- pop('Instalar VPTKids Teams','<p>En iPhone o iPad, abre la web en Safari y pulsa Compartir → Añadir a pantalla de inicio.</p><p>En Android o en el ordenador, abre el menú de Chrome y elige Instalar aplicación o Añadir a pantalla de inicio.</p><p>Instala antes de empezar o exporta los datos si cambias de navegador.</p>')
+ pop('Instalar VPTKids','<p>En iPhone o iPad, abre la web en Safari y pulsa Compartir → Añadir a pantalla de inicio.</p><p>En Android o en el ordenador, abre el menú de Chrome y elige Instalar aplicación o Añadir a pantalla de inicio.</p><p>Instala antes de empezar o exporta los datos si cambias de navegador.</p>')
 }
 if('serviceWorker' in navigator&&location.protocol=='https:')navigator.serviceWorker.register('./sw.js')
 render()

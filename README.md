@@ -1,4 +1,4 @@
-# VPTKids Teams
+# VPTKids
 
 [Abre la aplicación](https://ajaimestv.github.io/VPTKids/) y pulsa Menú → Instalar aplicación. El registro y los torneos se guardan en este navegador. Exporta una copia desde el menú antes de cambiar de dispositivo.
 
@@ -21,6 +21,10 @@ Todos juegan y descansan el mismo número de veces al completar el calendario. T
 ## Partidos
 
 Los dos formatos muestran todas las rondas desde el principio. Desplázate por la lista o pulsa «Ir a la primera pendiente». Toca un marcador para anotar o corregir un resultado en cualquier orden. El torneo termina automáticamente cuando se completan todos los partidos. Para cerrar antes de tiempo debe haber al menos una ronda completa y ninguna a medias. Las rondas sin empezar se excluyen del resultado final.
+
+## Sorteo
+
+Menú → Sorteo elige a una persona entre las seleccionadas durante la creación o entre los participantes del torneo abierto. Todos tienen la misma probabilidad. El sorteo se puede repetir y no modifica los resultados.
 
 ## Historial
 
