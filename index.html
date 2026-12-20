@@ -615,6 +615,12 @@ function start(names,labels=defaults,title='Torneo '+(cups.length+1),mode='teams
 }
 
 let gesture=null
+// La clasificación abre arriba. Cada torneo recuerda su posición de partidos durante esta sesión.
+const matchPositions=new WeakMap()
+function tabScroll(i){return i===0?(matchPositions.get(cup)||0):0}
+function previewOffset(from,to){
+ return (Math.max(0,from-pinAt)-Math.max(0,to-pinAt))+'px'
+}
 function position(i){return i?'translate3d(calc(-100% - 12px),0,0)':'translate3d(0,0,0)'}
 function switchTab(i){
  const track=app.querySelector('.track')
@@ -622,14 +628,21 @@ function switchTab(i){
  gesture=null
  track.classList.remove('drag')
  if(i!==view){
-  const top=app.getBoundingClientRect().top
-  if(top<tabTop)window.scrollBy(0,top-tabTop)
+  const previous=Math.max(0,window.scrollY)
+  if(view===0)matchPositions.set(cup,previous)
+  const target=tabScroll(i)
   view=i
-  Array.from(track.children).forEach((el,k)=>el.inert=k!==i)
+  Array.from(track.children).forEach((el,k)=>{
+   el.inert=k!==i
+   el.style.top=el.inert?previewOffset(target,previous):''
+  })
   app.querySelectorAll('nav button').forEach((el,k)=>{
    el.classList.toggle('on',i===k)
    el.setAttribute('aria-pressed',String(i===k))
   })
+  // El panel de destino ya tiene su altura real antes de restaurar la posición.
+  window.scrollTo({top:target,left:0,behavior:'instant'})
+  syncHeader()
  }
  track.style.transform=position(i)
 }
@@ -647,6 +660,7 @@ app.addEventListener('pointermove',e=>{
   if(Math.max(Math.abs(dx),Math.abs(dy))<8)return
   if(Math.abs(dx)<=Math.abs(dy)*1.15||(view===0?dx>0:dx<0)){gesture=null;return}
   app.setPointerCapture(e.pointerId)
+  g.track.children[1-view].style.top=previewOffset(window.scrollY,tabScroll(1-view))
   g.drag=true
   g.track.classList.add('drag')
  }
