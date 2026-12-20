@@ -20,7 +20,7 @@ Todos juegan y descansan el mismo número de veces al completar el calendario. T
 
 ## Partidos
 
-Los dos formatos muestran todas las rondas desde el principio. Desplázate por la lista o pulsa «Ir a la primera pendiente». Toca un marcador para anotar o corregir un resultado en cualquier orden. Si ya tiene un resultado, puedes borrarlo desde el marcador. Al completar todos los partidos aparece el equipo ganador con sus dos mejores jugadores o el podio del americano. El torneo sigue abierto hasta que pulsas «Cerrar torneo». Si eliges «Editar resultados», pulsa «Terminar torneo» al final de la lista para revisar el resultado de nuevo. La opción de añadir rondas está deshabilitada. Para cerrar antes de tiempo debe haber al menos una ronda completa y ninguna a medias. Las rondas sin empezar se excluyen del resultado final.
+Los dos formatos muestran todas las rondas desde el principio. Desplázate por la lista o pulsa «Ir a la primera pendiente». Toca un marcador para anotar o corregir un resultado en cualquier orden. Si ya tiene un resultado, puedes borrarlo desde el marcador. Al completar todos los partidos aparece el equipo ganador con sus dos mejores jugadores o el podio del americano. «Cerrar torneo» guarda el resultado y muestra la clasificación final. «Repetir torneo» cierra el actual y abre la creación con los mismos jugadores, pistas y formato. Por equipos puedes conservarlos o volver a sortearlos. Si eliges «Editar resultados», pulsa «Terminar torneo» al final de la lista para revisar el resultado de nuevo. La opción de añadir rondas está deshabilitada. Para cerrar antes de tiempo debe haber al menos una ronda completa y ninguna a medias. Las rondas sin empezar se excluyen del resultado final.
 
 ## Sorteo
 

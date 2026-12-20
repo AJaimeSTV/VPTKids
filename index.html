@@ -624,7 +624,9 @@ function setup(mode='start'){
  chosenCourts=reuse?[...(cup.courtIds||range(cup.courts||3).map(i=>i+1))]:[]
  keepTeams=mode==='keep'&&!isA(cup)
  draft=reuse?currentNames(cup):[]
- app.innerHTML='<section id="create"><form id="form"><label for="titleInput">Nombre del torneo</label><input id="titleInput" autocomplete="off" maxlength="60" required onfocus="this.select()" placeholder="Ej. Copa de primavera" value="'+esc('Torneo '+(cups.length+1))+'"><label for="formatSelect">Formato</label><div class="row settings"><select id="formatSelect"><option value="teams">Por equipos</option><option value="americano">Americano</option></select></div><div class="row"><label id="courtLabel">Pistas</label></div><div role="group" aria-labelledby="courtLabel" id="courtSelect"></div><div class="row"><h2>Jugadores<button type="button" id="newPlayer" aria-label="Añadir jugadores a la lista" onclick="openPlayers();document.getElementById(&quot;query&quot;).focus()">+</button></h2><span class="pill" id="count"></span></div><button class="wide" type="button" onclick="openPlayers(true)">Elegir jugadores</button><div id="chosen"></div><div id="forecast"></div><button id="createBtn" class="primary">Crear torneo</button></form>'+(cup?'<button class="wide" onclick="render()">Cancelar</button>':'')+'</section>'
+ app.innerHTML='<section id="create"><form id="form"><label for="titleInput">Nombre del torneo</label><input id="titleInput" autocomplete="off" maxlength="60" required onfocus="this.select()" placeholder="Ej. Copa de primavera" value="'+esc('Torneo '+(cups.length+1))+'"><label for="formatSelect">Formato</label><div class="row settings"><select id="formatSelect"><option value="teams">Por equipos</option><option value="americano">Americano</option></select></div><div class="row"><label id="courtLabel">Pistas</label></div><div role="group" aria-labelledby="courtLabel" id="courtSelect"></div><div class="row"><h2>Jugadores<button type="button" id="newPlayer" aria-label="Añadir jugadores a la lista" onclick="openPlayers();document.getElementById(&quot;query&quot;).focus()">+</button></h2><span class="pill" id="count"></span></div><button class="wide" type="button" onclick="openPlayers(true)">Elegir jugadores</button><div id="chosen"></div><div id="forecast"></div><div id="repeatSettings" hidden><label for="teamChoice">Equipos</label><div class="row settings"><select id="teamChoice"><option value="keep">Mantener equipos</option><option value="draw">Sortear de nuevo</option></select></div></div><button id="createBtn" class="primary">Crear torneo</button></form>'+(cup?'<button class="wide" onclick="render()">Cancelar</button>':'')+'</section>'
+ $('teamChoice').value='keep'
+ $('teamChoice').onchange=refreshSetup
  $('formatSelect').value=draftMode
  $('formatSelect').onchange=e=>{draftMode=e.target.value;keepTeams=false;refreshSetup()}
 
@@ -635,7 +637,7 @@ function setup(mode='start'){
   if(!chosenCourts.length)return alert('Elige al menos una pista.')
   if(draftMode==='teams'&&draft.length%2)return alert('Elige un número par de jugadores.')
   if(draft.length<(draftMode==='teams'?8:4)||draft.length>20||new Set(draft.map(canonical)).size!==draft.length)return alert('Revisa la selección de jugadores.')
-  const names=keepTeams?[...draft]:shuffle([...draft])
+  const names=keepTeams&&$('teamChoice').value==='keep'?[...draft]:shuffle([...draft])
   start(names,reuse&&!isA(cup)?cup.labels||defaults:defaults,title,draftMode,chosenCourts.length,chosenCourts)
  }
  refreshSetup()
@@ -656,7 +658,8 @@ function refreshSetup(){
  $('count').textContent=n+' / 20'
  $('chosen').innerHTML=draft.map((x,i)=>'<div><span>'+esc(x)+'</span><button type="button" onclick="removeSelected('+i+')" aria-label="Quitar a '+esc(x)+'">×</button></div>').join('')
  $('createBtn').disabled=!requestedCourts||n<min||n>20||(!am&&n%2!==0)
- $('createBtn').textContent=am?'Crear americano →':keepTeams?'Crear con los mismos equipos →':'Sortear equipos →'
+ $('repeatSettings').hidden=!keepTeams
+ $('createBtn').textContent=am?'Crear americano →':keepTeams&&$('teamChoice').value==='keep'?'Crear con los mismos equipos →':'Sortear equipos →'
  if(n>20){$('forecast').textContent='Máximo 20 jugadores.';return}
  if(n<min){$('forecast').innerHTML='<p>Faltan '+(min-n)+' para poder empezar.</p>';return}
  if(!am&&n%2){$('forecast').innerHTML='<p>Añade o quita un jugador para formar dos equipos iguales.</p>';return}
@@ -909,7 +912,7 @@ function panel(view,active){
   h+='<button class="primary finishReview" '+(ready?'onclick="reviewResults()"':'disabled aria-describedby="finishHint"')+'>Terminar torneo</button>'
   if(!ready)h+='<p id="finishHint">Completa todas las rondas que hayas empezado para poder terminar.</p>'
  }
- if(final)h+='<button class="wide" onclick="next()">Otro torneo</button>'
+ if(final)h+='<button class="wide" onclick="repeatTournament()">Repetir torneo</button>'
  if(!final&&!rs.some(started))h+='<button class="wide" onclick="reshuffle()">Volver a sortear</button>'
  return h+'</section>'
 }
@@ -983,64 +986,44 @@ function reviewResults(){
  const info=early?'<p class="earlyReview">Cierre anticipado · '+completedCount(cup)+' de '+totalRounds(cup)+' rondas<br>'+(am?'Solo cuentan los partidos jugados.':esc(teams[0].name)+' '+teams[0].p+' – '+teams[1].p+' '+esc(teams[1].name))+'</p>'+breakdown(players.map((p,i)=>({...p,label:labels[i]}))):''
  pop('Resultados','<div class="reviewHead"><small>'+(am?'Americano':'Equipo ganador')+'</small><strong>'+heading+'</strong>'+teamStats+'</div>'+detail+
   (am?'':'<p class="topPair">Mejores jugadores del equipo</p>')+'<ol class="podium">'+rows+'</ol>'+info+
-  '<button class="primary" onclick="closeCup()">Cerrar torneo</button><button onclick="editResults()">Editar resultados</button><button disabled>Añadir más rondas</button>')
+  '<button class="primary" onclick="closeCup()">Cerrar torneo</button><button onclick="editResults()">Editar resultados</button><button onclick="repeatTournament()">Repetir torneo</button><button disabled>Añadir más rondas</button>')
 }
 function closeCup(){
  if(!cup||cup.finished||!canFinish(cup))return
  if(isA(cup))return recordWinner(resolveAmerican(cup),false)
  const win=leader(stats(cup).teams)
- if(win===null&&cup.previewCoin!==undefined)return recordWinner(cup.previewCoin,true,true)
- if(win===null)return toss(true)
- recordWinner(win,false)
+ recordWinner(win??cup.previewCoin??randomParticipant(2),win===null)
 }
-function recordWinner(winner,coin,reviewed=false){
+function recordWinner(winner,coin){
  delete cup.previewCoin;delete cup.previewOrder;delete cup.editingResults
  cup.finished=true
  cup.winner=winner
  cup.method=coin?'coin':cup.tieOrder?'random':'score'
  cup.closedAt=new Date().toISOString()
  save();modal.close();idx=0;show(1)
- if(!coin||reviewed)next()
 }
 function coinFace(k){
  const marks=range(12).map(i=>'<i style="transform:rotate('+i*30+'deg)">★</i>').join('')
  const center=k?'<img alt="Stadium Venecia" src="'+document.querySelector('.hero img').src+'">':'<b>VPT<span>Kids</span></b>'
  return '<div class="coinFace '+(k?'reverse':'front')+'">'+marks+'<div class="metal">'+center+'</div></div>'
 }
-function coinPreview(teams){
- return '<div class="coinPair">'+teams.map((t,k)=>'<div><div class="coin">'+coinFace(k)+'</div><b>'+esc(t.name)+'</b></div>').join('')+'</div>'
-}
-function toss(decide=false){
- if(decide&&(!cup||cup.finished||!canFinish(cup)||leader(stats(cup).teams)!==null))return
- const k=crypto.getRandomValues(new Uint8Array(1))[0]%2
- const name=decide?stats(cup).teams[k].name:''
- if(decide)recordWinner(k,true)
- else modal.close()
- pop(decide?'Desempate':'Lanzar moneda',(decide?'<p>'+esc(stats(cup).teams[0].name)+' · VPTKids<br>'+esc(stats(cup).teams[1].name)+' · Escudo del Stadium Venecia</p>':'')+'<div class="coinStage"><div class="flight"><div class="coin spinning" style="--end:'+ (k?1980:2160)+'deg">'+coinFace(0)+coinFace(1)+'</div></div></div><div id="coinOutcome" aria-live="polite"><p>Moneda en el aire…</p></div>')
+function toss(){
+ const k=randomParticipant(2)
+ modal.close()
+ pop('Lanzar moneda','<div class="coinStage"><div class="flight"><div class="coin spinning" style="--end:'+ (k?1980:2160)+'deg">'+coinFace(0)+coinFace(1)+'</div></div></div><div id="coinOutcome" aria-live="polite"><p>Moneda en el aire…</p></div>')
  const output=$('coinOutcome')
- setTimeout(()=>{output.innerHTML=!decide?'<p class="note"><b>'+faceLabel(k)+'</b></p><button class="primary" onclick="toss()">Volver a lanzar</button><button onclick="modal.close()">Cerrar</button>':'<p class="note"><b>Gana '+esc(name)+'</b><br>'+faceLabel(k)+'</p><button class="primary" onclick="modal.close()">Ver clasificación final</button>'},window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:1750)
+ setTimeout(()=>{output.innerHTML='<p class="note"><b>'+faceLabel(k)+'</b></p><button class="primary" onclick="toss()">Volver a lanzar</button><button onclick="modal.close()">Cerrar</button>'},window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:1750)
 }
 function faceLabel(k){return k===0?'Cara VPTKids':'Escudo del Stadium Venecia'}
 function method(c){
  return c.method==='coin'?' · Moneda · '+faceLabel(c.winner):''
 }
-function next(){
- modal.close()
- if(isA(cup)){
-  pop('Americano finalizado','<p class="note">'+esc(champion(cup))+'</p><button onclick="modal.close();show(1)">Ver clasificación final</button><button class="primary" onclick="setup(\'new\')">Otro americano</button>')
-  return
- }
- const teams=stats(cup).teams
- pop('Torneo finalizado','<p class="note"><b>'+esc(champion(cup,teams))+'</b><br>'+teams[0].p+' – '+teams[1].p+method(cup)+'</p><button onclick="modal.close();show(1)">Ver clasificación final</button><h3 style="margin-top:16px">¿Otro torneo?</h3><button class="primary" onclick="setup(\'keep\')">Mantener equipos</button><button onclick="repeatDraw()">Sortear de nuevo</button><button onclick="setup(\'new\')">Editar jugadores</button>')
-}
-function repeatDraw(){
- modal.close()
- pop('Nuevo sorteo','<p>Se mantienen los participantes y se vuelven a sortear los equipos.</p><input id="repeatTitle" aria-label="Nombre del torneo" maxlength="60" value="Torneo '+(cups.length+1)+'"><button class="primary" onclick="fresh()">Sortear equipos</button>')
-}
-function fresh(){
- const title=clean($('repeatTitle').value)
- if(!title)return alert('Escribe un nombre para el torneo.')
- start(shuffle(currentNames(cup)),cup.labels||defaults,title,'teams',cup.courts||3,cup.courtIds)
+function repeatTournament(){
+ if(!cup)return
+ if(!cup.finished)closeCup()
+ if(!cup.finished)return
+ setup('keep')
+ window.scrollTo(0,0)
 }
 function historyEntry(c,i){
  const teams=stats(c).teams
