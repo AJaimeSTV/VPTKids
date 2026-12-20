@@ -192,10 +192,35 @@ button:disabled:hover{outline:none}
 @keyframes arc{0%,88%,100%{transform:translateY(0)}40%{transform:translateY(-85px)}94%{transform:translateY(-10px)}}
 #coinOutcome{text-align:center;min-height:84px}
 @media(prefers-reduced-motion:reduce){.flight,.spinning{animation:none}}
+#formatTag{display:inline-block;background:#d30734;color:white;padding:4px 10px;border-radius:6px;letter-spacing:.11em;font-size:11px;font-weight:800;text-transform:uppercase;margin-bottom:9px}
+#create label{background:none;font-size:15px;color:#171717;padding:0}
+#create .row label,.settings select{flex:1}
+.settings{margin:6px 0 22px}
+.settings select{width:100%;font-size:16px}
+#chosen{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+#chosen button{font-size:14px;padding:7px 10px;background:#f7f7f7;overflow-wrap:anywhere}
+#forecast .note{margin-bottom:10px}
+#forecast p{margin:10px 0 18px}
+.history small{color:#af1030;font-size:10px}
+.american table{table-layout:fixed;margin:0 0 14px}
+.american th,.american td{padding:12px 3px;text-align:center}
+.american th:first-child,.american td:first-child{width:40%;text-align:left;max-width:none}
+.american tbody tr:first-child{background:#fff3f5}
+.american .player b{color:#bd082e}
+.american td:last-child{background:#ffedf1}
+@media(max-width:540px){
+.american th{font-size:11px}
+.american th,.american td{padding:10px 1px}
+.american td{font-size:14px}
+.american th:first-child,.american td:first-child{width:38%}
+.american .player{gap:4px}
+.american .person{font-size:14px}
+#formatTag{font-size:10px}
+}
 </style>
 <header><div class="row"><div><button onclick="menu()">Menú ☰</button></div></div>
-<div class="hero"><div><h1 id="cupTitle">Nuevo torneo</h1><div class="subtitle">VPTKids Teams</div></div><img width="112" height="112" alt="Stadium Venecia" src="data:image/png;base64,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"></div></header>
-<main id="app"><div style="position:fixed;inset:0;z-index:5;display:grid;place-content:center;background:#0b0b0b;color:white;text-align:center"><img src="./icon-192.png" width="144" height="144" style="margin:auto" alt=""><strong>VPTKids Teams</strong></div></main><footer><details><summary>Reglas y puntuación</summary><p>Tie break a 7 puntos, con punto de oro en el 6-6. Cada equipo suma los puntos de sus tres parejas, y cada jugador, los de su pareja.</p><p>La clasificación se ordena por puntos, victorias y diferencia de tantos. Si todo coincide se comparte puesto.</p></details>Datos guardados en este navegador · Copias en Menú</footer>
+<div class="hero"><div><span id="formatTag">Por equipos</span><h1 id="cupTitle">Nuevo torneo</h1><div class="subtitle">VPTKids Teams</div></div><img width="112" height="112" alt="Stadium Venecia" src="data:image/png;base64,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"></div></header>
+<main id="app"><div style="position:fixed;inset:0;z-index:5;display:grid;place-content:center;background:#0b0b0b;color:white;text-align:center"><img src="./icon-192.png" width="144" height="144" style="margin:auto" alt=""><strong>VPTKids Teams</strong></div></main><footer><details><summary>Reglas y puntuación</summary><div id="rules"></div></details>Datos guardados en este navegador · Copias en Menú</footer>
 <dialog id="modal"></dialog><input hidden type="file" id="file" accept=".json">
 <script>
 const $=id=>document.getElementById(id), app=$('app'),modal=$('modal'),key='vptKids.copa1',defaults=['Rojo','Negro'],range=n=>Array.from({length:n},(_,i)=>i)
@@ -258,10 +283,30 @@ function round(ids,i){
  const pair=(side,a,b)=>[a,b].map(x=>ids[7*side+(x+i)%7])
  return {ids,games:[[1,3,1,5],[2,6,2,3],[4,5,4,6]].map(([a,b,c,d])=>[pair(0,a,b),pair(1,c,d),null])}
 }
+// Cada plantilla codifica rondas separadas por puntos. Cuatro índices en base 20 por partido.
+const schedules={"A4-1":"0123.1203.2013","A5-1":"1203.2314.3420.4031.0142","A6-1":"1205.2534.3140.1523.4501.0342.3501.1420","A7-1":"0156.1634.4205.6253.3140.1260.3645.0123.1425.2064.5103","A8-1":"0614.3527.1025.4637.2136.5047.3240.6157.4351.0267.5462.1307.6503.2417","A8-2":"6503.2417.06143527.10254637.21365047.32406157.43510267.54621307","A9-1":"0467.2531.5864.3701.2386.1450.8207.6134.7245.6018.3675.4812.8053.7126.0342.1578.5620.4783","A9-2":"04672531.15780342.23861450.37015864.48123675.56204783.61348207.72456018.80537126","A10-1":"1286.7301.8259.6453.8947.2760.0951.2934.0758.1649.3125.3678.4062.4571.8039.4275.1967.5638.2018.0314.2379.0569.0184","A10-2":"84032519.01594786.23756940.73160582.12345689.39780142.3609.14586720.79456218.29385107.60314927.71805364","A11-1":"5891.7a60.4253.6901.a827.4936.0582.a471.3a95.6280.7301.849a.2567.1840.231a.5647.9307.165a.3478.a209.8631.2964.0351.7589.2014.38a6.9712.45a0","A11-2":"a6014275.38476925.0758231a.40a28691.53a89714.2936a071.16459380.0534279a.03675182.095a6284.7312a489.60789531.20183a64.567a4901","A12-1":"3b40.2719.65a8.4930.5b62.871a.6052.a931.7b84.1053.a496.8274.9ba6.3275.0b18.5497.382a.1608.2b3a.7609.4b51.9820.7163.5a41.6b73.0a42.8b95.2164.05a7.9385.ab07.4386.1b29","A12-2":"3b4065a8.43862719.05a71b29.0a426b73.71638b95.98205a41.2b3a7609.2164.9385ab07.4b51382a.54971608.9ba63275.a4960b18.82741053.5b62a931.7b846052.4930871a","A12-3":"2b3a.16085497.3b40271965a8.4b51382a7609.5b624930871a.6b735a419820.7b846052a931.8b9571630a42.9ba682741053.ab0793852164.0b18a4963275.1b2905a74386","A13-1":"0563.819a.7b42.8c53.9064.a175.b286.c397.b4c0.6a31.2785.92ab.c501.2834.6bc9.04a8.1723.4a56.7089.a3bc.0612.15b9.6c78.3945.7c0a.b341.5920.481c.5b67.a230.1674.5ab8.912c.370b.26ca.3896.c452.801b.49a7","A13-2":"8c531674.a23015b9.59206c78.7c0ab341.3945b286.04a8912c.26ca370b.90645ab8.6bc91723.b4c0a175.28345b67.6a317089.92ab481c.49a70563.801bc452.c3974a56.0612.a3bc2785.c5013896.7b42819a","A13-3":"0563819a7b42.167492ab8c53.2785a3bc9064.3896b4c0a175.49a7c501b286.5ab80612c397.6bc9172304a8.7c0a283415b9.801b394526ca.912c4a56370b.a2305b67481c.b3416c785920.c45270896a31","A14-1":"ad03.89b7.a65c.1d42.b936.7501.c438.2dab.7169.4d58.2073.bc1a.6082.b549.1c6d.27a8.c04b.935a.8016.257c.973d.14a0.b386.c295.bd47.053a.629d.78ca.53b1.c809.647a.3c12.560d.a491.8423.0bcd.6745.9a8d.2b40.7d31.518b.c634.0129.6ba2.5d18.079c","A14-2":"4795230d.1d4bca67.253c9186.49ad058b.c8a031b7.452d69b3.970b1ca2.7842cd36.b51a078d.9d20c634.6b275a01.5384c071.93125da6.6480c2bd.5cb9a473.3d185629.01c42ba8.6d7a589c.4062ab38.3a09517d.897cb160.4dbc1682.0375149a","A14-3":"6d583409b712.140d298bc63a.bc36075a891d.b95d4782.2069531a.1ca84d67052b.91a084b3cd27.ad45183c6b97.019375c862a4.95ca0b86237d.514903c2bda6.4b7ac08d2516.01b57c9d3864.312d789a405c.ab3d429c7160.a280b1c45673","A15-1":"017c.a69e.b523.8d01.47b9.ea3c.126d.9578.40ca.e6db.45c2.183a.2d97.4b60.58de.1cb3.a069.3e27.8b5c.4d93.165a.20e8.7e14.bcd3.2509.387a.5164.adbe.c482.5673.910b.42a8.67cd.53e0.c8d9.1a2b.e407.2936.d5a4.80b7.ec62.4931.75ab.891e.340d.c671.9c5e.d7a2.6b84.05d1.c09a.b1e2.0386","A15-2":"2793d16b.bea6c845.3cad7501.b9e0427c.86a4d53e.605c912d.491a738b.de2b.51a80936.6420e871.d795c4b3.cae2890b.16230d78.7abc149e.589ce4d3.a20769b5.5a12e684.3a01d9c6.254bec03.8da01c67.5e8231b7.349adbc2.cd187e56.054d97ea.3862b140.2980ab53.c01e476d","A15-3":"78a629db401e.75e83abc4d16.38d197a2c05e.9a3684c205b1.62eab5d30749.e08d5c69b371.e6312dca8947.42d59c1a6b80.7e019345.8260abe473cd.56c40d7a2b91.a8953ce26db7.deb920341c58.3e645127c80b.03d98ba47c12.09c614ad25be.a0539e18674b.8623015ad7ec","A16-1":"09fb.c132.d586.7ae4.b021.93f5.8ced.a4f6.7e20.18b9.c475.36a0.2bfd.e697.148d.a253.c049.b5f7.6d1e.48a9.037c.e26b.d15a.c6f8.d243.59ba.71f3.9d0e.58c2.b364.ae10.d7f9.8b05.3cfe.2687.1afc.e354.7bdc.9142.07a8.69d3.5ef1.6acb.82f4.5c0d.3798.4bec.60f2.3adb.1576.e8fa.9c16.4df0.259e.47b1.8031.29ca.0465.be38.ad27","A16-2":"09fbc132.d5867ae4.1afcd243.e6978b05.3adbc049.5ef12687.914236a0.b5f78ced.71f348a9.5c0de26b.a25347b1.c6f89d0e.18b9ad27.3cfe0465.82f459ba.6d1e037c.29cabe38.4df01576.e8fab021.c47569d3.8031259e.a4f67bdc.7e20148d.93f56acb.d7f9ae10.b36458c2.07a89c16.2bfde354.60f23798.4becd15a","A16-3":"c6f8b0217ae4.2bfde3549c16.4bec07a893f5.d15ae26b3798.d2431afc8b05.ae1069d3c475.7e2018b9a4f6.c132d58609fb.4df0a253e697.60f28ced47b1.59ba3cfe2687.037c259e148d.6acb8031d7f9.ad27c0495ef1.5c0de8fab364.157682f43adb.be3829ca0465.71f39d0e58c2.48a96d1eb5f7.7bdc36a09142","A16-4":"e8fab021.c47569d3.09fbc132d5867ae4.1afcd243e6978b05.2bfde35407a89c16.3cfe046518b9ad27.4df0157629cabe38.5ef126873adbc049.60f237984becd15a.71f348a95c0de26b.82f459ba6d1e037c.93f56acb7e20148d.a4f67bdc8031259e.b5f78ced914236a0.c6f89d0ea25347b1.d7f9ae10b36458c2","A17-1":"ab1c.049e.3d7f.6825.cg49.f0be.56d7.81c3.ae27.fg60.34b5.89ga.bc2d.13e0.78f9.6ga1.92d4.8c05.e16b.23a4.c5g7.de4f.9a0b.35g2.67e8.df9c.5714.26bg.d05a.bf38.e719.0a4c.g38d.24f1.ac69.70b2.ef5g.48d1.7936.ce8b.02dg.15af.4603.9b58.f27c.egad.1293.45c6.bd7a.0182.6af3.4e8g.1b5d.37c0.59e2.b4f6.g071.cd3e.f82a.9d16.7bg4.a3e5.d608.g1cf.g93b.8a47.2c6e.5f90","A17-2":"ab1c049e.3d7f6825.6ga19b58.de4f37c0.01827bg4.a3e5df9c.fg6059e2.81c3bd7a.2c6e5714.9a0bg38d.g93b24f1.67e8d05a.45c6bf38.e71902dg.0a4c35g2.78f9e16b.b4f6egad.12938c05.56d7cg49.f82a13e0.cd3e26bg.5f908a47.bc2d15af.4e8g7936.d608g1cf.34b5ae27.70b2ac69.ef5g48d1.g0716af3.92d4ce8b.1b5d4603.89gaf27c.c5g7f0be.23a49d16","A17-3":"ab1c049e3d7f.fg6059e281c3.bd7a.56d7cg49f82a.01827bg4a3e5.682513e0df9c.9b584603g1cf.793624f1egad.ce8b.ac69571402dg.8a4735g2f0be.cd3e26bg5f90.78f9e16b0a4c.23a49d16c5g7.ef5g48d170b2.9a0bg38d2c6e.45c6bf38e719.g0716af392d4.bc2d15af4e8g.67e8d05ag93b.12938c05b4f6.de4f37c06ga1.89gaf27c1b5d.34b5ae27d608","A17-4":"ab1c049e3d7f6825.bc2d15af4e8g7936.cd3e26bg5f908a47.de4f37c06ga19b58.ef5g48d170b2ac69.fg6059e281c3bd7a.g0716af392d4ce8b.01827bg4a3e5df9c.12938c05b4f6egad.23a49d16c5g7f0be.34b5ae27d608g1cf.45c6bf38e71902dg.56d7cg49f82a13e0.67e8d05ag93b24f1.78f9e16b0a4c35g2.89gaf27c1b5d4603.9a0bg38d2c6e5714","A18-1":"789g.514h.c6e0.3ad9.4b27.0f18.gcah.25db.89e6.3gf5.7140.adec.6bfh.7320.dg84.5e1c.a209.8f3h.bc64.7ed5.1hga.62fg.93c4.b71a.5h60.ef49.2d31.86ab.5gf9.cd80.3ebh.e2f7.0145.8d6h.ca7g.fb91.238h.567a.bg0d.9c12.ea34.fd7h.2b58.03g6.479h.afde.c875.3614.beg2.059a.8bcf.1e2h.956d.b3a0.7c1g.g8e4.2fc0.d169.eh53.42a6.3897.dhg0.f35c.0b9e.4dc2.f1a8.g4b5.3c67.gh29.01e8.4fd7.b9ch.5a82.16ge.a40h.d3b1.6f07","A18-2":"7c896d2f.409531be.afg6012h.cd847hge.b5c69a3h.e25gfd01.8hab2375.16490be8.2d1a73cf.d59g.4he603gc.a4b1g8f9.4dc23867.ea0f1cgh.3605b9d7.5ac8e427.9h18dbfg.a256d3e0.1453f7bh.826f7ac0.69ecbg34.8b0had97.517echg2.8f42ga1e.5hd9a6b7.3e8d4bg0.5cfb0962.3c1h58dg.207gahf3.2b9ef145.8091eh64.deca4f93.25a86071.dh4712bc.3g86f507.g43aef9c.781g0d6h.29b3fh5e.c4a0d16b","A18-3":"3g4be0627haf.8d1hg29ec45a.e873b1059c64.ch29a8g6fbd5.6049ef31a2b7.18453h67c0de.bcfd803a91gh.b571g4c28fea.560h341gd79a.3820e6db.0f9h2b1cdg7e.a6f59g78dh14.5hd32fecab69.97f14h5803gc.c61e4f2da0bg.d98240eh7c53.b3f96h2751ga.6d5ge41a0bc8.3e952h8b01f7.g0fhad236b47.75e289d1ah3c.5cb9g86f0742.095eca8hf34d.84be1236cd7g.0d16fg2593a4.7a0186cfbhge","A18-4":"2h6b5c89013e4d7a.802dg4fb9531.3c621ea0gh78.f38had1ce4b597g6.ch341607ea25f9db.b10d9a2fe6g8.g0f5b97h86c4e2d3.6f1h3gab05829c47.93efc05h7184dga2.cd51af603h7g42be.9ha8f1b7e0gcd564.a42956dh0b387ecf.d1eh3a67fgc24958.3645ga18ecbh2709.039g751a6h2bc8fd.g214d90he8f7b3ca.1g537c208ba6de4f.014bge6923d7fh5a.bc5g6d9e128f40ah.4h0f8dbg5e7391c6","A19-1":"db1i.e4ga.0986.h32f.751c.a4bg.di36.ef82.95ch.7gi0.1834.e269.hdb5.iacf.2705.3g8b.de4f.6h1a.i8c0.73f9.2b51.gceh.40d3.97a8.b156.ec0f.i64h.7ag8.29cd.165e.h74b.9gf3.bia2.0d3a.c467.58fg.019e.8h2d.i4f5.7cb3.d9ge.42a0.h138.6df7.9i25.g06b.3cah.d71e.fi49.c6g2.5ae0.89hi.b7fd.12g4.5c03.hbie.a68f.0b91.47h5.e63i.cad1.6278.af5g.84be.gh31.20dg.9cfb.7i3e.1480.h9ad.64c2.5i8d.01hf.23ab.d5g6.e8bc.719a.ig07.9345.0h6f.1gic.7e2h.4dc8.ea53.b960.i2f1","A19-2":"b91i0hde.a0257ecf.b39gc640.128df76h.5i31geaf.g84dhb09.275316cd.ia14e8gc.6f2badh3.ig5c6497.807i4523.6bfdea91.i8gh75ef.29c4ahbe.f5c807d3.g62hf9i0.384bg051.7c8ba69i.42eh9a0d.5e6dh13g.abc234f1.dgechi67.47fi05b1.ch95a836.e2890fga.78d10bg4.18h93i2d.bc73i4h5.4f1e865a.93fgi2e0.71a2hdb5.icdb8460.9c7gie3a.20hf7a5g.9e581ci6.2fd94hca.e603bi82.1g62e4b7.d549fb1a.dig2f38h.3e69h701.8fc056bg.d7a43c01","A19-3":"b3gchfdi78a0.29i8f7ec64h5.e42d51b7ga36.b9i6e24f0138.bgea9c1ihd53.978d623a401g.c260f1be5gh7.9i5a4d3c20fb.a6h14789ieg0.d5f97c12hi84.67f3ab9e5cg8.i4fg82d1bc0h.fih3051e7gad.ca5e4hb16d80.a40f2369d7bi.eh27c09g18b5.0934i2cd586f.8fg214ia6h7e.c6i03g8bd9ah.cfhb4573de16.25igaf31.e08h752bc4d3.fd01ic7ae649.3e5i91gh4b86.6bdgf59a032h.cha87193g62f.dba207g4e83i.0b7i1c56geh9.1a42efc8950d","A19-4":"4f5e9ah3801i6d7c.695g7ehdi2c4ab01.bch17g3i8f4de620.649578a2ghe0b3fi.93e28dg0a4cf75b1.7iaf512hbe869gcd.d136gchb09ia8245.6f180347hi2d5age.9c0573421adgefbi.5ich0fg6318b9e27.b984ahi623f1c0d7.eadbig348h97.g41ed3b5a0f962ic.89hf7a6b3e5c120d.d91ga8c60bi4h5f7.406hecf3d5i829bg.583ah92be41cfg67.h714e8i0ad2f.ca91380hdi564bg2.719iehg8fbc26053.16ie25ga073cfd49.4ha601f53gc8deb7","A20-1":"id9g.h0a6.f71e.3c8b.2j54.9ieh.fa6d.b1g0.5j87.4ie2.c73a.8hdg.b629.f514.0j32.7ic6.5ead.fh84.9jcb.eg73.1c60.ia4h.g82f.13d9.0b5i.4j76.hc8f.b3ga.2d71.e95c.gj0i.d84b.1a69.50f3.ejhg.2b7a.4d9c.83i6.hj10.a2f9.ce51.i847.djgf.6hb5.e403.ij21.7gcf.0958.3hd1.24ea.6fbe.gi95.80d7.c2h1.3j65.8jba.9407.df62.ac3i.gb7e.fjih.a518.bd40.h93g.cjfe.g625.i1b7.0eah.4f93.02c8.bjed.61g4.72h5.ajdc.68ie.790f.d3i2.c4hb.8a1g.35fb.6j98.2gc0.57hd.1j43.a0fi.91e8.46gc.9b2h.d5ic.h736.5ga4.3e82.1fbi.7ja9.e60d","A20-2":"b629hc8f.3hd1gj0i.2j54c73a.0b5if71e.1a69fh84.b3gae60d.d5ic7ja9.g82f1j43.gb7e4d9c.h0a64ie2.8hdg3j65.2gc0i1b7.4f93a518.cjfe.83i69b2h.790f5ead.b1g04j76.3e827ic6.id9gf514.6j980eah.2d713c8b.a0fi72h5.h93gbjed.5ga402c8.ejhg1fbi.ce51bd40.h736ajdc.i847g625.fa6d9ieh.d84b50f3.9407c2h1.68ie35fb.2b7adjgf.ac3ihj10.e95c8a1g.fjih46gc.df6291e8.5j87e403.ij216hb5.9jcbeg73.ia4h13d9.0j327gcf.c4hb0958.d3i26fbe.61g480d7.gi9524ea.1c608jba.a2f957hd","A20-3":"6hb54ie2ajdc.3hd1790f68ie.4j768a1g35fb.gi95bd40c2h1.0j329ieh7gcf.5j8724ea.a2f9d84b1c60.djgf83i60eah.id9gce512b7a.3j65gb7efh84.b1g0d3i27ja9.5ga413d9hc8f.02c8bjedh736.46gca0fi72h5.e95cg82f1j43.2d710b5i6j98.1a69fjih3c8b.c4hb5eadgj0i.f5143e82h0a6.4d9cejhgi1b7.b3ga7ic60958.91e8fa6d2j54.57hd4f932gc0.e60dij21c73a.8hdge4031fbi.9jcbi847df62.a518eg739b2h.6fbed5ichj10.ac3i9407g625.f71eh93g8jba.61g480d7cjfe.50f3b629ia4h","A20-4":"i8470eahdf629jcb.5ga40j3291e8.7gcf4ie23hd1.a2f9i1b73j65.80d7b3gae95c.095861g4fjih.35fbc2h14j76.bd407ic68a1g.gj0i5eadhc8fb629.ij21e60dh93g.a518c4hbeg73.4d9c50f38jba.57hd1fbi24ea.gi95h736cjfe.2d716j98e403.0b5i3e82fa6d.a0fi9b2h5j8746gc.d5ic1a69ejhg.9407g82fbjed.1j436hb52gc0.h0a6id9gf71e3c8b.fh847ja9ce51d3i2.hj10d84bc73ag625.13d902c8ia4h6fbe.83i6gb7eajdcf514.790fac3i8hdg2j54.68ie72h5b1g04f93.djgf9ieh2b7a1c60","A20-5":"hc8fgi95.e60d2b7a1j43.id9gh0a6f71e3c8b2j54.0eahi1b7g82f4d9c3j65.1fbi02c8h93g5ead4j76.2gc013d9ia4h6fbe5j87.3hd124ea0b5i7gcf6j98.4ie235fb1c608hdg7ja9.50f346gc2d719ieh8jba.61g457hd3e82a0fi9jcb.72h568ie4f93b1g0ajdc.83i6790f5ga4c2h1bjed.94078a1g6hb5d3i2cjfe.a5189b2h7ic6e403djgf.b629ac3i80d7f514ejhg.c73abd4091e8g625fjih.d84bce51a2f9h736gj0i.e95cdf62b3gai847hj10.fa6deg73c4hb0958ij21.gb7efh84d5ic1a690j32","T8-1":"2056.1345.2367.0157.1264.0347","T8-2":"03471256.13572064.23670145","T9-1":"1267.0358.1245.0364.2078.1375.0184.2056.2347.1386","T9-2":"03581267.13642078.23750184.03861245.13472056","T10-1":"2378.0369.1295.1467.4058.3186.0197.4289.2056.3475","T10-2":"14672358.20563497.31894075.42780169.03861295","T11-1":"1475.2097.319a.0356.408a.1269.2378.426a.4095.0186.235a.3467.1258.017a.3489","T11-2":"405a1278.0389.347a1295.208a3167.01754269.3458016a.23564097.1486239a","T12-1":"3186.20ab.347b.2589.017a.45a6.1297.408b.359b.4267.0369.23a8.156b.149a.0578","T12-2":"12673489.03a6457b.019725a8.318b.40ab3569.429b0578.237a1486.159a206b","T12-3":"056b1489237a.159a2086347b.2597318b40a6.35a8429b0167.4578036912ab","T13-1":"0578.23ca.406b.149a.2386.157c.35b9.207a.14c6.0189.34b7.2569.34a8.20bc.15ab.4297.05a6.128b.039c.3167.45c8","T13-2":"428615b7.208b319a.407a.35c81267.346b209c.14a805b9.01c62397.456923ab.037825ca.14bc05a6.347c1589","T13-3":"057c238b149a.1586349c20ab.259740a631bc.01b742c635a8.12c8036745b9.147805ca2369.347a2089156b","T14-1":"62ab.05d9.317a.408b.129c.368d.4297.51db.607c.45a8.03bc.1689.23d7.14ca.56b7.20ad.34b9.25c8.0178.64cd.539a","T14-2":"14ca568d.31b7209a.45b923c8.629701cd.53ab4078.51d960bc.34d7.42db16a8.257c0389.36ad128b.649c057a","T14-3":"138c269a45bd.249d30ab56c7.35a741bc60d8.46b852cd0179.50c963d7128a.61da0478239b.027b158934ac","T15-1":"01ab.537e.428d.609e.34ca.1297.56db.23c8.45ae.01cd.6478.23be.45d9.608b.207a.16ce.3189.25bc.03d7.629a.14b7.058e.36ad.409c.51a8.34b9.12de.567c","T15-2":"40ab168e.347e56d9.03d712ca.239a05c8.127856db.34bc209e.607c14ad.53ae6497.368b42cd.01de4589.25b760a8.319c62be.517a238d.01b945ce","T15-3":"568931bc20ad.349716ae.14cd039e258b.62c8517a40db.427e368d059c.23ca60be.0178649a53de.45ab607c12d9.45ce23b701a8.56d712b9348e","T16-1":"429c.01ef.37ab.458d.16cf.20d9.57e8.64af.319e.56bc.278f.53ad.60b9.17ca.34be.23df.40a8.25ec.3689.14db.07cd.62ea.05bf.479f.128b.67de.03c8.519a","T16-2":"37b940ef.168d03ca.45db129a.67c823df.27af059e.36d9148b.64ea20cd.078951cf.53a862be.57bc348f.17de60ab.429c01bf.47ad25e8.569f31ec","T16-3":"129f568b47ad.37be25cd.40cf51ea.209a17bc368f.64d923ab05ef.27c801db349e.31df578960ca.07b962de14a8.42e867af539c.45bf038d16ec","T16-4":"168f079e34ad25bc.20cd459f17a836be.31b927af40c856de.60bf37ca51d942e8.47db53cf01ea6289.03df649a12ec578b.05ab14ef679c238d","T17-1":"07a8.31ec.45dg.62ab.16f9.07gc.458b.23ge.27d9.56cf.349a.17e8.20fd.60be.14ga.25c8.03fb.649c.51db.47ef.36g8.01ca.539e.67bg.2089.57af.40de.12fg.37cd.168d.25ea.17b9.348f.059g.36ad.42bc","T17-2":"07be45ca.628b37dg.31de409g.128f67bc.059a47fd.25ge03c8.34ab169e.60fg17ad.42ec568d.36f951bg.34g827af.25db179c.45ef20cd.36ea5789.64d901fb.53cf20ga.16gc07e8.23b914a8","T17-3":"16bc20ga5789.34ge12a807fd.56ec20b9348d.36f951dg47be.23cd05af16g8.14ef679a03c8.25bg36ea17d9.408b25de17cf.60db429c37fg.31ab459g27e8.019e628f45ca.07gc64ad53fb","T17-4":"25af34be16c8079g.17ec20a845d936bg.408b319a56ef27cd.51b960ca37de42fg.47ea62f901db53g8.57ab12dg03cf6489.23bc14fd05e867ga.16ge07fb349c258d.45gc209e178f36ad","T18-1":"47ea.03fd.25gh.86ca.01f9.75db.36ge.12ah.849g.05bc.71de.23fb.80h9.64cf.539a.18be.42dg.73ch.56af.20ec.16bg.34d9.78fg.45eh.82ad.67b9.31gc.60hd.58ef.279c.40ab.14hf.629e.07ga.51cd.38hb","T18-2":"71fb60ch.38h925ge.62ad84f9.23bc40de.16gh079a.58db47ga.56cf149e.03af18dg.78ec42hf.67d920hb.36ef45ca.539g01fd.86ab73cd.80gc75eh.64bg51ah.27fg31be.34hd129c.05b982ea","T18-3":"56h918bg27cd.34db07f912ga.47be16cf58ah.039a25fd84gc.67ab05ec31hd.14d960gh38ef.20ge45af789c.53bc86de42hf.62b980ad71eh.519e40ch36fg.75dg01fb23ca.739g64ea82hb","T18-4":"459g27cf03ah18de.20b956ch47ga38ef.25hb67d931ca80fg.78gh60ea349c51db.71h958ad40fb62ec.829a73be01gc64fd.36hd84bc12af75ge.86ab14hf059e23dg.16bg42eh07cd53f9","T19-1":"60ec.25fi.34dg.71ea.58bc.12h9.03di.67bg.84ai.53hf.019g.27cd.64f9.80ah.42be.36gc.789i.01fd.23eh.51ca.78d9.40hb.62af.45gi.38fb.569e.14ch.73ab.82ge.56ad.80ci.12db.75gh.31ei.47cf.05b9.86hd.20ga.16bi.349a.07ef.239c.18fg.45de.67hi","T19-2":"80ef75bc.60hd23fg.53b978ai.01cd45gh.67af14ci.169e38dg.20f945ga.739i82ch.71hf64be.12bi03ec.62bg47d9.36hi05ea.84fi.78db23ca.019g56di.589c27eh.18ge40ab.56cf12ad.80hb34de.31ah07gi.42h951fd.25ei67gc.869a34fb","T19-3":"51ci279e34bg.01ea84fg36h9.67db80ca12hi.40hd23af58b9.45d967gc38ei.47ec62ad05fb.80gh16cf23be.319g64ai78fd.56eh079i12dg.78ah20bc45ef.829c14ab73fi.60ge71hb53cd.569a03di42hf.01f986bi75ga.18de25gi34ch","T19-4":"45ea38hf27d960gi.71ai82db64ch.019e23ga45fb78ci.53gc80ad12f967eh.31be07hd42fi569g.80ab25ec34dg.67af51di849c23hb.03ei86ca14gh75b9.47bg16de58hi20cf.369i12ah40ef.78ge349a01bc56fd.05h962bi18fg73cd","T20-1":"29ij.47ah.16fd.53gc.89be.40hi.67dj.51ea.39fg.80cj.20ab.45ig.18hf.60ec.71db.23eh.69aj.84cd.05fb.79gh.12ia.38bi.25de.64bg.73af.19ic.58hj.07ge.42fj.36hb.59ca.82dg.31ej.56fi.09hd.14bc.78ie.34ad.27cf.01gj.62ch.49ef.75bj.03di.86ga","T20-2":"73fb82de.01gc84ia.36ij29ah.47cj05fg.71hd.20bj69ig.89bc14ef.25ie34ad.16ab58fj.38hb79dg.62cf45hj.80hi53ge.56cd09aj.51bi67ea.40di19hf.78ga49ec.23ch86fd.12dj07eh.75ca42bg.18gj60be.27fi39ej.03af64gh.59db31ic","T20-3":"79gj12ea40hf.25ab03ec86fd.71cj34gh82bi.56ie09db84ca.39aj16fg20ch.05bj47ef89hi.49ia62dj51gc.38de19hb67ic.60ga31fb75eh.01di42ge58fj.36hj78bg45cd.73ad29cf14ij.23ig18ah69be.59dg07af64bc.53fi27hd80ej","T20-4":"75ie82bg01ah39dj.16ig07fb45ch.29ca31fj64db.59ij86hf47ad03ec.34bc79hi12ge.40gj78ef51ab62di.25af73gh60cj18de.69be23ic84aj05dg.56cf19hb27ej80ia.58hj49fg71cd36ea.53hd20bj14fi89gc.09fd42eh67ga38bi","T20-5":"18ch27dg45bi09ef36aj.38di56fg19bj47eh20ca.58ea67cj29fi40db31gh.78fb51ec42dj60hi39ga.53gc62hb71ia80fd49ej.01ab59hd73fj82ge64ic.03ie84gj75ad12hf69bc.05hj86ig79cd23be14af.25ij16de34cf07bg89ah"}
+const isA=c=>c.mode==='americano'
+const formatName=c=>isA(c)?'Americano':'Por equipos'
+const formatKey=(mode,n,courts)=>(mode==='americano'?'A':'T')+n+'-'+courts
+function template(mode,n,courts){
+ const encoded=schedules[formatKey(mode,n,courts)]
+ if(!encoded)throw Error('Formato o número de pistas no válido')
+ return encoded.split('.').map(line=>line.match(/.{4}/g).map(g=>[...g].map(x=>parseInt(x,20))))
+}
+const totalRounds=c=>c.schedule?.length||7
+function buildRound(c,i,ids){
+ if(!c.schedule)return round(ids,i)
+ const games=c.schedule[i].map(([a,b,d,e])=>[[ids[a],ids[b]],[ids[d],ids[e]],null])
+ return {ids,games}
+}
+function resting(r){
+ const active=new Set(r.games.flatMap(([a,b])=>a.concat(b)))
+ return r.ids.filter(id=>!active.has(id))
+}
 function complete(c){return c.rounds.length>0&&c.rounds.every(r=>r.games.every(g=>g[2]))}
 function points(value){return value.toLocaleString('es-ES',{maximumFractionDigits:2})}
-function stats(c,adjust=c.finished&&c.rounds.length<7){
- const row=name=>({name,w:0,l:0,p:0,d:0})
+function stats(c,adjust=c.finished&&c.rounds.length<totalRounds(c)){
+ const row=name=>({name,w:0,l:0,p:0,d:0,against:0})
  let teams=(c.labels||defaults).map(row),players=c.names.map(row)
  for(let r of c.rounds){
 
@@ -270,18 +315,22 @@ function stats(c,adjust=c.finished&&c.rounds.length<7){
 
  ;[a,b].forEach((pair,k)=>{
  for(let t of [teams[k],...pair.map(i=>players[i])]){
- t[k==win?'w':'l']++;t.d+=s[k]-s[1-k];t.p+=s[k]
+ t[k==win?'w':'l']++;t.d+=s[k]-s[1-k];t.p+=s[k];t.against+=s[1-k]
  }})}
 
  }
- if(adjust&&complete(c)){
-  const rested=new Set(c.rounds.flatMap((r,i)=>[r.ids[i],r.ids[i+7]]))
-  if(rested.size<14)for(const id of rested){
-   const p=players[id],played=p.w+p.l
-   const extra=played?p.p/played:0,won=p.w>=p.l
-   p.adjustment={extra,won,played}
-   p.p+=extra
-   p[won?'w':'l']++
+ if(adjust&&!isA(c)&&complete(c)){
+  const ids=c.rounds.at(-1).ids,cut=Math.floor(ids.length/2)
+  for(const group of [ids.slice(0,cut),ids.slice(cut)]){
+   const max=Math.max(...group.map(i=>players[i].w+players[i].l))
+   for(const id of group){
+    const p=players[id],played=p.w+p.l,missing=max-played
+    if(!missing)continue
+    const extra=played?p.p/played*missing:0,won=p.w>=p.l
+    p.adjustment={extra,won,played,missing}
+    p.p+=extra
+    p[won?'w':'l']+=missing
+   }
   }
  }
  return {teams,players}
@@ -296,35 +345,38 @@ function openPlayers(select=false){
   '<form id="playerForm"><div class="row"><input id="query" aria-label="Buscar o añadir jugador" maxlength="36" placeholder="Buscar o añadir nombre" autocomplete="off"><button id="addPlayer">＋ Añadir</button></div></form>'+
   '<div class="row"><small id="summary"></small><button class="plain" id="clearSelection" type="button"></button></div>'+
   '<div id="options"></div><button id="ready" class="primary" onclick="modal.close()">Listo</button>')
+ $('addPlayer').hidden=choosing
+ if(choosing){
+  $('addPlayer').style.display='none'
+  $('query').placeholder='Buscar jugador'
+  $('query').setAttribute('aria-label','Buscar jugador')
+ }
  $('playerForm').onsubmit=submitPlayer
  $('query').oninput=drawPlayers
  $('clearSelection').onclick=()=>{
   if(editing>=0){editing=-1;$('query').value=''}
-  else if(choosing){draft.fill('');syncDraft()}
+  else if(choosing){draft=[];keepTeams=false;syncDraft()}
   drawPlayers()
  }
  drawPlayers()
 }
-function syncDraft(){
- if(!$('form'))return
- document.querySelectorAll('#form .grid input').forEach((el,i)=>el.value=draft[i])
- count()
-}
+function syncDraft(){if($('form'))refreshSetup()}
 function drawPlayers(){
  const query=searchKey($('query').value),n=draft.filter(s=>clean(s)).length
  const entries=roster.map((p,i)=>({...p,i})).filter(p=>searchKey(p.name).includes(query)).sort((a,b)=>a.name.localeCompare(b.name,'es'))
- $('summary').textContent=choosing?n+' / 14 seleccionados':roster.length+' guardados'
- $('ready').textContent=choosing?'Listo · '+n+' / 14':'Listo'
+ $('summary').textContent=choosing?n+' / 20 seleccionados':roster.length+' guardados'
+ $('ready').textContent=choosing?'Listo · '+n+' / 20':'Listo'
  $('clearSelection').hidden=editing<0&&(!choosing||!n)
  $('clearSelection').textContent=editing>=0?'Cancelar edición':'Vaciar selección'
  $('addPlayer').textContent=editing>=0?'Guardar':'＋ Añadir'
  $('options').innerHTML=entries.map(p=>{
   const selected=choosing&&draft.some(s=>canonical(s)===canonical(p.name))
   return '<button type="button" class="entry" '+(choosing?'aria-pressed="'+selected+'"':'')+
-   (choosing&&n===14&&!selected?' disabled':'')+' onclick="pickPlayer('+p.i+')"><span>'+esc(p.name)+'</span><b>'+(choosing?(selected?'✓':'＋'):'Editar')+'</b></button>'
- }).join('')||'<p class="note">'+(query?'Sin coincidencias. Pulsa Añadir para guardar este nombre.':'Escribe un nombre y pulsa Añadir para empezar.')+'</p>'
+   (choosing&&n>=20&&!selected?' disabled':'')+' onclick="pickPlayer('+p.i+')"><span>'+esc(p.name)+'</span><b>'+(choosing?(selected?'✓':'＋'):'Editar')+'</b></button>'
+ }).join('')||'<p class="note">'+(choosing?'No hay coincidencias. Registra jugadores en Menú → Jugadores guardados.':query?'Sin coincidencias. Pulsa Añadir para guardar este nombre.':'Escribe un nombre y pulsa Añadir para empezar.')+'</p>'
 }
 function pickPlayer(i){
+ if(choosing)keepTeams=false
  const p=roster[i]
  if(!choosing){
   editing=i
@@ -334,20 +386,20 @@ function pickPlayer(i){
   return
  }
  const j=draft.findIndex(s=>canonical(s)===canonical(p.name))
- if(j>=0)draft[j]=''
+ if(j>=0)draft.splice(j,1)
  else{
-  const empty=draft.findIndex(s=>!clean(s))
-  if(empty<0)return
-  draft[empty]=p.name
+  if(draft.length>=20)return
+  draft.push(p.name)
   $('query').value=''
  }
  syncDraft();drawPlayers()
 }
 function submitPlayer(e){
  e.preventDefault()
+ if(choosing)return
  const input=$('query'),name=clean(input.value)
  if(!name)return input.focus()
- let i=roster.findIndex(p=>canonical(p.name)===canonical(name))
+ const i=roster.findIndex(p=>canonical(p.name)===canonical(name))
  if(editing>=0){
   if(i>=0&&i!==editing)return alert('Este nombre ya está guardado. Añade una inicial para distinguirlos.')
   const old=canonical(roster[editing].name)
@@ -355,10 +407,8 @@ function submitPlayer(e){
   draft=draft.map(s=>canonical(s)===old?name:s)
   syncDraft();editing=-1
  }else{
-  if(i>=0&&!choosing)return alert('Este nombre ya está guardado.')
-  if(choosing&&!draft.some(s=>!clean(s)))return alert('Ya hay 14 jugadores. Quita uno antes de añadir otro.')
-  if(i<0){register(roster,name);i=roster.length-1}
-  if(choosing&&!draft.some(s=>canonical(s)===canonical(name)))pickPlayer(i)
+  if(i>=0)return alert('Este nombre ya está guardado.')
+  register(roster,name)
  }
  save()
  input.value=''
@@ -366,27 +416,68 @@ function submitPlayer(e){
  input.focus()
 }
 function titleOf(c){return c.title||'Torneo · '+c.date}
+let draftMode='teams',keepTeams=false,requestedCourts=5
+function updateHeader(c){
+ $('formatTag').textContent=formatName(c)
+ $('cupTitle').textContent=c.title||'Nuevo torneo'
+ document.title=$('cupTitle').textContent+' · VPTKids Teams'
+ const rules=$('rules')
+ rules.innerHTML='<p>Tie break a 7 puntos, con punto de oro en el 6-6. '+(isA(c)?'Cada jugador suma los tantos ganados y perdidos por su pareja.</p><p>Se ordena por diferencia de puntos, partidos ganados y puntos ganados. Al cerrar el torneo, los empates restantes se resuelven por sorteo automático.':'Cada equipo suma los puntos de sus parejas, y cada jugador, los de su pareja.</p><p>La clasificación se ordena por puntos, victorias y diferencia de tantos. Si todo coincide se comparte puesto.')+'</p>'
+}
 function setup(mode='start'){
  modal.close()
- $('cupTitle').textContent='Nuevo torneo'
- document.title='Nuevo torneo · VPTKids Teams'
- draft=mode=='start'?Array(14).fill(''):currentNames(cup)
- app.innerHTML='<section><label for="titleInput" style="background:none;padding:0;color:#111;font-size:16px">Nombre del torneo</label><input id="titleInput" form="form" autocomplete="off" maxlength="60" required onfocus="this.select()" placeholder="Ej. Copa de primavera" value="'+esc('Torneo '+(cups.length+1))+'"><div class="row"><h2>Jugadores</h2><span class="pill" id="count"></span></div><p>Elige 14 jugadores o escribe sus nombres. Los nuevos se guardan al sortear.</p><button class="primary" onclick="openPlayers(true)">Elegir jugadores</button><form id="form"><div class="grid">'+range(14).map(i=>'<label><span class="player-number">'+String(i+1).padStart(2,'0')+'</span><input autocomplete="off" required maxlength="36" placeholder="Jugador '+(i+1)+'" value="'+esc(draft[i])+'" oninput="draft['+i+']=this.value;count()"></label>').join('')+'</div><button class="primary">'+(mode==='keep'?'Crear con los mismos equipos →':'Sortear equipos →')+'</button></form>'+(cup?'<button class="wide" onclick="render()">Cancelar</button>':'')+'</section>'
- count()
+ const reuse=mode!=='start'&&cup
+ draftMode=reuse&&isA(cup)?'americano':'teams'
+ requestedCourts=reuse?(cup.courts||3):5
+ keepTeams=mode==='keep'&&!isA(cup)
+ draft=reuse?currentNames(cup):[]
+ app.innerHTML='<section id="create"><form id="form"><label for="titleInput">Nombre del torneo</label><input id="titleInput" autocomplete="off" maxlength="60" required onfocus="this.select()" placeholder="Ej. Copa de primavera" value="'+esc('Torneo '+(cups.length+1))+'"><div class="row"><label for="formatSelect">Formato</label><label for="courtSelect">Pistas disponibles</label></div><div class="row settings"><select id="formatSelect"><option value="teams">Por equipos</option><option value="americano">Americano</option></select><select id="courtSelect"></select></div><div class="row"><h2>Jugadores</h2><span class="pill" id="count"></span></div><p id="requirements"></p><button class="wide" type="button" onclick="openPlayers(true)">Elegir jugadores</button><div id="chosen"></div><div id="forecast"></div><button id="createBtn" class="primary">Crear torneo</button></form>'+(cup?'<button class="wide" onclick="render()">Cancelar</button>':'')+'</section>'
+ $('formatSelect').value=draftMode
+ $('formatSelect').onchange=e=>{draftMode=e.target.value;keepTeams=false;refreshSetup()}
+ $('courtSelect').onchange=e=>{requestedCourts=Number(e.target.value);refreshSetup()}
  $('form').onsubmit=e=>{
- e.preventDefault();draft=draft.map(clean)
- if(draft.includes('')||new Set(draft.map(canonical)).size!=14)return alert('Introduce 14 nombres distintos. Puedes añadir una inicial.')
- const title=clean($('titleInput').value)
- if(!title)return alert('Escribe un nombre para el torneo.')
- start(mode==='keep'?[...draft]:shuffle([...draft]),mode==='start'?defaults:cup.labels||defaults,title)
+  e.preventDefault()
+  const title=clean($('titleInput').value)
+  if(!title)return alert('Escribe un nombre para el torneo.')
+  if(draft.length<(draftMode==='teams'?8:4)||draft.length>20||new Set(draft.map(canonical)).size!==draft.length)return alert('Revisa la selección de jugadores.')
+  const names=keepTeams?[...draft]:shuffle([...draft])
+  start(names,reuse&&!isA(cup)?cup.labels||defaults:defaults,title,draftMode,+$('courtSelect').value)
  }
+ refreshSetup()
 }
-function count(){$('count').textContent=draft.filter(x=>x.trim()).length+' / 14'}
-function start(names,labels=cup?.labels||defaults,title='Torneo '+(cups.length+1)){
- cup={title,names,labels:[...labels],rounds:[],date:new Date().toLocaleString('es')};linkCup(cup,roster);cups.unshift(cup);advance(range(14));show(1)
+function removeSelected(i){draft.splice(i,1);keepTeams=false;refreshSetup()}
+function spanText(values){
+ const lo=Math.min(...values),hi=Math.max(...values)
+ return lo===hi?String(lo):lo+'–'+hi
+}
+function refreshSetup(){
+ const n=draft.length,am=draftMode==='americano',min=am?4:8
+ updateHeader({mode:draftMode})
+ const max=Math.min(5,Math.max(1,Math.floor(n/4)))
+ $('courtSelect').innerHTML=range(5).map(i=>'<option value="'+(i+1)+'">'+(i+1)+'</option>').join('')
+ $('courtSelect').value=String(requestedCourts)
+ const courts=Math.min(requestedCourts,max)
+ $('count').textContent=n+' / 20'
+ $('requirements').textContent='De '+min+' a 20 jugadores. '+(roster.length?'Selecciona participantes de tu lista.':'Primero, regístralos en Menú → Jugadores guardados.')
+ $('chosen').innerHTML=draft.map((x,i)=>'<button type="button" onclick="removeSelected('+i+')" aria-label="Quitar a '+esc(x)+'">'+esc(x)+' ×</button>').join('')
+ $('createBtn').disabled=n<min||n>20
+ $('createBtn').textContent=am?'Crear americano →':keepTeams?'Crear con los mismos equipos →':'Sortear equipos →'
+ if(n>20){$('forecast').textContent='Máximo 20 jugadores.';return}
+ if(n<min){$('forecast').innerHTML='<p>Faltan '+(min-n)+' para poder empezar.</p>';return}
+ const plan=template(draftMode,n,courts),played=range(n).map(()=>0)
+ for(const row of plan)for(const id of row.flat())played[id]++
+ const repeated=plan.flat().length*2-n*(n-1)/2
+ const rests=played.map(x=>plan.length-x)
+ $('forecast').innerHTML='<div class="note"><b>'+plan.length+' rondas · '+plan.flat().length+' partidos</b><br>Hasta '+courts+' '+(courts===1?'pista':'pistas')+' en uso · '+spanText(played)+' partidos por jugador<br>Descansos por jugador · '+spanText(rests)+'</div><p>'+(am?(repeated?'Hay un número impar de parejas. Una pareja se repite y sus dos jugadores disputan un partido más.':'Cada pareja juega junta una vez.')+(rests.some(x=>x!==1)?' Con esta combinación no cabe un descanso por persona.':''):'Dos equipos de '+Math.floor(n/2)+' y '+Math.ceil(n/2)+' jugadores.'+(n%2?' En el equipo pequeño se repiten algunas parejas.':''))+'</p>'
+}
+function start(names,labels=defaults,title='Torneo '+(cups.length+1),mode='teams',available=5){
+ const courts=Math.min(available,Math.floor(names.length/4))
+ const schedule=template(mode,names.length,courts)
+ cup={title,mode,courts:available,schedule,names,labels:[...labels],rounds:[],date:new Date().toLocaleString('es')}
+ linkCup(cup,roster);cups.unshift(cup);advance(range(names.length));show(isA(cup)?0:1)
 }
 function advance(ids){
- idx=cup.rounds.length;cup.rounds.push(round(ids,idx));save();modal.close();show(0)
+ idx=cup.rounds.length;cup.rounds.push(buildRound(cup,idx,ids));save();modal.close();show(0)
 }
 let gesture=null
 function position(i){return i?'translate3d(calc(-100% - 12px),0,0)':'translate3d(0,0,0)'}
@@ -450,6 +541,7 @@ function leader(teams){
  return order===0?null:order<0?0:1
 }
 function champion(c,teams){
+ if(isA(c))return 'Ganador · '+tournamentNames(c.names)[c.winner].text
  const winner=leader(teams)??c.winner
  return winner==null?'Empate':'Ganador · '+teams[winner].name
 }
@@ -457,8 +549,8 @@ function breakdown(players){
  const adjusted=players.filter(p=>p.adjustment)
  if(!adjusted.length)return ''
  const rows=adjusted.map(p=>{
-  const {extra,won,played}=p.adjustment
-  return '<li>'+esc(p.label.text)+' · +'+points(extra)+' pts · '+(won?'victoria':'derrota')+(played?'':' (sin partidos jugados)')+'</li>'
+  const {extra,won,played,missing}=p.adjustment
+  return '<li>'+esc(p.label.text)+' · +'+points(extra)+' pts · '+missing+' '+(won?'victoria':'derrota')+(missing>1?'s':'')+(played?'':' (sin partidos jugados)')+'</li>'
  }).join('')
  return '<details class="adjustments"><summary>Descansos compensados · '+adjusted.length+'</summary><p>Solo para la clasificación individual. Cada descanso suma la media de puntos del jugador y una victoria si ha ganado tantos partidos como ha perdido o más. En otro caso suma una derrota. La diferencia de tantos se calcula con los partidos reales.</p><ul>'+rows+'</ul></details>'
 }
@@ -506,15 +598,14 @@ function standings(teams,players,ids){
  const sorted=[...players].sort(rank)
  const cells=t=>'<td>'+(t.w+t.l)+'</td><td>'+t.w+'</td><td>'+t.l+'</td><td class="'+(t.adjustment?'adjusted':'')+'">'+points(t.p)+'</td>'
  return '<div class="dual'+(players.some(p=>!Number.isInteger(p.p))?' decimals':'')+'">'+teams.map((t,k)=>{
- const roster=ids.slice(7*k,7*k+7).map(i=>players[i]).sort(rank)
+ const roster=(k?ids.slice(Math.floor(ids.length/2)):ids.slice(0,Math.floor(ids.length/2))).map(i=>players[i]).sort(rank)
  return '<article><h3>'+teamTitle(esc(t.name),k)+'</h3><table><thead><tr><th>Puesto</th><th>PJ</th><th>PG</th><th>PP</th><th>Pts</th></tr></thead><tbody><tr class="totals"><td>Equipo</td>'+cells(t)+'</tr>'+roster.map(p=>'<tr><td><div class="player"><b>'+(sorted.findIndex(q=>rank(q,p)==0)+1)+'º</b>'+playerName(p.label)+'</div></td>'+cells(p)+'</tr>').join('')+'</tbody></table></article>'
- }).join('')+'</div><p>Puesto global entre los 14 jugadores · PJ: partidos jugados · PG: partidos ganados · PP: partidos perdidos · Pts: puntos ganados</p>'+breakdown(players)
+ }).join('')+'</div><p>Puesto global entre los '+ids.length+' jugadores · PJ: partidos jugados · PG: partidos ganados · PP: partidos perdidos · Pts: puntos ganados</p>'+breakdown(players)
 }
 function render(){
  gesture=null
  if(!cup)return setup()
- $('cupTitle').textContent=titleOf(cup)
- document.title=titleOf(cup)+' · VPTKids Teams'
+ updateHeader({mode:cup.mode,title:titleOf(cup)})
  const buttons=['Partidos','Clasificación'].map((x,i)=>'<button aria-pressed="'+(view===i)+'" class="'+(view===i?'on':'')+'" onclick="switchTab('+i+')">'+x+'</button>').join('')
  app.innerHTML='<nav>'+buttons+'</nav><div class="viewport"><div class="track" style="transform:'+position(view)+'">'+panel(0,view)+panel(1,view)+'</div></div>'
 }
@@ -522,23 +613,55 @@ function conjunction(nextName){
  const word=nextName.trimStart().normalize('NFC')
  return /^h?(?:í|i(?![aeiouáéíóú]))/iu.test(word)?' e ':' y '
 }
+const americanRank=(a,b)=>b.d-a.d||b.w-a.w||b.p-a.p
+function orderAmerican(c,players){
+ return players.map((p,id)=>({...p,id})).sort((a,b)=>americanRank(a,b)||(c.tieOrder?c.tieOrder.indexOf(a.id)-c.tieOrder.indexOf(b.id):0))
+}
+function resolveAmerican(c){
+ const players=stats(c).players
+ const sorted=orderAmerican(c,players)
+ const tied=sorted.some((p,i)=>i>0&&!americanRank(p,sorted[i-1]))
+ if(tied){
+  const order=range(players.length)
+  for(let i=order.length-1;i>0;i--){
+   // Cada bit es una cara de la moneda. Se descartan valores fuera de rango.
+   let j
+   do{j=crypto.getRandomValues(new Uint8Array(1))[0]&((1<<Math.ceil(Math.log2(i+1)))-1)}while(j>i)
+   ;[order[i],order[j]]=[order[j],order[i]]
+  }
+  c.tieOrder=order
+ }
+ return orderAmerican(c,players)[0].id
+}
+function americanTable(players,labels){
+ const sorted=orderAmerican(cup,players)
+ return '<div class="american"><table><thead><tr><th>Jugador</th><th>PJ</th><th>PG</th><th>PP</th><th>Pts+</th><th>Pts−</th><th>Dif.</th></tr></thead><tbody>'+sorted.map((p,i)=>{
+ const place=cup.finished?i+1:sorted.findIndex(q=>!americanRank(p,q))+1
+ return '<tr><td><div class="player"><b>'+place+'º</b>'+playerName(labels[p.id])+'</div></td><td>'+(p.w+p.l)+'</td><td>'+p.w+'</td><td>'+p.l+'</td><td>'+p.p+'</td><td>'+p.against+'</td><td>'+(p.d>0?'+':'')+p.d+'</td></tr>'
+ }).join('')+'</tbody></table></div><p>PJ: partidos jugados · PG: partidos ganados · PP: partidos perdidos · Pts+: puntos ganados · Pts−: puntos perdidos · Dif.: diferencia de puntos</p>'+(cup.tieOrder?'<p>Los empates que persistían tras los tres criterios se han resuelto por sorteo.</p>':'')
+}
 function panel(view,active){
+ const am=isA(cup),total=totalRounds(cup)
  const labels=tournamentNames(cup.names)
  let {teams,players}=stats(cup),rs=cup.rounds,r=rs[idx],name=i=>esc(labels[i].text),done=r.games.every(g=>g[2]),last=idx==rs.length-1
  let final=!!cup.finished
  let sides=(cup.labels||defaults).map(esc)
- let h='<section '+(view===active?'':'inert ')+'class="'+(view==1?'ranking':'')+'"><div class="score"><div class="a">'+(view==0?teamTitle(sides[0],0):sides[0])+'</div><b>'+teams[0].p+' – '+teams[1].p+'</b><div class="b">'+(view==0?teamTitle(sides[1],1):sides[1])+'</div></div>'
- if(final)h+='<div class="note finalResult"><b>'+esc(champion(cup,teams))+'</b>Finalizado · '+rs.length+' de 7 rondas'+method(cup)+'</div>'
- else if(rs.length===7&&complete(cup))h+='<button class="primary" onclick="confirmFinish()">Finalizar torneo</button>'
- if(view==1)h+=standings(teams,players.map((p,i)=>({...p,label:labels[i]})),rs.at(-1).ids)
+ let h='<section '+(view===active?'':'inert ')+'class="'+(view==1?'ranking':'')+'">';if(!am)h+='<div class="score"><div class="a">'+(view==0?teamTitle(sides[0],0):sides[0])+'</div><b>'+teams[0].p+' – '+teams[1].p+'</b><div class="b">'+(view==0?teamTitle(sides[1],1):sides[1])+'</div></div>'
+ if(final)h+='<div class="note finalResult"><b>'+esc(champion(cup,teams))+'</b>Finalizado · '+rs.length+' de '+total+' rondas'+method(cup)+'</div>'
+ else if(rs.length===total&&complete(cup))h+='<button class="primary" onclick="confirmFinish()">Finalizar torneo</button>'
+ if(view==1)h+=am?americanTable(players,labels):standings(teams,players.map((p,i)=>({...p,label:labels[i]})),rs.at(-1).ids)
  else{
- h+='<div class="row"><h2>Ronda '+(idx+1)+' de 7</h2><select aria-label="Cambiar ronda" onchange="idx=+this.value;render()">'+rs.map((t,i)=>'<option value="'+i+'" '+(idx==i?'selected':'')+'>Ronda '+(i+1)+'</option>').join('')+'</select></div>'+(final?'':'<p>Toca el marcador para anotar o corregir el resultado.</p>')
+ h+='<div class="row"><h2>Ronda '+(idx+1)+' de '+total+'</h2><select aria-label="Cambiar ronda" onchange="idx=+this.value;render()">'+rs.map((t,i)=>'<option value="'+i+'" '+(idx==i?'selected':'')+'>Ronda '+(i+1)+'</option>').join('')+'</select></div>'+(final?'':'<p>Toca el marcador para anotar o corregir el resultado.</p>')
  h+=r.games.map(([a,b,s],i)=>'<div class="match"><small>Pista 0'+(i+1)+'</small><div class="a">'+a.map(name).join('<br>')+'</div><button '+(final?'disabled style="opacity:1"':'onclick="score('+i+')"')+'>'+(s?s.join(' – '):'＋')+'</button><div class="b">'+b.map(name).join('<br>')+'</div></div>').join('')
- h+='<p class="note">Descansan <b>'+name(r.ids[idx])+conjunction(labels[r.ids[idx+7]].text)+name(r.ids[idx+7])+'</b></p>'
+ const off=resting(r)
+ if(off.length){
+  const lastId=off.at(-1)
+  h+='<p class="note">'+(off.length===1?'Descansa':'Descansan')+' <b>'+(off.length===1?'':off.slice(0,-1).map(name).join(', ')+conjunction(labels[lastId].text))+name(lastId)+'</b></p>'
+ }
  if(done){
  let pts=[0,1].map(k=>r.games.reduce((a,g)=>a+g[2][k],0))
- h+='<p>Ronda '+(idx+1)+' · '+sides[0]+' '+pts[0]+' – '+pts[1]+' '+sides[1]+'</p>'
- if(last&&!final&&rs.length<7)h+='<button class="primary" onclick="same()">Jugar ronda '+(idx+2)+' →</button>'
+ if(!am)h+='<p>Ronda '+(idx+1)+' · '+sides[0]+' '+pts[0]+' – '+pts[1]+' '+sides[1]+'</p>'
+ if(last&&!final&&rs.length<total)h+='<button class="primary" onclick="same()">Jugar ronda '+(idx+2)+' →</button>'
  }
  if(!last)h+='<button class="wide" onclick="idx++;render()">Ronda siguiente →</button>'
  }
@@ -546,13 +669,13 @@ function panel(view,active){
  if(rs.length==1&&!r.games.some(g=>g[2]))h+='<button class="wide" onclick="reshuffle()">Volver a sortear</button>'
  return h+'</section>'
 }
-function reshuffle(){cup.rounds[0]=round(shuffle(range(14)),0);save();render()}
+function reshuffle(){cup.rounds[0]=buildRound(cup,0,shuffle(range(cup.names.length)));save();render()}
 function score(i){
  if(cup.finished)return
  const labels=tournamentNames(cup.names)
  let g=cup.rounds[idx].games[i],sides=(cup.labels||defaults).map(esc)
  const colors=['a','b']
- const headings=sides.map((s,k)=>'<b class="'+colors[k]+'">'+s+'</b>').join('')
+ const headings=isA(cup)?'':sides.map((s,k)=>'<b class="'+colors[k]+'">'+s+'</b>').join('')
  const pairs=sides.map((s,k)=>'<span class="'+colors[k]+'">'+g[k].map(j=>esc(labels[j].text)).join(' / ')+'</span>').join('')
  const scores=range(7).map(n=>sides.map((s,k)=>'<button class="'+colors[k]+'" onclick="setScore('+i+','+k+','+n+')">'+(k?n+' – 7':'7 – '+n)+'</button>').join('')).join('')
  pop('Pista '+(i+1)+' · Ronda '+(idx+1),'<p>Elige el resultado en la columna del ganador.</p><div class="grid resultGrid">'+headings+pairs+scores+'</div>')
@@ -561,16 +684,20 @@ function setScore(i,k,n){
  if(cup.finished)return
  cup.rounds[idx].games[i][2]=k?[n,7]:[7,n]
  save();modal.close();render()
- if(cup.rounds.length===7&&complete(cup)){
+ if(cup.rounds.length===totalRounds(cup)&&complete(cup)){
   closeCup()
  }
 }
 function confirmFinish(){
  if(!cup||cup.finished||!complete(cup))return
  modal.close()
- const early=cup.rounds.length<7,{teams,players}=stats(cup,early),win=leader(teams)
+ if(isA(cup)){
+  pop('Finalizar americano','<p>'+esc(titleOf(cup))+' · '+cup.rounds.length+' de '+totalRounds(cup)+' rondas</p><p>Solo cuentan los partidos jugados. Se ordenará por diferencia de puntos, victorias y puntos ganados. Los empates restantes se resolverán por sorteo. El cierre es definitivo.</p><button class="primary" onclick="closeCup()">Finalizar torneo</button><button onclick="modal.close()">Cancelar</button>')
+  return
+ }
+ const early=cup.rounds.length<totalRounds(cup),{teams,players}=stats(cup,early),win=leader(teams)
  const labels=tournamentNames(cup.names)
- let body='<p>'+esc(titleOf(cup))+' · '+cup.rounds.length+' de 7 rondas</p><p class="note">'+esc(teams[0].name)+' '+teams[0].p+' – '+teams[1].p+' '+esc(teams[1].name)+'</p>'
+ let body='<p>'+esc(titleOf(cup))+' · '+cup.rounds.length+' de '+totalRounds(cup)+' rondas</p><p class="note">'+esc(teams[0].name)+' '+teams[0].p+' – '+teams[1].p+' '+esc(teams[1].name)+'</p>'
  if(early)body+='<p>Se compensarán los descansos en la clasificación individual. El marcador de los equipos se mantiene.</p>'+(cup.rounds.length===1?'<p>Sin partidos jugados, la compensación es de 0 puntos y una victoria por el empate 0–0 en partidos.</p>':'')+breakdown(players.map((p,i)=>({...p,label:labels[i]})))
  body+='<p>Al finalizar, los resultados quedarán cerrados en el historial.</p>'
  if(win===null){
@@ -581,6 +708,7 @@ function confirmFinish(){
 }
 function closeCup(){
  if(!cup||cup.finished||!complete(cup))return
+ if(isA(cup))return recordWinner(resolveAmerican(cup),false)
  const win=leader(stats(cup).teams)
  if(win===null)return toss(true)
  recordWinner(win,false)
@@ -588,7 +716,7 @@ function closeCup(){
 function recordWinner(winner,coin){
  cup.finished=true
  cup.winner=winner
- cup.method=coin?'coin':'score'
+ cup.method=coin?'coin':cup.tieOrder?'random':'score'
  cup.closedAt=new Date().toISOString()
  save();modal.close();idx=cup.rounds.length-1;show(1)
  if(!coin)next()
@@ -617,37 +745,41 @@ function method(c){
 }
 function next(){
  modal.close()
+ if(isA(cup)){
+  pop('Americano finalizado','<p class="note">'+esc(champion(cup))+'</p><button onclick="modal.close();show(1)">Ver clasificación final</button><button class="primary" onclick="setup(\'new\')">Otro americano</button>')
+  return
+ }
  const teams=stats(cup).teams
  pop('Torneo finalizado','<p class="note"><b>'+esc(champion(cup,teams))+'</b><br>'+teams[0].p+' – '+teams[1].p+method(cup)+'</p><button onclick="modal.close();show(1)">Ver clasificación final</button><h3 style="margin-top:16px">¿Otro torneo?</h3><button class="primary" onclick="setup(\'keep\')">Mantener equipos</button><button onclick="repeatDraw()">Sortear de nuevo</button><button onclick="setup(\'new\')">Editar jugadores</button>')
 }
-function same(){if(!cup.finished&&complete(cup)&&cup.rounds.length<7)advance(cup.rounds.at(-1).ids)}
+function same(){if(!cup.finished&&complete(cup)&&cup.rounds.length<totalRounds(cup))advance(cup.rounds.at(-1).ids)}
 function repeatDraw(){
  modal.close()
- pop('Nuevo sorteo','<p>Se mantienen los 14 jugadores y se vuelven a sortear los equipos.</p><input id="repeatTitle" aria-label="Nombre del torneo" maxlength="60" value="Torneo '+(cups.length+1)+'"><button class="primary" onclick="fresh()">Sortear equipos</button>')
+ pop('Nuevo sorteo','<p>Se mantienen los participantes y se vuelven a sortear los equipos.</p><input id="repeatTitle" aria-label="Nombre del torneo" maxlength="60" value="Torneo '+(cups.length+1)+'"><button class="primary" onclick="fresh()">Sortear equipos</button>')
 }
 function fresh(){
  const title=clean($('repeatTitle').value)
  if(!title)return alert('Escribe un nombre para el torneo.')
- start(shuffle(currentNames(cup)),cup.labels||defaults,title)
+ start(shuffle(currentNames(cup)),cup.labels||defaults,title,'teams',cup.courts||3)
 }
 function historyEntry(c,i){
  const teams=stats(c).teams
- const state=c.finished?'Finalizado · '+esc(champion(c,teams))+method(c):'En curso · Ronda '+c.rounds.length+' de 7'
- return '<div class="history"><button onclick="resume('+i+')"><b>'+esc(titleOf(c))+'</b><span>'+esc(c.date)+' · '+teams.map(t=>esc(t.name)+' '+t.p).join(' – ')+'</span><span class="status">'+state+'</span><span>'+(c.finished?'Ver clasificación':'Retomar torneo')+(i===0?' · Actual':'')+'</span></button><button class="remove" aria-label="Borrar '+esc(titleOf(c))+'" onclick="askDelete('+i+')">×</button></div>'
+ const state=c.finished?'Finalizado · '+esc(champion(c,teams))+method(c):'En curso · Ronda '+c.rounds.length+' de '+totalRounds(c)
+ return '<div class="history"><button onclick="resume('+i+')"><small>'+formatName(c)+'</small><b>'+esc(titleOf(c))+'</b><span>'+esc(c.date)+' · '+(isA(c)?c.names.length+' jugadores':teams.map(t=>esc(t.name)+' '+t.p).join(' – '))+'</span><span class="status">'+state+'</span><span>'+(c.finished?'Ver clasificación':'Retomar torneo')+(i===0?' · Actual':'')+'</span></button><button class="remove" aria-label="Borrar '+esc(titleOf(c))+'" onclick="askDelete('+i+')">×</button></div>'
 }
 function menu(){
  const playing=cup&&!cup.finished&&!$('form')
  let actions='<button class="primary" onclick="setup()">Crear nuevo torneo</button>'
  if(playing){
   const ready=complete(cup)
-  actions+='<button '+(ready?'onclick="confirmFinish()"':'disabled')+'>Finalizar torneo</button><p class="finishHint">'+(ready?'Puedes crear otro torneo y retomar este desde el historial.':'Completa las tres pistas de la ronda para finalizar. Puedes retomarla desde el historial.')+'</p>'
+  actions+='<button '+(ready?'onclick="confirmFinish()"':'disabled')+'>Finalizar torneo</button><p class="finishHint">'+(ready?'Puedes crear otro torneo y retomar este desde el historial.':'Completa todas las pistas de la ronda para finalizar. Puedes retomarla desde el historial.')+'</p>'
  }
  pop('Gestión',actions+'<button onclick="toss()">Lanzar moneda</button><button onclick="openPlayers()">Jugadores guardados · '+roster.length+'</button><button onclick="installApp()">Instalar aplicación</button><p style="margin-top:14px">Los datos se guardan en este navegador. Exporta una copia para trasladarlos a otro dispositivo.</p>'+(cup||roster.length?'<button onclick="backup()">Exportar copia</button>':'')+'<button onclick="$(\'file\').click()">Importar copia</button><h3 style="margin-top:20px">Historial</h3>'+cups.map(historyEntry).join(''))
 }
 function askDelete(i){
  const c=cups[i]
  modal.close()
- pop('¿Borrar esta copa?','<p>'+esc(titleOf(c))+' · '+esc(c.date)+(i?'':' · Copa actual')+'</p><p>'+stats(c).teams.map(t=>esc(t.name)+' '+t.p).join(' – ')+'</p><p>Se eliminarán sus resultados de este navegador. Esta acción no se puede deshacer.</p><button onclick="modal.close();menu()">Cancelar</button><button class="primary" onclick="deleteCup('+i+')">Borrar copa</button>')
+ pop('¿Borrar esta copa?','<p>'+esc(titleOf(c))+' · '+esc(c.date)+(i?'':' · Copa actual')+'</p><p>'+(isA(c)?'Americano · '+c.names.length+' jugadores':stats(c).teams.map(t=>esc(t.name)+' '+t.p).join(' – '))+'</p><p>Se eliminarán sus resultados de este navegador. Esta acción no se puede deshacer.</p><button onclick="modal.close();menu()">Cancelar</button><button class="primary" onclick="deleteCup('+i+')">Borrar copa</button>')
 }
 function deleteCup(i){
  cups.splice(i,1)
@@ -667,12 +799,26 @@ $('file').onchange=async e=>{
  if((!legacy&&raw.version!==2)||!Array.isArray(data)||!Array.isArray(players)||(!data.length&&!players.length))throw Error()
  for(let c of data){
  if(c.title!==undefined&&(typeof c.title!=='string'||c.title.length>60))throw Error()
- if(c.winner!==undefined&&![0,1].includes(c.winner))throw Error()
+ if(!Array.isArray(c.names)||c.names.length>20||c.names.length<(isA(c)?4:8))throw Error()
+ const n=c.names.length
+ const permutation=ids=>Array.isArray(ids)&&ids.length===n&&new Set(ids).size===n&&ids.every(j=>Number.isInteger(j)&&j>=0&&j<n)
+ if(c.mode==='teams'||isA(c)){
+  if(!Number.isInteger(c.courts)||c.courts<1||c.courts>5||!Array.isArray(c.schedule)||!c.schedule.length||c.schedule.length>100)throw Error()
+  for(const row of c.schedule){
+   if(!Array.isArray(row)||!row.length||row.length>c.courts||row.some(g=>!Array.isArray(g)||g.length!==4))throw Error()
+   const ids=row.flat()
+   if(new Set(ids).size!==ids.length||ids.some(i=>!Number.isInteger(i)||i<0||i>=n))throw Error()
+   if(!isA(c)&&row.some(g=>g.some((v,j)=>(j<2)!==(v<Math.floor(n/2)))))throw Error()
+  }
+ }else if(c.schedule||n<14)throw Error()
+ if(c.tieOrder&&!permutation(c.tieOrder))throw Error()
+ if((c.winner!==undefined||isA(c)&&c.finished)&&(!Number.isInteger(c.winner)||c.winner<0||c.winner>=(isA(c)?n:2)))throw Error()
  if(c.labels&&(!Array.isArray(c.labels)||c.labels.length!=2||c.labels.some(x=>typeof x!='string')))throw Error()
- if(!Array.isArray(c.names)||!c.names.every(x=>typeof x=='string'&&clean(x)&&x.length<=36)||!Array.isArray(c.rounds)||!c.rounds.length||c.rounds.length>7)throw Error()
+ if(!Array.isArray(c.names)||!c.names.every(x=>typeof x=='string'&&clean(x)&&x.length<=36)||!Array.isArray(c.rounds)||!c.rounds.length||c.rounds.length>totalRounds(c))throw Error()
  c.rounds=c.rounds.map((r,i)=>{
- if(!Array.isArray(r.ids)||r.ids.length!=14||new Set(r.ids).size!=14||!r.ids.every(j=>Number.isInteger(j)&&c.names[j]))throw Error()
- let t=round(r.ids,i)
+ if(!Array.isArray(r.ids)||r.ids.length!==(c.schedule?n:14)||new Set(r.ids).size!==r.ids.length||!r.ids.every(j=>Number.isInteger(j)&&c.names[j]))throw Error()
+ let t=buildRound(c,i,r.ids)
+ if(!Array.isArray(r.games)||r.games.length!==t.games.length)throw Error()
  t.games.forEach((g,j)=>{let s=r.games[j][2];if(s!==null&&!(Array.isArray(s)&&s.length==2&&s.every(Number.isInteger)&&Math.max(...s)==7&&Math.min(...s)>=0&&Math.min(...s)<7))throw Error();g[2]=s})
  return t})
  if(c.finished&&!complete(c))throw Error()
