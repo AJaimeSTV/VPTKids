@@ -200,8 +200,10 @@ button:disabled:hover{outline:none}
 #create .row label,.settings select{flex:1}
 .settings{margin:6px 0 22px}
 .settings select{width:100%;font-size:16px}
-#chosen{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
-#chosen button{font-size:14px;padding:7px 10px;background:#f7f7f7;overflow-wrap:anywhere}
+#chosen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0}
+#chosen>div{display:flex;align-items:center;justify-content:space-between;border:1px solid #e3e3e3;border-radius:10px;background:#f7f7f7;padding-left:9px}
+#chosen span{font-size:14px;font-weight:600;line-height:1.2;overflow-wrap:anywhere;min-width:0;padding:7px 0}
+#chosen button{flex:none;padding:0;width:36px;min-height:40px;align-self:stretch;border:0;background:transparent;color:#bd082e;font-size:22px}
 #forecast .note{margin-bottom:10px}
 #forecast p{margin:10px 0 18px}
 .history small{color:#af1030;font-size:10px}
@@ -226,7 +228,8 @@ button:disabled:hover{outline:none}
 #formatTag:empty,#brandSubtitle[hidden]{display:none}
 #formatTag:empty + h1{font-size:clamp(38px,10vw,62px);margin:0}
 #create h2{display:flex;align-items:center;gap:10px;margin:0}
-#newPlayer{display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:#cd0022;color:#fff;font-size:26px;line-height:1;padding:0}
+#newPlayer{position:relative;display:grid;place-items:center;width:27px;height:27px;border:0;border-radius:50%;background:#cd0022;color:#fff;font-size:20px;line-height:1;padding:0}
+#newPlayer::after{content:"";position:absolute;inset:-7px}
 #courtSelect + .row{margin-bottom:12px}
 </style>
 <header><div class="row"><div><button onclick="menu()">Menú ☰</button></div></div>
@@ -480,18 +483,18 @@ function refreshSetup(){
  for(let i=1;i<=7;i++)$('court'+i).setAttribute('aria-pressed',String(chosenCourts.includes(i)))
  const courts=Math.min(requestedCourts,max)
  $('count').textContent=n+' / 20'
- $('chosen').innerHTML=draft.map((x,i)=>'<button type="button" onclick="removeSelected('+i+')" aria-label="Quitar a '+esc(x)+'">'+esc(x)+' ×</button>').join('')
+ $('chosen').innerHTML=draft.map((x,i)=>'<div><span>'+esc(x)+'</span><button type="button" onclick="removeSelected('+i+')" aria-label="Quitar a '+esc(x)+'">×</button></div>').join('')
  $('createBtn').disabled=!requestedCourts||n<min||n>20||(!am&&n%2!==0)
  $('createBtn').textContent=am?'Crear americano →':keepTeams?'Crear con los mismos equipos →':'Sortear equipos →'
  if(n>20){$('forecast').textContent='Máximo 20 jugadores.';return}
  if(n<min){$('forecast').innerHTML='<p>Faltan '+(min-n)+' para poder empezar.</p>';return}
  if(!am&&n%2){$('forecast').innerHTML='<p>Añade o quita un jugador para formar dos equipos iguales.</p>';return}
  if(!requestedCourts){$('forecast').innerHTML='<p>Elige las pistas que vas a usar.</p>';return}
- const plan=template(draftMode,n,courts),played=range(n).map(()=>0)
- for(const row of plan)for(const id of row.flat())played[id]++
- const repeated=plan.flat().length*2-n*(n-1)/2
- const rests=played.map(x=>plan.length-x)
- $('forecast').innerHTML='<div class="note"><b>'+plan.length+' rondas · '+plan.flat().length+' partidos</b><br>Hasta '+courts+' '+(courts===1?'pista':'pistas')+' a la vez'+(requestedCourts>max?' · Se rotarán las pistas':'')+'<br>'+spanText(played)+' partidos por jugador<br>Descansos por jugador · '+spanText(rests)+'</div><p>'+(am?(repeated?'Todos juegan con todos. Para igualar los descansos, cada jugador repite '+(n%2?'con dos compañeros.':'con un compañero.'):'Cada pareja juega junta una vez.')+(rests.some(x=>x!==1)?' Con esta combinación no cabe un descanso por persona.':''):'Dos equipos de '+(n/2)+' jugadores.')+'</p>'
+ const plan=template(draftMode,n,courts)
+ const games=plan.map(row=>row.length),rests=games.map(count=>n-4*count)
+ const matches=spanText(games).replace('–',' a ')+(Math.max(...games)===1?' partido':' partidos')
+ const rest=rests.every(x=>x===0)?'sin descansos':rests.every(x=>x===1)?'1 jugador descansa':Math.min(...rests)===0?'descansan hasta '+Math.max(...rests)+' jugadores':spanText(rests).replace('–',' a ')+' jugadores descansan'
+ $('forecast').innerHTML='<div class="note"><b>'+plan.length+' rondas de '+matches+' y '+rest+'</b></div>'
 }
 function start(names,labels=defaults,title='Torneo '+(cups.length+1),mode='teams',available=5,courtIds=null){
  if(mode==="teams"&&names.length%2){modal.close();setup(true);return}
