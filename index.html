@@ -217,6 +217,9 @@ button:disabled:hover{outline:none}
 .american .person{font-size:14px}
 #formatTag{font-size:10px}
 }
+#courtSelect{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:9px 0 22px}
+#courtSelect button{min-width:0;padding:0;height:44px;background:white;color:#111;border:1px solid #ccc;font-size:17px;font-weight:800;border-radius:10px}
+#courtSelect button[aria-pressed=true]{color:white;background:#cd0022;border-color:#cd0022}
 </style>
 <header><div class="row"><div><button onclick="menu()">Menú ☰</button></div></div>
 <div class="hero"><div><span id="formatTag">Por equipos</span><h1 id="cupTitle">Nuevo torneo</h1><div class="subtitle">VPTKids Teams</div></div><img width="112" height="112" alt="Stadium Venecia" src="data:image/png;base64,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"></div></header>
@@ -416,7 +419,16 @@ function submitPlayer(e){
  input.focus()
 }
 function titleOf(c){return c.title||'Torneo · '+c.date}
-let draftMode='teams',keepTeams=false,requestedCourts=5
+let draftMode='teams',keepTeams=false,chosenCourts=[]
+function toggleCourt(n){
+ chosenCourts=chosenCourts.includes(n)?chosenCourts.filter(x=>x!==n):[...chosenCourts,n].sort((a,b)=>a-b)
+ refreshSetup()
+}
+function courtNumber(i){
+ if(!cup.courtIds)return i+1
+ const offset=cup.courtIds.length>Math.floor(cup.names.length/4)?cup.schedule.slice(0,idx).reduce((a,r)=>a+r.length,0):0
+ return cup.courtIds[(offset+i)%cup.courtIds.length]
+}
 function updateHeader(c){
  $('formatTag').textContent=formatName(c)
  $('cupTitle').textContent=c.title||'Nuevo torneo'
@@ -428,21 +440,22 @@ function setup(mode='start'){
  modal.close()
  const reuse=mode!=='start'&&cup
  draftMode=reuse&&isA(cup)?'americano':'teams'
- requestedCourts=reuse?(cup.courts||3):5
+ chosenCourts=reuse?[...(cup.courtIds||range(cup.courts||3).map(i=>i+1))]:[]
  keepTeams=mode==='keep'&&!isA(cup)
  draft=reuse?currentNames(cup):[]
- app.innerHTML='<section id="create"><form id="form"><label for="titleInput">Nombre del torneo</label><input id="titleInput" autocomplete="off" maxlength="60" required onfocus="this.select()" placeholder="Ej. Copa de primavera" value="'+esc('Torneo '+(cups.length+1))+'"><div class="row"><label for="formatSelect">Formato</label><label for="courtSelect">Pistas disponibles</label></div><div class="row settings"><select id="formatSelect"><option value="teams">Por equipos</option><option value="americano">Americano</option></select><select id="courtSelect"></select></div><div class="row"><h2>Jugadores</h2><span class="pill" id="count"></span></div><p id="requirements"></p><button class="wide" type="button" onclick="openPlayers(true)">Elegir jugadores</button><div id="chosen"></div><div id="forecast"></div><button id="createBtn" class="primary">Crear torneo</button></form>'+(cup?'<button class="wide" onclick="render()">Cancelar</button>':'')+'</section>'
+ app.innerHTML='<section id="create"><form id="form"><label for="titleInput">Nombre del torneo</label><input id="titleInput" autocomplete="off" maxlength="60" required onfocus="this.select()" placeholder="Ej. Copa de primavera" value="'+esc('Torneo '+(cups.length+1))+'"><label for="formatSelect">Formato</label><div class="row settings"><select id="formatSelect"><option value="teams">Por equipos</option><option value="americano">Americano</option></select></div><div class="row"><label id="courtLabel">Pistas</label><span class="pill" id="courtCount"></span></div><div role="group" aria-labelledby="courtLabel" id="courtSelect"></div><div class="row"><h2>Jugadores</h2><span class="pill" id="count"></span></div><p id="requirements"></p><button class="wide" type="button" onclick="openPlayers(true)">Elegir jugadores</button><div id="chosen"></div><div id="forecast"></div><button id="createBtn" class="primary">Crear torneo</button></form>'+(cup?'<button class="wide" onclick="render()">Cancelar</button>':'')+'</section>'
  $('formatSelect').value=draftMode
  $('formatSelect').onchange=e=>{draftMode=e.target.value;keepTeams=false;refreshSetup()}
- $('courtSelect').onchange=e=>{requestedCourts=Number(e.target.value);refreshSetup()}
+
  $('form').onsubmit=e=>{
   e.preventDefault()
   const title=clean($('titleInput').value)
   if(!title)return alert('Escribe un nombre para el torneo.')
+  if(!chosenCourts.length)return alert('Elige al menos una pista.')
   if(draftMode==='teams'&&draft.length%2)return alert('Elige un número par de jugadores.')
   if(draft.length<(draftMode==='teams'?8:4)||draft.length>20||new Set(draft.map(canonical)).size!==draft.length)return alert('Revisa la selección de jugadores.')
   const names=keepTeams?[...draft]:shuffle([...draft])
-  start(names,reuse&&!isA(cup)?cup.labels||defaults:defaults,title,draftMode,+$('courtSelect').value)
+  start(names,reuse&&!isA(cup)?cup.labels||defaults:defaults,title,draftMode,chosenCourts.length,chosenCourts)
  }
  refreshSetup()
 }
@@ -455,28 +468,31 @@ function refreshSetup(){
  const n=draft.length,am=draftMode==='americano',min=am?4:8
  updateHeader({mode:draftMode})
  const max=Math.min(5,Math.max(1,Math.floor(n/4)))
- $('courtSelect').innerHTML=range(5).map(i=>'<option value="'+(i+1)+'">'+(i+1)+'</option>').join('')
- $('courtSelect').value=String(requestedCourts)
+ const requestedCourts=chosenCourts.length
+ $('courtCount').textContent=requestedCourts?requestedCourts+' de 7':'Elige una o varias'
+ if(!$('courtSelect').innerHTML)$('courtSelect').innerHTML=range(7).map(i=>'<button id="court'+(i+1)+'" type="button" aria-label="Pista '+(i+1)+'" onclick="toggleCourt('+(i+1)+')">'+(i+1)+'</button>').join('')
+ for(let i=1;i<=7;i++)$('court'+i).setAttribute('aria-pressed',String(chosenCourts.includes(i)))
  const courts=Math.min(requestedCourts,max)
  $('count').textContent=n+' / 20'
  $('requirements').textContent=(am?'De 4 a 20 jugadores. ':'De 8 a 20 jugadores, siempre en número par. ')+(roster.length?'Selecciona participantes de tu lista.':'Primero, regístralos en Menú → Jugadores guardados.')
  $('chosen').innerHTML=draft.map((x,i)=>'<button type="button" onclick="removeSelected('+i+')" aria-label="Quitar a '+esc(x)+'">'+esc(x)+' ×</button>').join('')
- $('createBtn').disabled=n<min||n>20||(!am&&n%2!==0)
+ $('createBtn').disabled=!requestedCourts||n<min||n>20||(!am&&n%2!==0)
  $('createBtn').textContent=am?'Crear americano →':keepTeams?'Crear con los mismos equipos →':'Sortear equipos →'
  if(n>20){$('forecast').textContent='Máximo 20 jugadores.';return}
  if(n<min){$('forecast').innerHTML='<p>Faltan '+(min-n)+' para poder empezar.</p>';return}
  if(!am&&n%2){$('forecast').innerHTML='<p>Añade o quita un jugador para formar dos equipos iguales.</p>';return}
+ if(!requestedCourts){$('forecast').innerHTML='<p>Elige las pistas que vas a usar.</p>';return}
  const plan=template(draftMode,n,courts),played=range(n).map(()=>0)
  for(const row of plan)for(const id of row.flat())played[id]++
  const repeated=plan.flat().length*2-n*(n-1)/2
  const rests=played.map(x=>plan.length-x)
- $('forecast').innerHTML='<div class="note"><b>'+plan.length+' rondas · '+plan.flat().length+' partidos</b><br>Hasta '+courts+' '+(courts===1?'pista':'pistas')+' en uso · '+spanText(played)+' partidos por jugador<br>Descansos por jugador · '+spanText(rests)+'</div><p>'+(am?(repeated?'Todos juegan con todos. Para igualar los descansos, cada jugador repite '+(n%2?'con dos compañeros.':'con un compañero.'):'Cada pareja juega junta una vez.')+(rests.some(x=>x!==1)?' Con esta combinación no cabe un descanso por persona.':''):'Dos equipos de '+(n/2)+' jugadores.')+'</p>'
+ $('forecast').innerHTML='<div class="note"><b>'+plan.length+' rondas · '+plan.flat().length+' partidos</b><br>Hasta '+courts+' '+(courts===1?'pista':'pistas')+' a la vez'+(requestedCourts>max?' · Se rotarán las pistas':'')+'<br>'+spanText(played)+' partidos por jugador<br>Descansos por jugador · '+spanText(rests)+'</div><p>'+(am?(repeated?'Todos juegan con todos. Para igualar los descansos, cada jugador repite '+(n%2?'con dos compañeros.':'con un compañero.'):'Cada pareja juega junta una vez.')+(rests.some(x=>x!==1)?' Con esta combinación no cabe un descanso por persona.':''):'Dos equipos de '+(n/2)+' jugadores.')+'</p>'
 }
-function start(names,labels=defaults,title='Torneo '+(cups.length+1),mode='teams',available=5){
+function start(names,labels=defaults,title='Torneo '+(cups.length+1),mode='teams',available=5,courtIds=null){
  if(mode==="teams"&&names.length%2){modal.close();setup(true);return}
  const courts=Math.min(available,Math.floor(names.length/4))
  const schedule=template(mode,names.length,courts)
- cup={title,mode,courts:available,schedule,names,labels:[...labels],rounds:[],date:new Date().toLocaleString('es')}
+ cup={title,mode,courts:available,courtIds:courtIds?[...courtIds]:undefined,schedule,names,labels:[...labels],rounds:[],date:new Date().toLocaleString('es')}
  linkCup(cup,roster);cups.unshift(cup);advance(range(names.length));show(isA(cup)?0:1)
 }
 function advance(ids){
@@ -655,7 +671,7 @@ function panel(view,active){
  if(view==1)h+=am?americanTable(players,labels):standings(teams,players.map((p,i)=>({...p,label:labels[i]})),rs.at(-1).ids)
  else{
  h+='<div class="row"><h2>Ronda '+(idx+1)+' de '+total+'</h2><select aria-label="Cambiar ronda" onchange="idx=+this.value;render()">'+rs.map((t,i)=>'<option value="'+i+'" '+(idx==i?'selected':'')+'>Ronda '+(i+1)+'</option>').join('')+'</select></div>'+(final?'':'<p>Toca el marcador para anotar o corregir el resultado.</p>')
- h+=r.games.map(([a,b,s],i)=>'<div class="match"><small>Pista 0'+(i+1)+'</small><div class="a">'+a.map(name).join('<br>')+'</div><button '+(final?'disabled style="opacity:1"':'onclick="score('+i+')"')+'>'+(s?s.join(' – '):'＋')+'</button><div class="b">'+b.map(name).join('<br>')+'</div></div>').join('')
+ h+=r.games.map(([a,b,s],i)=>'<div class="match"><small>Pista 0'+courtNumber(i)+'</small><div class="a">'+a.map(name).join('<br>')+'</div><button '+(final?'disabled style="opacity:1"':'onclick="score('+i+')"')+'>'+(s?s.join(' – '):'＋')+'</button><div class="b">'+b.map(name).join('<br>')+'</div></div>').join('')
  const off=resting(r)
  if(off.length){
   const lastId=off.at(-1)
@@ -681,7 +697,7 @@ function score(i){
  const headings=isA(cup)?'':sides.map((s,k)=>'<b class="'+colors[k]+'">'+s+'</b>').join('')
  const pairs=sides.map((s,k)=>'<span class="'+colors[k]+'">'+g[k].map(j=>esc(labels[j].text)).join(' / ')+'</span>').join('')
  const scores=range(7).map(n=>sides.map((s,k)=>'<button class="'+colors[k]+'" onclick="setScore('+i+','+k+','+n+')">'+(k?n+' – 7':'7 – '+n)+'</button>').join('')).join('')
- pop('Pista '+(i+1)+' · Ronda '+(idx+1),'<p>Elige el resultado en la columna del ganador.</p><div class="grid resultGrid">'+headings+pairs+scores+'</div>')
+ pop('Pista '+courtNumber(i)+' · Ronda '+(idx+1),'<p>Elige el resultado en la columna del ganador.</p><div class="grid resultGrid">'+headings+pairs+scores+'</div>')
 }
 function setScore(i,k,n){
  if(cup.finished)return
@@ -763,7 +779,7 @@ function repeatDraw(){
 function fresh(){
  const title=clean($('repeatTitle').value)
  if(!title)return alert('Escribe un nombre para el torneo.')
- start(shuffle(currentNames(cup)),cup.labels||defaults,title,'teams',cup.courts||3)
+ start(shuffle(currentNames(cup)),cup.labels||defaults,title,'teams',cup.courts||3,cup.courtIds)
 }
 function historyEntry(c,i){
  const teams=stats(c).teams
@@ -806,7 +822,8 @@ $('file').onchange=async e=>{
  const n=c.names.length
  const permutation=ids=>Array.isArray(ids)&&ids.length===n&&new Set(ids).size===n&&ids.every(j=>Number.isInteger(j)&&j>=0&&j<n)
  if(c.mode==='teams'||isA(c)){
-  if(!Number.isInteger(c.courts)||c.courts<1||c.courts>5||!Array.isArray(c.schedule)||!c.schedule.length||c.schedule.length>100)throw Error()
+  if(!Number.isInteger(c.courts)||c.courts<1||c.courts>7||!Array.isArray(c.schedule)||!c.schedule.length||c.schedule.length>100)throw Error()
+  if(c.courtIds!==undefined&&(!Array.isArray(c.courtIds)||c.courtIds.length!==c.courts||new Set(c.courtIds).size!==c.courts||c.courtIds.some(x=>!Number.isInteger(x)||x<1||x>7)))throw Error()
   for(const row of c.schedule){
    if(!Array.isArray(row)||!row.length||row.length>c.courts||row.some(g=>!Array.isArray(g)||g.length!==4))throw Error()
    const ids=row.flat()
