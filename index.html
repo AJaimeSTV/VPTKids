@@ -44,8 +44,9 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;marg
 th,td{text-align:right;padding:10px 4px;border-bottom:1px solid #eeeeee}
 th{font-size:12px;color:#56565c}td:first-child,th:first-child{text-align:left;overflow-wrap:anywhere;max-width:35vw}
 article td.earned,.american td:last-child{font-weight:800;background:#ffe6ec}
-.record{white-space:nowrap;letter-spacing:-.03em}
-.american th:nth-child(2){width:19%}
+.ranking :is(th:nth-child(2),td.record){white-space:nowrap;letter-spacing:.065em}
+.dual :is(th:nth-child(2),td.record){letter-spacing:.04em}
+.american th:nth-child(2){width:27%}
 @media(max-width:480px){.dual .record{font-size:calc(var(--size)*.88)}.dual tr.totals td:not(:first-child){font-size:calc(var(--size)*.83)}}details p{margin:12px 0 0}
 @media(max-width:540px){.hero svg{width:36%}.hero{padding:24px 0 30px}.grid{gap:8px}label{gap:4px;padding-left:5px}input{padding:10px 6px}h2{font-size:20px}table,.match{font-size:14px}.row button{font-size:13px}.score b{font-size:28px}}
 header{border-top:5px solid #e7093a}
@@ -63,7 +64,7 @@ article:first-child h3{background:#d30734}
 article h3 b{white-space:nowrap}
 article table{table-layout:fixed;margin:0;font-size:17px;font-weight:550}
 article th{font-size:14px}
-article th:nth-child(2){width:21%}
+article th:nth-child(2){width:27%}
 article td.earned{font-size:18px}
 article th,article td{padding:9px 2px;text-align:center}
 article :is(th,td):first-child{width:49%;text-align:left}
@@ -98,9 +99,10 @@ article table{--size:clamp(14px,3.8vw,17px);font-size:var(--size)}
 article th,article td{padding:10px 0;font-size:var(--size)}
 article th{font-size:clamp(11px,3vw,14px)}
 article td.earned{font-size:var(--size)}
-article th:nth-child(2){width:calc(var(--size)*3.25)}
+article th:nth-child(2){width:calc(var(--size)*3.75)}
+article .totals td:not(:first-child){font-size:calc(var(--size)*.9)}
 article :is(th,td):first-child{width:auto}
-article th:nth-child(n+3){width:calc(var(--size)*1.95)}
+article th:nth-child(n+3){width:calc(var(--size)*1.72)}
 .player{gap:7px}.player b{font-size:calc(var(--size) + 2px);min-width:1.48em}
 .person{font-size:var(--size)}
 .ranking>p{padding:6px}
@@ -218,6 +220,7 @@ button:disabled:hover{outline:none}
 .american th,.american td{padding:10px 1px}
 .american td{font-size:14px}
 .american th:first-child,.american td:first-child{width:38%}
+.american th:nth-child(2){width:26%}
 .american .player{gap:4px}
 .american .person{font-size:14px}
 #formatTag{font-size:10px}
