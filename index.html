@@ -319,6 +319,22 @@ nav{position:sticky;top:var(--tab-top);z-index:5}
  #drawResult.revealed strong{animation:drawReveal .42s ease-out}
  @keyframes drawReveal{0%{opacity:0;transform:scale(.7)}65%{transform:scale(1.05)}100%{opacity:1;transform:scale(1)}}
 }
+#modal .clearScore{display:block;width:fit-content;margin:14px auto 0;color:#b5042c;border:0;background:#fff0f3;padding:10px 18px;font-size:15px}
+.finishReview{margin-top:16px}
+.reviewHead{background:#121212;color:white;text-align:center;border-radius:14px;border-top:4px solid #e7093a;padding:15px;margin:12px 0}
+.reviewHead small{font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#ff9ab3;font-size:11px}
+.reviewHead strong{display:block;font-style:italic;letter-spacing:-.04em;font-size:clamp(26px,7vw,34px);line-height:1.12;margin-top:3px}
+.topPair{text-align:center;margin:14px 0 8px;font-weight:650}
+.podium{display:grid;gap:6px;list-style:none;padding:0;margin:10px 0}
+.podium li{display:flex;align-items:center;gap:11px;border-radius:11px;background:#f5f5f6;padding:10px}
+.podium li:first-child{background:#fff0f3}
+.podium b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none;background:#d9aa48;color:#171717}
+.podium li:nth-child(2) b{background:#d4d7dd}
+.podium li:nth-child(3) b{background:#dfad89}
+.podium strong{min-width:0;font-size:17px}
+.podium span{margin-left:auto;font-size:14px;font-weight:700;white-space:nowrap}
+.reviewCoin{display:flex;gap:12px;align-items:center;justify-content:center;font-size:14px}
+.reviewCoin .coin{font-size:60px;flex:none;margin:0}
 </style>
 <header id="mast"><div class="row"><div><button onclick="menu()">Menú ☰</button></div></div>
 <div class="hero"><div><span id="formatTag"></span><h1 id="cupTitle">VPTKids</h1><div id="brandSubtitle" hidden class="subtitle">VPTKids</div></div><img width="112" height="112" alt="Stadium Venecia" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAAAt1BMVEVHcEzrN17oFkHuW3rwYIHwbIjsRGjnCzrpLk7pNFTnCzrnET7qLlbnEEBHcEzjACTnCTr////lCDrlATLjACHmBDfiAB3iABnkACn///zjACXhABPlAS3nDTznFz/tU2rrPl3uXXTnCTzsSGP/9fLrNlXoIET1maXqL1TwaX7pJUv96uj7zdHpLUz2pa7lDTT4tbzxe47939/fAAj3rbXxc4X5vcTzhpf6xcn//fn0jp3lDTz71tg/nM4iAAAAEHRSTlMAk9Y/jRNnqeHnsMfA8gCxf6vahQAADPVJREFUeNrEWm13qjoTPd/uc9f98EgCISQ5EBqCAiIq4lv8/7/rTkJt7akvLdh16WpXi5bZmeyZ2TPx169P11+zv3/o0v/8+sr1fxl5P3Md/v4SgL/C4ocARP/7GoCGT/9bAIay+X8LwJD6MGqvvflumc2zoQAQMjwdbr5KVddwFtD5CADBcBpUMVMxQ8woOR0IYIImI2gwbWsjTF2aOGx1NgzAZGJpkA3i2Q5jjFCjU0214moogMkwGlS7OsyNQQgJWkij6+QwFMAE4e/TYJ1zUnYmABIhnGuMfV0NBmAM9b9Lg5SX4H4wj/McNRgrHXaDAcAmkPxrNIiiZQ91Q5AxDSBo0pRaGGkqV4MBgBPC9EtlSZmaue3KaiY1ht0TywWzjmh0s4pGAPgSDaJM5obyDfw616nCEMMQBLpxe8E+RPN3AUA28PePEWzyGiG/dimgyVlgYPcaZpD9EnE1wgOwoV+hQddi8LaFmhXK5HFgw9B+wwNonI3xACDgyUMAewZxh8jm9c8dQe4CR0wQ+yBuvg1gAs/hx4cIlhqhgG49sLXdbiXwH2gwcVwIV94oAOADQR7SYBsihM3uYHeDE2qsdahnBouZGAtg8gUaRFD/EGK1d1jUUsPmw38FQZCXeSxDNRYAPOwxDTY+BJysZm2sVG53X+SQEepEqM36CQAe0iCa2wIIoYcRpijAVORpTBOtmrXnjQcweXlIgyUJbPnB2mCDaqmSJCapavzOy9ZVdhgLwBg/vk+DBYfYNwz8H2NTS1k2vkpRmFQLjI2Ju2gcAEeDu0WhiIH4VG6KHSRgATaxTimJo2VLEMW07UYCeEGovUGDZZqs1t5JisCwtFM5hhKYJDJOGkzmXkMPCyiQgq5HegDKEtDgmhOShvFml9UUdr+By9h63DR50pDUW7cr70SAn/l0LICJIUCDzwg2wsRIcBMbZQSj1JUAAybrONx4VZh4UdcyavR+LIAb2SANkxz4hxtcJiopEoZdEcTU0HYJ/mm3UCJzzNhiPADEd58BzBOoxNhaxUbrOpWQhhCOE4nz5QGUQsPBcnSaH0ZvASAQZPsZQd0KVtYBAq9jShtVN1AHcJnWiz5D8TapRieid4lYfcqBi1rogvEQRCi2dMA4gLyBmf/a4W9Ji3eHpwAABB8ry7kSeaeu26mWNyrGWJSl3RDQJ8v+9VPctvnyKQBAYFyjwetK024vWakhCQdWRRhKF6+9SkLIWRWMA3CLBm/aPNNGzRwjrZQSZJb04b8iuO218VgAk2s0+FASWpsJeillEAvbfuUJweH+OQBeuLrbmqUU9wAgbCEyMHe7v6eId08BYPPR6n5dDINXygb5rI5Zs3UAAl48CcALvkMDVxghGbp34pmqY0TJrFuVOOg7p2d4AIrCbRpslUyTHJ8lvWtUGeECfuyfBMBuwk0azAlnLI9tS+J0qU0ILiRjffSeBgCywS0a7LixFl/jwNKwlhgRVjdAwehpACY3aTANXUuEdU6Ng4BnCTVpsskO3hM9YH7fosGeWXGMhCxy0QMAdX4pJ5/kAaCBvD6frFkvSOpOC9seWaUcV88HcDMbrELbFUKktLLBLy4fCrN+FgATkMC8TS6W1wCcGmzlAN5NF51vS8Jl1zwaQBBDRjlXZtZcpUHiW8c3RyhNmhjbHxtWVk8CwGaeYuhcFMKrpxoFscuO7aKXLXMTAkOa+VMAGGoBwOrPEvEjDdb7yqoPAUXA5G7EuTTE/AZCGJ8sxswHbIFHLyCt6SxSzAjf0QEakPCSBkfmx+m0ZAZWTbp+LpTNOMW2T6JnxgzxAMoFRJRYKSbAA5TqqZ082BGUH7/zG/ydYxLa2DOmPefqSja50gFC4XEwgIBs14Qislz7wAFJybKiAeabEw0us0HRpqkJXFuCSDyP3g4uVrXViEKuhwIwVEONoUJ7CQcP8DoqiJ0eFkBHw9+azmOjABESPiGtPrzTM1pyqM4QwNPhIxqSAwLGTluSL2Z8l2HGp1HKbcl7p0G0aENGiFHdcVpFl/EBgQOMabqBmtDWNl56c8pmkoRtSEpN/aMH9t1us7cRSLSQJRSdz4F5DCdB3rzOS4dsASi7sPY2jHO5mu4S1pKdtY+t7jEmlA8H6D6UhiTNhoehIYzUCa/7NayTtigIDRtb9O0cs7tv/+jDXvnJ8DzAVLSXmLXyrb1atQSbKYh9J3s+ZoPPBZoIG7ByMACQdUXlTdvLUWHSwvOmMT4XhfVt+6eY2W6dpMMOLNwSESFKveVSp/xYuTIhJDiIL0sDffv8Mud2bIn5sBkRhA8hPkQ2/2NWqkjL3QvitysKN2lQMb+sKYr5ZtgW4Dwt0jQtEvaR6yuu7P20mLlQwHxzs0lo65RzdRw0poPeTh4OWZZ5pz8A7NqFB/cPXue7N96mwWG7PywX70cW3+VAENsrR0T/UfRR7l4JHE0mJrz3iYdo6ImJrSwCwxVyZk6Xj5wRzu0L+KzQ0KNsMPTYznU1RK279tLAhsutIk7/ojNb+CZ6OoD+4IfOKijrhL5Pq6s8hHtZcp4EuIaR0fXzPeBUNVVbCbXwXddVGvo/Jucde1u/G2Dp6AcAOEVGGCa7grPiBCbWu6ZNpowyJ34u3oZ48SMA3MAL9EfCSCvKsjQtF9IDldEfi13m7PALNBgmSsF+SlhRgOcZ6VaMaW9J6KUDvkyDIYooCK3+wOaw4+VatjsvplxDG+rOxj5OLh7T4PsHlwgxWH+LyCqKIR0pYrwdMaAOTxijT8Pk4gdIGIhFByWNnTbcNSbhNAMxRPS8xB840NNg8QNRYJhLOTJGDgDOE2CfoQz9QQKnoOnpB0jYnwMz3Ldmrifpb15B8IgGQwA4S6ZPik5jv5pH6Fr/2BZPj4LzaiEpzg6S9ubdscg1AA9oMESWT9wpeG92Fp/towm6PtG/T4NhHrC2jPOEO5OySrBxNybmEuc5G9TR0wC8CGY/EAKOFYyJwLb6AWaMYvRiS7C7aW0HmNqbpkdwLxt8Uw8EZR2EoD5Dms90zEKrQ02tyyYkzCc013CTnG/iMHTDwbsffPmeIkIgxtfTRMuV/WBgtu3kLF1UIPTWx0Srf4u30uVGYRico2F3ts1sagdwHRpgcnCkJdAlhOK8/3OtbM400OK0M1H/mG/aSJE/yZJRC9CzNnZcgL76VTaQ9IAWyA23JjRvGLunISU9gF3P4Tdc76FnmlHKrYHvaQo3PK4vwZCqX2QD2ZqQ6BpzXXcLnb+mUx+WGFoVrQESAeocXG78MjQ7pyHlDGDM0EEfFAFCgcYrM40boIslMFE88lUupLzG7KSBpAeIl0QbTMnSc+LYMeEEwtYxjoPINSjZliApwFcDV+m5iwbyUQANbpIWjeEuTcoxgFPycgE+7o5ErQq59mlISQ/Qw1uh5hSGhZpdEqYtYJy+8yhQUdXXttJAtjMilDs6iCyDztHqGMSZvYRM6HtOEEQbQikHgxKMD4Za17KtQ7FXRAGXkmQNofWqWuq0USaiVhpI54HVFrTrGtpYFg82HouWZS3pApbIEiAPCQFqC8Kap2gbDWQzoSPSje2IrT5lthklPPGs4wOA4hL+dLSLbLSOIwufVSktNLgmCiQkpGrTBy00kPQA3q6OEG5Pb4HpuuLIWacHy7cyATocDHfimNr48JvcgPNWYe6vvxUF0JrDoev6iJMOsrLvMir4hwHEOfOY/wpnMmfifut/rBPZP/t7UYBpTvgF1Bs55XWNALjIHwAskzQhPDUzdvGOM/sOB2j0xnPt3j2GL2l4eMV4aQbpS+KsGC5AzwfQLkF0WSKez0ZL1wM8y72Uqfb9dCq3tBV8zOjFHrD59tqhVt4W2kn+wus9dJziiuQtcOIaLL7eKQcTql6WyWfZQPKKBiiHVlF2tOHs1+mrd8wg1IEAyKxAF8CDhfSFxszMM1q6lTMaSHKAX5MJGpJ8DoAv+c1Ezk2Cz0BCF5S16GcGTa/lQNmVdUjZMtWLtnYNCRo8XbcFlfZKTYmwxqphQ/vMRT0G99TzP61QfUtW/DS1VCpZw6j2XvHjUOxu1MuAYelK3oPxLlC0grXKWaG+OPUanVnX/FM5Ih/+6mWA8qyenat7oQbVQO6eL9SeHQpFNoiUXgaMp7jmUK4YzfaiKYWvvRcPEupFNjDz/3+Y9DJg8tC4hBOaxAYLWxDLX1+jWUeH/hkNvOGgn4yJ2vjbepiu3gQ0Y3IuMLT0ybkf9JUh2bOWT2k+SHmAv9XYZKNJbwMGD8RQP/28hkN6uQDj+V8J/RAJo2eoxTuFqLg6/CEwVWP+qRA8fRgPJGWs3HXL8M8U48oAMh3efSqKMhn8tEyUablJ+P7nP76XCffCB2w/GtxK7g3gAUbjmxkw+W0wZiiD28kYq3g0uaEBkLHILR0AmzDb39QBwMOH2+ofKMqNDZh8ewf+A0YxwztrI5TjAAAAAElFTkSuQmCC"></div><div id="shortHeader" aria-hidden="true"><div><div id="shortInfo"><span id="shortFormat"></span><div id="shortTitle"></div></div><img id="shortBadge" width="112" height="112" alt=""></div></div></header>
@@ -361,6 +377,10 @@ function currentNames(c){
  return c.rounds.at(-1).ids.map(i=>roster.find(p=>p.id===c.playerIds[i])?.name||c.names[i])
 }
 function mergeCopy(data,players){
+ const known=new Set(cups.map(c=>c.id))
+ const legacyKey=c=>JSON.stringify([c.date,c.title,c.names,c.rounds[0].ids])
+ const oldKeys=new Set(cups.map(legacyKey))
+ const incoming=[]
  const list=roster.map(p=>({...p})),map=new Map()
  for(const p of players){
   if(typeof p.id!=='string'||!p.id||map.has(p.id)||typeof p.name!=='string'||!clean(p.name)||p.name.length>36)throw Error()
@@ -369,15 +389,20 @@ function mergeCopy(data,players){
   map.set(p.id,match.id)
  }
  for(const c of data){
+  if(c.id?known.has(c.id):oldKeys.has(legacyKey(c)))continue
   if(c.playerIds!=null){
    if(!Array.isArray(c.playerIds)||c.playerIds.length!==c.names.length||!c.playerIds.every(id=>map.has(id)))throw Error()
    c.playerIds=c.playerIds.map(id=>map.get(id))
    if(new Set(c.playerIds).size!==c.playerIds.length)throw Error()
   }
   linkCup(c,list)
+  known.add(c.id)
+  oldKeys.add(legacyKey(c))
+  incoming.push(c)
  }
  roster=list
- cups=data.concat(cups)
+ cups=incoming.concat(cups)
+ return incoming.length
 }
 function pop(title,body){modal.innerHTML='<div class="row"><h2>'+title+'</h2><button aria-label="Cerrar" onclick="modal.close()">✕</button></div>'+body;modal.showModal()}
 function shuffle(a){for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -821,7 +846,9 @@ function resolveAmerican(c){
  const players=stats(c).players
  const sorted=orderAmerican(c,players)
  const tied=sorted.some((p,i)=>i>0&&!americanRank(p,sorted[i-1]))
- if(tied){
+ if(!tied)delete c.tieOrder
+ else if(c.previewOrder)c.tieOrder=c.previewOrder
+ else if(!c.tieOrder){
   const order=range(players.length)
   for(let i=order.length-1;i>0;i--){
    // Cada bit es una cara de la moneda. Se descartan valores fuera de rango.
@@ -830,13 +857,14 @@ function resolveAmerican(c){
    ;[order[i],order[j]]=[order[j],order[i]]
   }
   c.tieOrder=order
+  c.previewOrder=order
  }
  return orderAmerican(c,players)[0].id
 }
 function americanTable(players,labels){
  const sorted=orderAmerican(cup,players)
  return '<div class="american"><table><thead><tr><th>Jugador</th>'+statHeaders+'<th>Dif.</th></tr></thead><tbody>'+sorted.map((p,i)=>{
- const place=cup.finished?i+1:sorted.findIndex(q=>!americanRank(p,q))+1
+ const place=cup.finished||cup.tieOrder?i+1:sorted.findIndex(q=>!americanRank(p,q))+1
  return '<tr><td><div class="player"><b>'+place+'º</b>'+playerName(labels[p.id])+'</div></td>'+cells(p)+'<td>'+(p.d>0?'+':'')+p.d+'</td></tr>'
  }).join('')+'</tbody></table></div><p>'+statLegend+'</p>'+(cup.tieOrder?'<p>Los empates que persistían tras los tres criterios se han resuelto por sorteo.</p>':'')
 }
@@ -848,7 +876,6 @@ function panel(view,active){
  let sides=(cup.labels||defaults).map(esc)
  let h='<section '+(view===active?'':'inert ')+'class="'+(view==1?'ranking':'')+'">';if(!am)h+='<div class="score"><div class="a">'+(view==0?teamTitle(sides[0],0):sides[0])+'</div><b>'+teams[0].p+' – '+teams[1].p+'</b><div class="b">'+(view==0?teamTitle(sides[1],1):sides[1])+'</div></div>'
  if(final)h+='<div class="note finalResult"><b>'+esc(champion(cup,teams))+'</b>Finalizado · '+completedCount(cup)+' de '+total+' rondas'+method(cup)+'</div>'
- else if(complete(cup))h+='<button class="primary" onclick="confirmFinish()">Finalizar torneo</button>'
  if(view==1)h+=am?americanTable(players,labels):standings(teams,players.map((p,i)=>({...p,label:labels[i]})),rs.at(-1).ids)
  else{
  const pending=firstPending()
@@ -871,12 +898,14 @@ function panel(view,active){
   h+='</div>'
  })
  }
+ if(!final&&complete(cup))h+='<button class="primary finishReview" onclick="reviewResults()">Terminar torneo</button>'
  if(final)h+='<button class="wide" onclick="next()">Otro torneo</button>'
  if(!final&&!rs.some(started))h+='<button class="wide" onclick="reshuffle()">Volver a sortear</button>'
  return h+'</section>'
 }
 function reshuffle(){
  if(cup.finished||cup.rounds.some(started))return
+ delete cup.previewOrder;delete cup.previewCoin;delete cup.editingResults
  cup.rounds=[]
  fillRounds(cup,shuffle(range(cup.names.length)))
  save();render()
@@ -890,17 +919,57 @@ function score(i,roundIndex=idx){
  const headings=isA(cup)?'':sides.map((s,k)=>'<b class="'+colors[k]+'">'+s+'</b>').join('')
  const pairs=sides.map((s,k)=>'<span class="'+colors[k]+'">'+g[k].map(j=>esc(labels[j].text)).join(' / ')+'</span>').join('')
  const scores=range(7).map(n=>sides.map((s,k)=>'<button class="'+colors[k]+'" onclick="setScore('+i+','+k+','+n+')">'+(k?n+' – 7':'7 – '+n)+'</button>').join('')).join('')
- pop('Pista '+courtNumber(i)+' · Ronda '+(idx+1),'<p>Elige el resultado en la columna del ganador.</p><div class="grid resultGrid">'+headings+pairs+scores+'</div>')
+ pop('Pista '+courtNumber(i)+' · Ronda '+(idx+1),'<p>Elige el resultado en la columna del ganador.</p><div class="grid resultGrid">'+headings+pairs+scores+'</div>'+(g[2]?'<button class="clearScore" onclick="clearScore('+i+')">Borrar resultado</button>':''))
+}
+function clearScore(i){
+ if(cup.finished)return
+ cup.rounds[idx].games[i][2]=null
+ delete cup.tieOrder
+ save();modal.close();render()
 }
 function setScore(i,k,n){
  if(cup.finished)return
+ const wasFull=complete(cup)
  cup.rounds[idx].games[i][2]=k?[n,7]:[7,n]
- save();modal.close();render()
- if(complete(cup)){
-  closeCup()
+ delete cup.tieOrder
+ modal.close()
+ if(!wasFull&&complete(cup)&&!cup.editingResults)return reviewResults()
+ save();render()
+}
+function editResults(){
+ modal.close()
+ cup.editingResults=true
+ save()
+ if(view!==0)switchTab(0)
+}
+function reviewResults(){
+ if(!cup||cup.finished||!complete(cup))return
+ const am=isA(cup),{teams,players}=stats(cup),labels=tournamentNames(cup.names)
+ let podium,heading,detail=''
+ if(am){
+  resolveAmerican(cup)
+  podium=orderAmerican(cup,players).slice(0,3)
+  heading='Podio'
+  if(cup.tieOrder)detail='<p>Los empates se han resuelto por sorteo.</p>'
+ }else{
+  let winner=leader(teams)
+  if(winner===null){
+   cup.previewCoin??=randomParticipant(2)
+   winner=cup.previewCoin
+   detail='<div class="reviewCoin"><div class="coin spinning" style="--end:'+(winner?1980:2160)+'deg">'+coinFace(0)+coinFace(1)+'</div><span>Desempate por moneda · '+faceLabel(winner)+'</span></div>'
+  }
+  const ids=cup.rounds.at(-1).ids,cut=Math.floor(ids.length/2)
+  podium=(winner?ids.slice(cut):ids.slice(0,cut)).map(id=>({...players[id],id})).sort(rank).slice(0,2)
+  heading=esc(teams[winner].name)
  }
+ save();modal.close();render()
+ const rows=podium.map((p,i)=>'<li><b>'+(i+1)+'º</b><strong>'+esc(labels[p.id].text)+'</strong><span>'+(am?(p.d>0?'+':'')+p.d+' Dif.':points(p.p)+' PG')+'</span></li>').join('')
+ pop('Resultados','<div class="reviewHead"><small>'+(am?'Americano':'Equipo ganador')+'</small><strong>'+heading+'</strong></div>'+detail+
+  (am?'':'<p class="topPair">Mejores jugadores del equipo</p>')+'<ol class="podium">'+rows+'</ol>'+
+  '<button class="primary" onclick="closeCup()">Cerrar torneo</button><button onclick="editResults()">Editar resultados</button><button disabled>Añadir más rondas</button>')
 }
 function confirmFinish(){
+ if(cup&&complete(cup))return reviewResults()
  if(!cup||cup.finished||!canFinish(cup))return
  modal.close()
  if(isA(cup)){
@@ -922,16 +991,18 @@ function closeCup(){
  if(!cup||cup.finished||!canFinish(cup))return
  if(isA(cup))return recordWinner(resolveAmerican(cup),false)
  const win=leader(stats(cup).teams)
+ if(win===null&&cup.previewCoin!==undefined)return recordWinner(cup.previewCoin,true,true)
  if(win===null)return toss(true)
  recordWinner(win,false)
 }
-function recordWinner(winner,coin){
+function recordWinner(winner,coin,reviewed=false){
+ delete cup.previewCoin;delete cup.previewOrder;delete cup.editingResults
  cup.finished=true
  cup.winner=winner
  cup.method=coin?'coin':cup.tieOrder?'random':'score'
  cup.closedAt=new Date().toISOString()
  save();modal.close();idx=0;show(1)
- if(!coin)next()
+ if(!coin||reviewed)next()
 }
 function coinFace(k){
  const marks=range(12).map(i=>'<i style="transform:rotate('+i*30+'deg)">★</i>').join('')
@@ -1098,6 +1169,9 @@ $('file').onchange=async e=>{
    if(!isA(c)&&row.some(g=>g.some((v,j)=>(j<2)!==(v<Math.floor(n/2)))))throw Error()
   }
  }else if(c.schedule||n<14)throw Error()
+ if(c.id!==undefined&&(typeof c.id!=='string'||!c.id))throw Error()
+ if(c.previewCoin!==undefined&&![0,1].includes(c.previewCoin))throw Error()
+ if(c.previewOrder&&!permutation(c.previewOrder))throw Error()
  if(c.tieOrder&&!permutation(c.tieOrder))throw Error()
  if((c.winner!==undefined||isA(c)&&c.finished)&&(!Number.isInteger(c.winner)||c.winner<0||c.winner>=(isA(c)?n:2)))throw Error()
  if(c.labels&&(!Array.isArray(c.labels)||c.labels.length!=2||c.labels.some(x=>typeof x!='string')))throw Error()
@@ -1110,9 +1184,11 @@ $('file').onchange=async e=>{
  return t})
  if(c.finished&&!canFinish(c))throw Error()
  }
- mergeCopy(data,players)
- if(data.length)resume(0)
- else{save();openPlayers(!!$('form'))}
+ const added=mergeCopy(data,players)
+ if(added)resume(0)
+ else if(!data.length){save();openPlayers(!!$('form'))}
+ else{save();modal.close()}
+ if(added<data.length)pop('Copia importada','<p>Torneos añadidos: '+added+'. Ya existentes: '+(data.length-added)+'. Se han conservado los resultados locales de los torneos existentes.</p><button class="primary" onclick="modal.close()">Aceptar</button>')
  }catch{alert('Copia no válida. Selecciona un archivo exportado por VPTKids.')}
  e.target.value=''
 }

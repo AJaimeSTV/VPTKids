@@ -20,7 +20,7 @@ Todos juegan y descansan el mismo número de veces al completar el calendario. T
 
 ## Partidos
 
-Los dos formatos muestran todas las rondas desde el principio. Desplázate por la lista o pulsa «Ir a la primera pendiente». Toca un marcador para anotar o corregir un resultado en cualquier orden. El torneo termina automáticamente cuando se completan todos los partidos. Para cerrar antes de tiempo debe haber al menos una ronda completa y ninguna a medias. Las rondas sin empezar se excluyen del resultado final.
+Los dos formatos muestran todas las rondas desde el principio. Desplázate por la lista o pulsa «Ir a la primera pendiente». Toca un marcador para anotar o corregir un resultado en cualquier orden. Si ya tiene un resultado, puedes borrarlo desde el marcador. Al completar todos los partidos aparece el equipo ganador con sus dos mejores jugadores o el podio del americano. El torneo sigue abierto hasta que pulsas «Cerrar torneo». Si eliges «Editar resultados», pulsa «Terminar torneo» al final de la lista para revisar el resultado de nuevo. La opción de añadir rondas está deshabilitada. Para cerrar antes de tiempo debe haber al menos una ronda completa y ninguna a medias. Las rondas sin empezar se excluyen del resultado final.
 
 ## Sorteo
 
@@ -33,3 +33,10 @@ Menú → Crear nuevo torneo conserva el anterior, incluso si hay una ronda a me
 Menú → Finalizar torneo solo está disponible con todas las pistas anotadas en cada ronda iniciada. El cierre es definitivo. Menú → Lanzar moneda funciona de forma independiente.
 
 El encabezado conserva el escudo del [Stadium Venecia](https://www.stadiumvenecia.com/).
+
+Al importar una copia se omiten los torneos que ya existen y se mantiene la versión local. Para copias antiguas sin identificador se comparan la fecha, el título, los participantes y la distribución inicial.
+
+## Mejoras pendientes
+
+- Incorporar recuperación automática si los datos locales no se pueden leer y conservar una copia interna de respaldo.
+- Detectar cambios hechos desde otra pestaña para evitar que se sobrescriban los resultados.
