@@ -10,13 +10,13 @@ En Crear nuevo torneo, elige formato, pistas disponibles y participantes registr
 
 ### Por equipos
 
-De 8 a 20 jugadores. Con un número impar, un equipo tiene un integrante más y en el otro se repiten algunas parejas. Cada equipo suma los tantos de sus parejas. El desempate se decide por victorias, diferencia y, si hace falta, moneda. Si cierras antes de tiempo, se compensan los partidos de descanso respecto al jugador con más partidos de cada equipo mediante la media individual. Cada partido compensado cuenta como victoria si el jugador ha ganado tantos partidos como ha perdido o más, y como derrota en otro caso. Sin partidos previos se aplican cero puntos y una victoria. El ajuste no afecta al equipo.
+De 8 a 20 jugadores, siempre en número par. Cada equipo suma los tantos de sus parejas. El desempate se decide por victorias, diferencia y, si hace falta, moneda. Si cierras antes de tiempo, se compensan los partidos de descanso respecto al jugador con más partidos de cada equipo mediante la media individual. Cada partido compensado cuenta como victoria si el jugador ha ganado tantos partidos como ha perdido o más, y como derrota en otro caso. Sin partidos previos se aplican cero puntos y una victoria. El ajuste no afecta al equipo.
 
 ### Americano
 
 De 4 a 20 jugadores. Clasificación única por diferencia de puntos, victorias y puntos ganados. Los empates restantes se sortean al cerrar y quedan guardados. Solo cuentan los partidos reales.
 
-Cada jugador forma pareja con todos. Con 6, 7, 10, 11, 14, 15, 18 o 19 participantes hay un número impar de parejas, así que una se repite y dos participantes juegan un partido más. Con todas las pistas posibles, hay un descanso por persona para 5, 8, 9, 12, 13, 16, 17 y 20 jugadores. Con cuatro no hay descansos. Con menos pistas o las demás cantidades, se reparten los descansos según el calendario. Todos se enfrentan a cada rival entre una y tres veces.
+Todos juegan y descansan el mismo número de veces al completar el calendario. Todos forman pareja con todos. Con 6, 10, 14 o 18 jugadores cada uno repite con un compañero. Con 7, 11, 15 o 19 repite con dos distintos. En los demás casos no se repiten parejas. Con todas las pistas posibles, hay un descanso por persona para 5, 8, 9, 12, 13, 16, 17 y 20 jugadores. Con cuatro no hay descansos. Con menos pistas o las demás cantidades, se reparten los descansos según el calendario. Todos se enfrentan a cada rival entre una y tres veces.
 
 ## Historial
 
