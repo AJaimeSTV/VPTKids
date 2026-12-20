@@ -43,7 +43,10 @@ dialog .row button{width:auto;margin:0}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:10px 0 22px}
 th,td{text-align:right;padding:10px 4px;border-bottom:1px solid #eeeeee}
 th{font-size:12px;color:#56565c}td:first-child,th:first-child{text-align:left;overflow-wrap:anywhere;max-width:35vw}
-td:last-child{font-weight:800;background:#ffe6ec}details p{margin:12px 0 0}
+article td.earned,.american td:last-child{font-weight:800;background:#ffe6ec}
+.record{white-space:nowrap;letter-spacing:-.03em}
+.american th:nth-child(2){width:19%}
+@media(max-width:480px){.dual .record{font-size:calc(var(--size)*.88)}.dual tr.totals td:not(:first-child){font-size:calc(var(--size)*.83)}}details p{margin:12px 0 0}
 @media(max-width:540px){.hero svg{width:36%}.hero{padding:24px 0 30px}.grid{gap:8px}label{gap:4px;padding-left:5px}input{padding:10px 6px}h2{font-size:20px}table,.match{font-size:14px}.row button{font-size:13px}.score b{font-size:28px}}
 header{border-top:5px solid #e7093a}
 header .row{justify-content:flex-end;border:0;padding:10px 0 0}
@@ -60,12 +63,12 @@ article:first-child h3{background:#d30734}
 article h3 b{white-space:nowrap}
 article table{table-layout:fixed;margin:0;font-size:17px;font-weight:550}
 article th{font-size:14px}
-article th:last-child{width:15%}
-article td:last-child{font-size:18px}
+article th:nth-child(2){width:21%}
+article td.earned{font-size:18px}
 article th,article td{padding:9px 2px;text-align:center}
-article :is(th,td):first-child{width:52%;text-align:left}
-article td:last-child{background:#f4f4f4}
-article:first-child td:last-child{background:#fff0f3}
+article :is(th,td):first-child{width:49%;text-align:left}
+article td.earned{background:#f4f4f4}
+article:first-child td.earned{background:#fff0f3}
 article .totals td{background:#eee;font-weight:800;border-bottom:2px solid #ccc}
 article:first-child .totals td{background:#ffe5ec;border-color:#ffc1cd}
 .player{display:flex;align-items:center;gap:10px;line-height:1.12}
@@ -94,10 +97,10 @@ article h3{font-size:16px;margin:0 -3px 5px;padding:7px}
 article table{--size:clamp(14px,3.8vw,17px);font-size:var(--size)}
 article th,article td{padding:10px 0;font-size:var(--size)}
 article th{font-size:clamp(11px,3vw,14px)}
-article td:last-child{font-size:var(--size)}
-article th:last-child{width:2.55em}
+article td.earned{font-size:var(--size)}
+article th:nth-child(2){width:calc(var(--size)*3.25)}
 article :is(th,td):first-child{width:auto}
-article th:nth-child(n+2):nth-child(-n+4){width:1.55em}
+article th:nth-child(n+3){width:calc(var(--size)*1.95)}
 .player{gap:7px}.player b{font-size:calc(var(--size) + 2px);min-width:1.48em}
 .person{font-size:var(--size)}
 .ranking>p{padding:6px}
@@ -164,9 +167,9 @@ button:disabled:hover{outline:none}
 .adjustments{padding:10px;font-size:14px;border-radius:12px}
 .adjustments li{margin:5px 0;overflow-wrap:anywhere}
 .adjustments ul{padding-left:17px}
-.decimals table td:last-child{font-size:clamp(11px,3vw,16px);letter-spacing:-.4px}
-.decimals table th:last-child{width:max(3.2em,16%)}
-@media(max-width:480px){.decimals table th:last-child{width:3.1em}}
+.decimals table td.earned{font-size:clamp(11px,3vw,16px);letter-spacing:-.4px}
+.decimals table th:nth-child(3){width:max(3.2em,16%)}
+@media(max-width:480px){.decimals table th:nth-child(3){width:3.1em}}
 .coinPair{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center;overflow-wrap:anywhere}
 .coinPair>div{min-width:0}
 .coin{position:relative;width:1em;height:1em;font-size:clamp(82px,24vw,110px);margin:10px auto;transform-style:preserve-3d}
@@ -314,7 +317,7 @@ function resting(r){
 function complete(c){return c.rounds.length>0&&c.rounds.every(r=>r.games.every(g=>g[2]))}
 function points(value){return value.toLocaleString('es-ES',{maximumFractionDigits:2})}
 function stats(c,adjust=c.finished&&c.rounds.length<totalRounds(c)){
- const row=name=>({name,w:0,l:0,p:0,d:0,against:0})
+ const row=name=>({name,w:0,l:0,draws:0,p:0,d:0,against:0})
  let teams=(c.labels||defaults).map(row),players=c.names.map(row)
  for(let r of c.rounds){
 
@@ -323,16 +326,16 @@ function stats(c,adjust=c.finished&&c.rounds.length<totalRounds(c)){
 
  ;[a,b].forEach((pair,k)=>{
  for(let t of [teams[k],...pair.map(i=>players[i])]){
- t[k==win?'w':'l']++;t.d+=s[k]-s[1-k];t.p+=s[k];t.against+=s[1-k]
+ t[s[0]===s[1]?'draws':k==win?'w':'l']++;t.d+=s[k]-s[1-k];t.p+=s[k];t.against+=s[1-k]
  }})}
 
  }
  if(adjust&&!isA(c)&&complete(c)){
   const ids=c.rounds.at(-1).ids,cut=Math.floor(ids.length/2)
   for(const group of [ids.slice(0,cut),ids.slice(cut)]){
-   const max=Math.max(...group.map(i=>players[i].w+players[i].l))
+   const max=Math.max(...group.map(i=>players[i].w+players[i].l+players[i].draws))
    for(const id of group){
-    const p=players[id],played=p.w+p.l,missing=max-played
+    const p=players[id],played=p.w+p.l+p.draws,missing=max-played
     if(!missing)continue
     const extra=played?p.p/played*missing:0,won=p.w>=p.l
     p.adjustment={extra,won,played,missing}
@@ -615,13 +618,17 @@ function tournamentNames(names){
 function playerName(label){
  return '<span class="person"><span>'+esc(label.given)+'</span>'+(label.family?'<span>'+esc(label.family)+'</span>':'')+'</span>'
 }
+const statHeaders='<th>V-D-E</th><th>PG</th><th>PP</th>'
+const statLegend='V: victorias · D: derrotas · E: empates · PG: puntos ganados · PP: puntos perdidos'
+function cells(t){
+ return '<td class="record">'+t.w+'-'+t.l+'-'+t.draws+'</td><td class="earned'+(t.adjustment?' adjusted':'')+'">'+points(t.p)+'</td><td>'+t.against+'</td>'
+}
 function standings(teams,players,ids){
  const sorted=[...players].sort(rank)
- const cells=t=>'<td>'+(t.w+t.l)+'</td><td>'+t.w+'</td><td>'+t.l+'</td><td class="'+(t.adjustment?'adjusted':'')+'">'+points(t.p)+'</td>'
  return '<div class="dual'+(players.some(p=>!Number.isInteger(p.p))?' decimals':'')+'">'+teams.map((t,k)=>{
  const roster=(k?ids.slice(Math.floor(ids.length/2)):ids.slice(0,Math.floor(ids.length/2))).map(i=>players[i]).sort(rank)
- return '<article><h3>'+teamTitle(esc(t.name),k)+'</h3><table><thead><tr><th>Puesto</th><th>PJ</th><th>PG</th><th>PP</th><th>Pts</th></tr></thead><tbody><tr class="totals"><td>Equipo</td>'+cells(t)+'</tr>'+roster.map(p=>'<tr><td><div class="player"><b>'+(sorted.findIndex(q=>rank(q,p)==0)+1)+'º</b>'+playerName(p.label)+'</div></td>'+cells(p)+'</tr>').join('')+'</tbody></table></article>'
- }).join('')+'</div><p>Puesto global entre los '+ids.length+' jugadores · PJ: partidos jugados · PG: partidos ganados · PP: partidos perdidos · Pts: puntos ganados</p>'+breakdown(players)
+ return '<article><h3>'+teamTitle(esc(t.name),k)+'</h3><table><thead><tr><th>Puesto</th>'+statHeaders+'</tr></thead><tbody><tr class="totals"><td>Equipo</td>'+cells(t)+'</tr>'+roster.map(p=>'<tr><td><div class="player"><b>'+(sorted.findIndex(q=>rank(q,p)==0)+1)+'º</b>'+playerName(p.label)+'</div></td>'+cells(p)+'</tr>').join('')+'</tbody></table></article>'
+ }).join('')+'</div><p>Puesto global entre los '+ids.length+' jugadores · '+statLegend+'</p>'+breakdown(players)
 }
 function render(){
  gesture=null
@@ -656,10 +663,10 @@ function resolveAmerican(c){
 }
 function americanTable(players,labels){
  const sorted=orderAmerican(cup,players)
- return '<div class="american"><table><thead><tr><th>Jugador</th><th>PJ</th><th>PG</th><th>PP</th><th>Pts+</th><th>Pts−</th><th>Dif.</th></tr></thead><tbody>'+sorted.map((p,i)=>{
+ return '<div class="american"><table><thead><tr><th>Jugador</th>'+statHeaders+'<th>Dif.</th></tr></thead><tbody>'+sorted.map((p,i)=>{
  const place=cup.finished?i+1:sorted.findIndex(q=>!americanRank(p,q))+1
- return '<tr><td><div class="player"><b>'+place+'º</b>'+playerName(labels[p.id])+'</div></td><td>'+(p.w+p.l)+'</td><td>'+p.w+'</td><td>'+p.l+'</td><td>'+p.p+'</td><td>'+p.against+'</td><td>'+(p.d>0?'+':'')+p.d+'</td></tr>'
- }).join('')+'</tbody></table></div><p>PJ: partidos jugados · PG: partidos ganados · PP: partidos perdidos · Pts+: puntos ganados · Pts−: puntos perdidos · Dif.: diferencia de puntos</p>'+(cup.tieOrder?'<p>Los empates que persistían tras los tres criterios se han resuelto por sorteo.</p>':'')
+ return '<tr><td><div class="player"><b>'+place+'º</b>'+playerName(labels[p.id])+'</div></td>'+cells(p)+'<td>'+(p.d>0?'+':'')+p.d+'</td></tr>'
+ }).join('')+'</tbody></table></div><p>'+statLegend+'</p>'+(cup.tieOrder?'<p>Los empates que persistían tras los tres criterios se han resuelto por sorteo.</p>':'')
 }
 function panel(view,active){
  const am=isA(cup),total=totalRounds(cup)
