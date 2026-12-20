@@ -4,7 +4,7 @@
 
 ## Crear un torneo
 
-En Menú → Jugadores guardados, añade o modifica jugadores. Usa nombre y dos apellidos. La vista del torneo acorta los nombres según las coincidencias entre los participantes.
+Pulsa + junto a Jugadores o entra en Menú → Jugadores guardados para añadir o modificar jugadores. Usa nombre y dos apellidos. La vista del torneo acorta los nombres según las coincidencias entre los participantes.
 
 En Crear nuevo torneo, elige formato, pistas disponibles y participantes registrados. El límite es de 20 personas. Marca los números de las pistas que vas a usar, del 1 al 7. Si seleccionas más pistas de las que pueden ocuparse simultáneamente, se rotan entre rondas. Antes de empezar puedes consultar el número de rondas, partidos y descansos. Los partidos se juegan a siete puntos con punto de oro en el 6–6.
 
