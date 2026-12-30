@@ -16,13 +16,13 @@ De 8 a 20 jugadores, siempre en número par. Cada equipo suma los tantos de sus 
 
 De 4 a 20 jugadores. Clasificación única por diferencia de puntos, victorias y puntos ganados. Los empates restantes se sortean al cerrar y quedan guardados. Solo cuentan los partidos reales.
 
-Todos juegan y descansan el mismo número de veces al completar el calendario. Todos forman pareja con todos. Con 6, 10, 14 o 18 jugadores cada uno repite con un compañero. Con 7, 11, 15 o 19 repite con dos distintos. En los demás casos no se repiten parejas y cada rival se cruza exactamente dos veces.
+Nadie repite compañero. Con 4, 5, 8, 9, 12, 13, 16, 17 o 20 jugadores todos forman pareja con todos, juegan los mismos partidos y se cruzan exactamente dos veces con cada rival. Con 6, 7, 10, 11, 14, 15, 18 o 19 el número de parejas posibles es impar, así que dos jugadores al azar juegan un partido menos y no coinciden como pareja. En esos casos casi todos los rivales se cruzan dos veces.
 
-Cada combinación de jugadores y pistas usa el menor número de rondas posible. Con 4, 8, 12, 16 o 20 jugadores y todas las pistas posibles no descansa nadie. Con 5, 9, 13 o 17 descansa cada uno una vez. En los demás casos los descansos se separan todo lo posible. Cuando se repiten parejas, casi todos los rivales se cruzan dos o tres veces.
+Cada combinación de jugadores y pistas usa el menor número de rondas posible. Con 4, 8, 12, 16 o 20 jugadores y todas las pistas posibles no descansa nadie. Con 5, 9, 13 o 17 descansa cada uno una vez. En los demás casos los descansos se separan todo lo posible.
 
 ## Partidos
 
-Los dos formatos muestran todas las rondas desde el principio. Desplázate por la lista o pulsa «Ir a la primera pendiente». Toca un marcador para anotar o corregir un resultado en cualquier orden. Si ya tiene un resultado, puedes borrarlo desde el marcador. Al completar todos los partidos aparece el equipo ganador con sus dos mejores jugadores o el podio del americano. «Cerrar torneo» guarda el resultado y muestra la clasificación final. «Repetir torneo» abre la creación con los mismos jugadores, pistas y formato. El actual se cierra al crear el nuevo y, si cancelas, sigue en curso. Por equipos puedes conservarlos o volver a sortearlos. Si eliges «Editar resultados», pulsa «Terminar torneo» al final de la lista para revisar el resultado de nuevo. La opción de añadir rondas está deshabilitada. Para cerrar antes de tiempo debe haber al menos una ronda completa y ninguna a medias. Las rondas sin empezar se excluyen del resultado final.
+Los dos formatos muestran todas las rondas desde el principio. Desplázate por la lista o pulsa «Ir a la primera pendiente». Toca un marcador para anotar o corregir un resultado en cualquier orden. Si ya tiene un resultado, puedes borrarlo desde el marcador. Al completar todos los partidos aparece el equipo ganador con sus dos mejores jugadores o el podio del americano. «Cerrar torneo» guarda el resultado y muestra la clasificación final. «Repetir torneo» abre la creación con los mismos jugadores, pistas y formato. El actual se cierra al crear el nuevo y, si cancelas, sigue en curso. Por equipos puedes conservarlos o volver a sortearlos. Si eliges «Editar resultados», pulsa «Terminar torneo» al final de la lista para revisar el resultado de nuevo. «Añadir más rondas» aparece al completar todos los partidos: suma otra vuelta entera con los mismos participantes y equipos, conserva los marcadores y sortea los cruces para no repetir ningún partido. Con cuatro jugadores solo existen tres partidos distintos y se repiten los tres. Con cinco se repite uno. Se puede usar varias veces, y una vuelta añadida sin empezar se descarta al terminar. Para cerrar antes de tiempo debe haber al menos una ronda completa y ninguna a medias. Las rondas sin empezar se excluyen del resultado final.
 
 ## Sorteo
 
@@ -41,5 +41,7 @@ Al importar una copia, si un torneo ya existe se conserva la versión más avanz
 ## Datos y publicación
 
 Cada guardado se escribe por duplicado. Si los datos principales no se pueden leer, la aplicación arranca con la copia interna y avisa. Si las dos fallan, conserva todo lo legible y permite descargar el archivo dañado. Los cambios hechos en otra pestaña se incorporan al momento.
+
+Una creación a medias se recupera si la página se recarga en las 12 horas siguientes.
 
 La aplicación se abre siempre desde la copia guardada en el dispositivo, aunque no haya cobertura, y se actualiza por detrás. En cada publicación hay que cambiar `version` en `sw.js`.

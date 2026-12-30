@@ -1,5 +1,5 @@
 // Cambia la versión en cada publicación: es lo que descarga la nueva copia en los dispositivos.
-const version='VPTKids-34'
+const version='VPTKids-35'
 const files=['./','./index.html','./app.webmanifest','./icon-48.png','./icon-180.png','./icon-192.png','./icon-512.png']
 self.oninstall=e=>e.waitUntil(caches.open(version).then(c=>c.addAll(files.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting()))
 self.onactivate=e=>e.waitUntil(caches.keys().then(names=>Promise.all(names.filter(n=>/^VPTKids-\d+$/.test(n)&&n!==version).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))
