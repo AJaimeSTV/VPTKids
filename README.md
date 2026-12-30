@@ -6,7 +6,7 @@
 
 Pulsa + junto a Jugadores o entra en Menú → Jugadores guardados para añadir o modificar jugadores. Usa nombre y dos apellidos. La vista del torneo acorta los nombres según las coincidencias entre los participantes.
 
-En Crear nuevo torneo, elige formato, pistas disponibles y participantes registrados. El límite es de 20 personas. Marca los números de las pistas que vas a usar, del 1 al 7. Si seleccionas más pistas de las que pueden ocuparse simultáneamente, se rotan entre rondas. Antes de empezar puedes consultar el número de rondas, partidos y descansos. Los partidos se juegan a siete puntos con punto de oro en el 6–6.
+En Crear nuevo torneo, elige formato, pistas disponibles y participantes registrados. El límite es de 20 personas. Marca los números de las pistas que vas a usar, del 1 al 7. Si seleccionas más pistas de las que pueden ocuparse simultáneamente, se rotan entre rondas. Todas las rondas ocupan las pistas posibles y solo la última puede quedar incompleta. Antes de empezar puedes consultar el número de rondas, partidos y descansos. Los partidos se juegan a siete puntos con punto de oro en el 6–6.
 
 ### Por equipos
 
@@ -16,11 +16,13 @@ De 8 a 20 jugadores, siempre en número par. Cada equipo suma los tantos de sus 
 
 De 4 a 20 jugadores. Clasificación única por diferencia de puntos, victorias y puntos ganados. Los empates restantes se sortean al cerrar y quedan guardados. Solo cuentan los partidos reales.
 
-Todos juegan y descansan el mismo número de veces al completar el calendario. Todos forman pareja con todos. Con 6, 10, 14 o 18 jugadores cada uno repite con un compañero. Con 7, 11, 15 o 19 repite con dos distintos. En los demás casos no se repiten parejas. Con todas las pistas posibles, hay un descanso por persona para 5, 8, 9, 12, 13, 16, 17 y 20 jugadores. Con cuatro no hay descansos. Con menos pistas o las demás cantidades, se reparten los descansos según el calendario. Todos se enfrentan a cada rival entre una y tres veces.
+Todos juegan y descansan el mismo número de veces al completar el calendario. Todos forman pareja con todos. Con 6, 10, 14 o 18 jugadores cada uno repite con un compañero. Con 7, 11, 15 o 19 repite con dos distintos. En los demás casos no se repiten parejas y cada rival se cruza exactamente dos veces.
+
+Cada combinación de jugadores y pistas usa el menor número de rondas posible. Con 4, 8, 12, 16 o 20 jugadores y todas las pistas posibles no descansa nadie. Con 5, 9, 13 o 17 descansa cada uno una vez. En los demás casos los descansos se separan todo lo posible. Cuando se repiten parejas, casi todos los rivales se cruzan dos o tres veces.
 
 ## Partidos
 
-Los dos formatos muestran todas las rondas desde el principio. Desplázate por la lista o pulsa «Ir a la primera pendiente». Toca un marcador para anotar o corregir un resultado en cualquier orden. Si ya tiene un resultado, puedes borrarlo desde el marcador. Al completar todos los partidos aparece el equipo ganador con sus dos mejores jugadores o el podio del americano. «Cerrar torneo» guarda el resultado y muestra la clasificación final. «Repetir torneo» cierra el actual y abre la creación con los mismos jugadores, pistas y formato. Por equipos puedes conservarlos o volver a sortearlos. Si eliges «Editar resultados», pulsa «Terminar torneo» al final de la lista para revisar el resultado de nuevo. La opción de añadir rondas está deshabilitada. Para cerrar antes de tiempo debe haber al menos una ronda completa y ninguna a medias. Las rondas sin empezar se excluyen del resultado final.
+Los dos formatos muestran todas las rondas desde el principio. Desplázate por la lista o pulsa «Ir a la primera pendiente». Toca un marcador para anotar o corregir un resultado en cualquier orden. Si ya tiene un resultado, puedes borrarlo desde el marcador. Al completar todos los partidos aparece el equipo ganador con sus dos mejores jugadores o el podio del americano. «Cerrar torneo» guarda el resultado y muestra la clasificación final. «Repetir torneo» abre la creación con los mismos jugadores, pistas y formato. El actual se cierra al crear el nuevo y, si cancelas, sigue en curso. Por equipos puedes conservarlos o volver a sortearlos. Si eliges «Editar resultados», pulsa «Terminar torneo» al final de la lista para revisar el resultado de nuevo. La opción de añadir rondas está deshabilitada. Para cerrar antes de tiempo debe haber al menos una ronda completa y ninguna a medias. Las rondas sin empezar se excluyen del resultado final.
 
 ## Sorteo
 
@@ -34,9 +36,10 @@ En Partidos, «Terminar torneo» sustituye a «Volver a sortear» al registrar e
 
 El encabezado conserva el escudo del [Stadium Venecia](https://www.stadiumvenecia.com/).
 
-Al importar una copia se omiten los torneos que ya existen y se mantiene la versión local. Para copias antiguas sin identificador se comparan la fecha, el título, los participantes y la distribución inicial.
+Al importar una copia, si un torneo ya existe se conserva la versión más avanzada: la cerrada frente a la que está en curso y, si no, la que tiene más resultados. Si están iguales se mantiene la local. Para copias antiguas sin identificador se comparan la fecha, el título, los participantes y la distribución inicial.
 
-## Mejoras pendientes
+## Datos y publicación
 
-- Incorporar recuperación automática si los datos locales no se pueden leer y conservar una copia interna de respaldo.
-- Detectar cambios hechos desde otra pestaña para evitar que se sobrescriban los resultados.
+Cada guardado se escribe por duplicado. Si los datos principales no se pueden leer, la aplicación arranca con la copia interna y avisa. Si las dos fallan, conserva todo lo legible y permite descargar el archivo dañado. Los cambios hechos en otra pestaña se incorporan al momento.
+
+La aplicación se abre siempre desde la copia guardada en el dispositivo, aunque no haya cobertura, y se actualiza por detrás. En cada publicación hay que cambiar `version` en `sw.js`.

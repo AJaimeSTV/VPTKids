@@ -341,6 +341,29 @@ nav{position:sticky;top:var(--tab-top);z-index:5}
 @media(max-height:730px){.reviewHead{padding:9px;margin:6px 0}.podium li{padding:7px 9px}.podium b{width:26px;height:26px}.resultStats{margin-top:5px}}
 .reviewCoin{display:flex;gap:12px;align-items:center;justify-content:center;font-size:14px}
 .reviewCoin .coin{font-size:60px;flex:none;margin:0}
+:is(.match>div,.teamTitle,.person>span,.ranking th,.ranking td,#cupTitle,#shortTitle,#chosen span,.entry span,#drawList span,.podium strong,.reviewHead strong,#drawResult strong,.resultGrid>*,.history b,.history span,.roundScore,.finalResult,.note){overflow-wrap:normal}
+:is(.match,.score)>div{min-width:0}
+.entry span{min-width:0}
+.entry b,#playerForm button{flex:none}
+.ranking .person>span{white-space:normal}
+.teamTitle{display:block}
+.totals td>div{display:flex;justify-content:space-between;gap:4px;white-space:nowrap;padding-right:4px}
+#closeHint{margin:0 0 6px}
+@media(max-width:700px){
+ .ranking .dual.decimals th:nth-child(3){width:calc(var(--size)*2.45)}
+ .ranking .dual.tight .player{gap:3px}
+ .ranking .dual.tight .player b{font-size:var(--size);min-width:1.5em}
+ .ranking .dual.tight :is(th:nth-child(2),td.record){letter-spacing:0;padding-inline:0}
+ .ranking .dual.tight th:nth-child(2){width:calc(var(--size)*2.95)}
+ .ranking .dual.tight th:nth-child(n+3){width:calc(var(--size)*1.74)}
+ .ranking .dual.tight .totals td{letter-spacing:-.045em}
+ .ranking .dual.tight.decimals th:nth-child(3){width:calc(var(--size)*2.3)}
+ .ranking .dual.tight :is(th,td):nth-child(n+3){padding-inline:1px}
+}
+@media(max-width:340px){
+ .dual{grid-template-columns:minmax(0,1fr);grid-template-rows:none;row-gap:10px}
+ .dual>article{display:block;grid-row:auto}
+}
 </style>
 <header id="mast"><div class="row"><div><button onclick="menu()">Menú ☰</button></div></div>
 <div class="hero"><div><span id="formatTag"></span><h1 id="cupTitle">VPTKids</h1><div id="brandSubtitle" hidden class="subtitle">VPTKids</div></div><img width="112" height="112" alt="Stadium Venecia" src="data:image/png;base64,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"></div><div id="shortHeader" aria-hidden="true"><div><div id="shortInfo"><span id="shortFormat"></span><div id="shortTitle"></div></div><img id="shortBadge" width="112" height="112" alt=""></div></div></header>
@@ -367,26 +390,53 @@ function linkCup(c,list){
  c.id=c.id||crypto.randomUUID()
  c.playerIds=c.names.map((name,i)=>list.find(p=>p.id===c.playerIds?.[i])?.id||register(list,name).id)
 }
+// Cada guardado se escribe dos veces. Si la principal no se puede leer, se arranca con la copia interna.
+const spareKey='vptKids.data2.copia',damagedKey='vptKids.data2.danados'
+const stored=k=>{try{return localStorage.getItem(k)}catch{return null}}
+function validCup(c){
+ return !!c&&Array.isArray(c.names)&&c.names.length>0&&Array.isArray(c.playerIds)&&Array.isArray(c.rounds)&&c.rounds.length>0&&
+  c.rounds.every(r=>r&&Array.isArray(r.ids)&&Array.isArray(r.games)&&r.games.every(g=>Array.isArray(g)&&Array.isArray(g[0])&&Array.isArray(g[1])&&(g[2]==null||Array.isArray(g[2]))))
+}
+function parseData(raw){
+ try{
+  const data=JSON.parse(raw)
+  if(!data||!Array.isArray(data.players)||!Array.isArray(data.cups))return null
+  const players=data.players.filter(p=>p&&typeof p.id==='string'&&typeof p.name==='string'),valid=data.cups.filter(validCup)
+  return {version:2,players,cups:valid,lost:data.players.length-players.length+data.cups.length-valid.length}
+ }catch{return null}
+}
+let recovery=''
 function readData(){
- const data=JSON.parse(localStorage.getItem(dbKey)||'null')
- if(data)return data
- const old=JSON.parse(localStorage.getItem(key)||'[]'),players=[]
+ const raw=stored(dbKey),spareRaw=stored(spareKey)
+ const main=raw&&parseData(raw)
+ if(main&&!main.lost)return main
+ const spare=spareRaw&&parseData(spareRaw)
+ if(raw||spareRaw){
+  try{localStorage.setItem(damagedKey,raw||spareRaw)}catch{}
+  if(spare&&!spare.lost){recovery='full';return spare}
+  recovery='partial'
+  return main||spare||{version:2,players:[],cups:[]}
+ }
+ const old=JSON.parse(stored(key)||'[]'),players=[]
  old.forEach(c=>linkCup(c,players))
  return {version:2,players,cups:old}
 }
 let {players:roster,cups}=readData()
 let cup=cups[0],idx=0,view=cup?.finished?1:0,draft=[],promptInstall
 const snapshot=()=>JSON.stringify({version:2,players:roster,cups})
-function save(){try{localStorage.setItem(dbKey,snapshot())}catch{alert('No se pudo guardar. Exporta una copia desde el menú.')}}
-if(cups.length&&!localStorage.getItem(dbKey))save()
+function save(){
+ const data=snapshot()
+ try{localStorage.setItem(dbKey,data)}catch{return alert('No se pudo guardar. Exporta una copia desde el menú.')}
+ try{localStorage.setItem(spareKey,data)}catch{}
+}
+if(recovery||(cups.length||roster.length)&&stored(spareKey)!==stored(dbKey))save()
 function currentNames(c){
  return c.rounds.at(-1).ids.map(i=>roster.find(p=>p.id===c.playerIds[i])?.name||c.names[i])
 }
 function mergeCopy(data,players){
- const known=new Set(cups.map(c=>c.id))
  const legacyKey=c=>JSON.stringify([c.date,c.title,c.names,c.rounds[0].ids])
- const oldKeys=new Set(cups.map(legacyKey))
- const incoming=[]
+ const current=[...cups],incoming=[]
+ let updated=0
  const list=roster.map(p=>({...p})),map=new Map()
  for(const p of players){
   if(typeof p.id!=='string'||!p.id||map.has(p.id)||typeof p.name!=='string'||!clean(p.name)||p.name.length>36)throw Error()
@@ -395,29 +445,37 @@ function mergeCopy(data,players){
   map.set(p.id,match.id)
  }
  for(const c of data){
-  if(c.id?known.has(c.id):oldKeys.has(legacyKey(c)))continue
+  const same=x=>c.id?x.id===c.id:legacyKey(x)===legacyKey(c)
+  if(incoming.some(same))continue
+  const at=current.findIndex(same)
+  if(at>=0&&!moreAdvanced(c,current[at]))continue
   if(c.playerIds!=null){
    if(!Array.isArray(c.playerIds)||c.playerIds.length!==c.names.length||!c.playerIds.every(id=>map.has(id)))throw Error()
    c.playerIds=c.playerIds.map(id=>map.get(id))
    if(new Set(c.playerIds).size!==c.playerIds.length)throw Error()
   }
+  if(at>=0)c.id=current[at].id
   linkCup(c,list)
-  known.add(c.id)
-  oldKeys.add(legacyKey(c))
-  incoming.push(c)
+  if(at>=0){current[at]=c;updated++}
+  else incoming.push(c)
  }
  roster=list
- cups=incoming.concat(cups)
- return incoming.length
+ cups=incoming.concat(current)
+ return {added:incoming.length,updated}
 }
-function pop(title,body){modal.innerHTML='<div class="row"><h2>'+title+'</h2><button aria-label="Cerrar" onclick="modal.close()">✕</button></div>'+body;modal.showModal()}
+// Un torneo cerrado va por delante de uno en curso. Entre iguales, el que tiene más resultados.
+function moreAdvanced(a,b){
+ const recorded=c=>c.rounds.reduce((n,r)=>n+r.games.filter(g=>g[2]).length,0)
+ return !!a.finished===!!b.finished?recorded(a)>recorded(b):!!a.finished
+}
+function pop(title,body){modal.innerHTML='<div class="row"><h2>'+title+'</h2><button aria-label="Cerrar" onclick="modal.close()">✕</button></div>'+body;modal.showModal();fitWords(modal)}
 function shuffle(a){for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function round(ids,i){
  const pair=(side,a,b)=>[a,b].map(x=>ids[7*side+(x+i)%7])
  return {ids,games:[[1,3,1,5],[2,6,2,3],[4,5,4,6]].map(([a,b,c,d])=>[pair(0,a,b),pair(1,c,d),null])}
 }
 // Cada plantilla codifica rondas separadas por puntos. Cuatro índices en base 20 por partido.
-const schedules={"A4-1":"0123.1203.2013","A5-1":"1203.2314.3420.4031.0142","A6-1":"0134.4025.3142.1520.3514.0523.1405.0312.2345","A7-1":"1634.2501.4056.0312.2345.5160.4253.6214.0536.0134.5612.6420.3145.6023","A8-1":"0614.3527.1025.4637.2136.5047.3240.6157.4351.0267.5462.1307.6503.2417","A8-2":"6503.2417.06143527.10254637.21365047.32406157.43510267.54621307","A9-1":"0467.2531.5864.3701.2386.1450.8207.6134.7245.6018.3675.4812.8053.7126.0342.1578.5620.4783","A9-2":"04672531.15780342.23861450.37015864.48123675.56204783.61348207.72456018.80537126","A10-1":"6953.1407.2089.3684.5971.2540.7362.0918.2745.0138.4956.1627.5839.6780.4231.0947.8612.3605.2379.7518.6419.8245.5103.6029.7834","A10-2":"05642731.23847519.38590762.01457869.4936.03184527.25097186.51364289.34671809.60534712.56824079.39205814.73801629","A11-1":"4586.0123.8967.14a0.9725.a623.7849.0356.271a.0953.8456.2018.169a.4573.9a80.1234.057a.3189.6275.a064.4293.783a.0167.95a8.4029.5134.8260.5a91.4738.36a2.6971.1258.a407","A11-2":"75a20389.916758a4.38124056.1a093647.0725.8267493a.23698051.789a6401.34a02795.3120865a.16539784.8942017a.0593a612.78604523.1429a873.4518a062.9a563471","A12-1":"3b40.2719.65a8.4930.5b62.871a.6052.a931.7b84.1053.a496.8274.9ba6.3275.0b18.5497.382a.1608.2b3a.7609.4b51.9820.7163.5a41.6b73.0a42.8b95.2164.05a7.9385.ab07.4386.1b29","A12-2":"3b4065a8.43862719.05a71b29.0a426b73.71638b95.98205a41.2b3a7609.2164.9385ab07.4b51382a.54971608.9ba63275.a4960b18.82741053.5b62a931.7b846052.4930871a","A12-3":"2b3a.16085497.3b40271965a8.4b51382a7609.5b624930871a.6b735a419820.7b846052a931.8b9571630a42.9ba682741053.ab0793852164.0b18a4963275.1b2905a74386","A13-1":"0563.819a.7b42.8c53.9064.a175.b286.c397.b4c0.6a31.2785.92ab.c501.2834.6bc9.04a8.1723.4a56.7089.a3bc.0612.15b9.6c78.3945.7c0a.b341.5920.481c.5b67.a230.1674.5ab8.912c.370b.26ca.3896.c452.801b.49a7","A13-2":"8c531674.a23015b9.59206c78.7c0ab341.3945b286.04a8912c.26ca370b.90645ab8.6bc91723.b4c0a175.28345b67.6a317089.92ab481c.49a70563.801bc452.c3974a56.0612.a3bc2785.c5013896.7b42819a","A13-3":"0563819a7b42.167492ab8c53.2785a3bc9064.3896b4c0a175.49a7c501b286.5ab80612c397.6bc9172304a8.7c0a283415b9.801b394526ca.912c4a56370b.a2305b67481c.b3416c785920.c45270896a31","A14-1":"2b40.8d95.3a7c.7162.4b0d.895a.c216.037d.918b.a436.58c0.b927.3a14.58c6.3d0b.7a49.0512.9c6d.b718.cda2.0934.b5a6.c847.9d23.0756.b13c.5d1a.2984.67ab.4d1c.5382.9360.45bd.a01c.2573.8064.97bc.38ad.2d6b.5149.20ca.8631.4275.019a.0d78.5cb3.c469.a82b.671d","A14-2":"9a6d07b1.7125c084.5d863a4b.29b5.78a631cd.451c9d03.62a058b9.23bc6714.ad5c7380.a20d9764.9367182b.c4095a38.b7ca3d42.01bdc869.537a2b16.8d7c4951.34827d0b.1c89a460.c26b0d95.56b3a812.05c62d47.5840913a.8b4d9c27.3c1a7520.1d3649ab","A14-3":"b731058d49c2.647d23ca.9a4018b53c67.8b9d6027.c403291dab56.019c78adb345.2d3a6b140758.620d975a841c.163ab9c84d25.a2bc69348071.bd7c38a01295.1c7589364b0d.51a60b3d4782.1acd09675842.6d5c91a4732b.862b53c07a49.5d93b120c6a8","A15-1":"5a20.9e38.b7d1.649c.e805.27ad.b536.ec01.a834.db97.6245.c81a.67e0.b312.d5c4.69ab.8407.93e2.512d.78c6.3a0b.e412.cd89.7a5e.6d34.09b1.67c2.8d1e.45b9.c023.16ea.8975.0342.bcde.a071.4d56.8ba2.3195.e0cd.786b.ca49.8623.40de.ab5c.1473.82d9.5601.a4be.3cd7.9160.9a25.4b3e.bc80.7e29.d3a6.1847.7c53.0d9a.2b1c.e658","A15-2":"126b3ad7.e47860cd.ec8951ab.3149e205.27d3a6b9.01458d7c.01238b9a.2be875c6.34bce0ad.4795ca62.0d182956.36de4bc0.739a1425.03c8deb1.674593ab.58eac2d9.23a0e671.d5841e3c.4069b782.a4db9c5e.7816bc2d.86341a09.b56d207e.1c7a3e42.b35c9780.8912e05a.670b9e4d.53d1a264.be07a8c4.cd913856","A15-3":"9a781245cd0b.b36d079182e4.a08b143e56cd.9a34e85c62d7.9758be1ca620.9ed5407123bc.c812e6034dab.c4de9567a831.56b734c089a2.1ad980b5e273.27bc1645ade0.d1237864ec09.eab90d53c286.7e38425ab169.67e0934bca51.753c84db0129.3a25478d6b1e.49c67ade0518.60a49cd35e2b.8936ab7c012d","A16-1":"09fb.c132.d586.7ae4.b021.93f5.8ced.a4f6.7e20.18b9.c475.36a0.2bfd.e697.148d.a253.c049.b5f7.6d1e.48a9.037c.e26b.d15a.c6f8.d243.59ba.71f3.9d0e.58c2.b364.ae10.d7f9.8b05.3cfe.2687.1afc.e354.7bdc.9142.07a8.69d3.5ef1.6acb.82f4.5c0d.3798.4bec.60f2.3adb.1576.e8fa.9c16.4df0.259e.47b1.8031.29ca.0465.be38.ad27","A16-2":"09fbc132.d5867ae4.1afcd243.e6978b05.3adbc049.5ef12687.914236a0.b5f78ced.71f348a9.5c0de26b.a25347b1.c6f89d0e.18b9ad27.3cfe0465.82f459ba.6d1e037c.29cabe38.4df01576.e8fab021.c47569d3.8031259e.a4f67bdc.7e20148d.93f56acb.d7f9ae10.b36458c2.07a89c16.2bfde354.60f23798.4becd15a","A16-3":"c6f8b0217ae4.2bfde3549c16.4bec07a893f5.d15ae26b3798.d2431afc8b05.ae1069d3c475.7e2018b9a4f6.c132d58609fb.4df0a253e697.60f28ced47b1.59ba3cfe2687.037c259e148d.6acb8031d7f9.ad27c0495ef1.5c0de8fab364.157682f43adb.be3829ca0465.71f39d0e58c2.48a96d1eb5f7.7bdc36a09142","A16-4":"e8fab021.c47569d3.09fbc132d5867ae4.1afcd243e6978b05.2bfde35407a89c16.3cfe046518b9ad27.4df0157629cabe38.5ef126873adbc049.60f237984becd15a.71f348a95c0de26b.82f459ba6d1e037c.93f56acb7e20148d.a4f67bdc8031259e.b5f78ced914236a0.c6f89d0ea25347b1.d7f9ae10b36458c2","A17-1":"ab1c.049e.3d7f.6825.cg49.f0be.56d7.81c3.ae27.fg60.34b5.89ga.bc2d.13e0.78f9.6ga1.92d4.8c05.e16b.23a4.c5g7.de4f.9a0b.35g2.67e8.df9c.5714.26bg.d05a.bf38.e719.0a4c.g38d.24f1.ac69.70b2.ef5g.48d1.7936.ce8b.02dg.15af.4603.9b58.f27c.egad.1293.45c6.bd7a.0182.6af3.4e8g.1b5d.37c0.59e2.b4f6.g071.cd3e.f82a.9d16.7bg4.a3e5.d608.g1cf.g93b.8a47.2c6e.5f90","A17-2":"ab1c049e.3d7f6825.6ga19b58.de4f37c0.01827bg4.a3e5df9c.fg6059e2.81c3bd7a.2c6e5714.9a0bg38d.g93b24f1.67e8d05a.45c6bf38.e71902dg.0a4c35g2.78f9e16b.b4f6egad.12938c05.56d7cg49.f82a13e0.cd3e26bg.5f908a47.bc2d15af.4e8g7936.d608g1cf.34b5ae27.70b2ac69.ef5g48d1.g0716af3.92d4ce8b.1b5d4603.89gaf27c.c5g7f0be.23a49d16","A17-3":"ab1c049e3d7f.fg6059e281c3.bd7a.56d7cg49f82a.01827bg4a3e5.682513e0df9c.9b584603g1cf.793624f1egad.ce8b.ac69571402dg.8a4735g2f0be.cd3e26bg5f90.78f9e16b0a4c.23a49d16c5g7.ef5g48d170b2.9a0bg38d2c6e.45c6bf38e719.g0716af392d4.bc2d15af4e8g.67e8d05ag93b.12938c05b4f6.de4f37c06ga1.89gaf27c1b5d.34b5ae27d608","A17-4":"ab1c049e3d7f6825.bc2d15af4e8g7936.cd3e26bg5f908a47.de4f37c06ga19b58.ef5g48d170b2ac69.fg6059e281c3bd7a.g0716af392d4ce8b.01827bg4a3e5df9c.12938c05b4f6egad.23a49d16c5g7f0be.34b5ae27d608g1cf.45c6bf38e71902dg.56d7cg49f82a13e0.67e8d05ag93b24f1.78f9e16b0a4c35g2.89gaf27c1b5d4603.9a0bg38d2c6e5714","A18-1":"9a5g.1h0d.f764.c823.4bge.5afd.1697.ch2b.a034.9e58.fhg6.c231.ad8b.7503.e4f9.g2d1.0h6b.5c7e.2fa8.g436.ecb9.dh78.1c0f.6b25.3e4d.9h1g.7a80.d5cf.b362.0h49.71e8.ga5e.d3fb.896h.01e2.7abg.95c4.6f38.a27h.dgc0.ab14.e62h.9307.1g45.ahcd.89be.4f2d.gc60.5h73.4d18.20ef.ca67.f391.0582.fgb7.3cea.69db.408h.b512.7g3e.1ac6.gh8f.27d9.4h5c.b1g0.de56.a429.3g8d.f17c.bh53.6de0.2f9g.84bc.3a09.5186.ehaf.42d7.g89c.0bf5.1e3h.a647","A18-2":"82debgfh.31c47g5a.2960b5ec.86d3917a.f30hc847.4ba6g2d1.9e6h5c0d.384hb72f.a01893ge.f15h2d7a.e0841cfb.4d9h3g6b.2hcae8f5.1g3e0967.db4062fg.3ca27h45.75ab1g89.d56f973e.e2dhc680.492b0hga.4d513aef.ch78.g6cfb91h.0fe45g23.bead5c69.53207164.95a8g0d7.07b1cdf9.g8a4c21e.586baf73.03d9gceh.bhe6fd14.053h8f12.dg7c4f9a.42568db3.c0ea278h.361a9g8b.01gh9c25.bc34167e.6dah2f0b.5eg4f789","A18-3":"25d109bg7a3e.g2164hc0fbe8.ad9758342fec.1g6hb39c4520.5ef9cd8ha601.23g4dhab187e.7c2b69f5dg38.b1e0ch67fga4.0h2d8f369547.80af1gbc3he4.g6d79a1253bh.75a8cf0de293.89g0c4ea5h6b.2f7hb9c61e4d.3a1c648dge05.d5f1a09h2784.730hgcde6f4b.625afdb79g14.1ag83c562hef.7g5c03d9ah8b.40e671f3gh82.869e0b31ca4f.c851db42f73g.7a605geh89c2.fh91be07d3a2.6d3e4978gab5.6b290f5c1h4d","A18-4":"6b127a895cf34dgh.759c643eg0bh.7ha26d8b1e3gc04f.efahd7g8140523b9.2901fg38abec56dh.427391c68ha0.45be072fca9g.9384e6dgf7b12h5c.9hbg7c0d53a6f1e8.69fh82d103ge5a4b.8dc43e1h5g206f7a.951gb378a462cde0.fbg6dec24h719a80.25c8db0h7e1634f9.2bfd89eh67gc513a.8647ga2fb59e0hd3.58601cg4d9af3h27.e28f5h7g40bc31ad.5e0f2d496b3ca81g.6hcf1a0bg2e4d597.eab73609ch18f54d","A19-1":"ch8f.97bi.5g14.6de0.2h93.igaf.bc67.3145.2f80.dehb.gac6.9178.i034.d5g2.a67e.f1bc.8hi4.2d53.6901.i8ea.7g34.fd95.h1ca.40i2.bgeh.6729.58c0.3ad1.e4hf.b7g8.9c5a.603e.1i82.db49.73ef.hi05.62ab.dgef.037c.4586.12gh.b9f3.cd7i.a85e.6h1g.cd20.a4f9.i6b3.07e8.5i9g.42ab.1cd7.6fhi.9a3g.51be.c84d.f7a2.h901.b5ic.3684.0dfg.e29i.h57a.38fb.gec2.16di.4b0h.f523.g689.47de.a0b1.h3ec.g475.8dia.560f.3c2b.89hd.1e4f.gci0.h756.2318.c49a.71fi.ad0b.d9e6.3igh.256b.0978.64cf.ie12.d3ah.8bfg.9e5c.274h.g01a","A19-2":"g471bc8d.9i0f5612.hibgfd3e.3c9a07h5.624b18af.ec5i.6fg87a23.ah8940cd.2hieb3g0.86cd5149.e02fd75a.84h9f36b.7ig61c20.1i8hdeb5.45gai297.3a60b1de.i09ech4f.hd36c8g2.73f1695e.7gb9ef4d.23hba0di.91ca5ge6.34bi750h.801gcfb7.9aef8245.d1i8c6hf.9312eagh.783456ig.c2d5ab01.a4i6ghf9.270d5ch3.0b897e16.3i58ge47.6d29fi14.e403bca6.h1dg789c.e2a8fb95.f7iac03g.db4h2531.i0gc678b.h7d9abf5.016h42fg.d39gicbe.058fc4ad.38eh1a2b.e86753i4.fg2d1e7c.a2hi6409","A19-3":"d50914iceha6.cf237i4hbg80.f1hb6975a2e8.89ad45123eg0.674253gcfbd1.a4hd78igec0f.f5368b9ic2a0.3gh16die0b29.56abf9gh3c47.18e4bi07f3d9.25eabc86ghdi.7gcai012564f.5e34d716hi89.f7ga9c20.6bd3g871hfe0.2bh3dec4051i.fga8c6h92d1e.ab6497efg25i.034db5c8ah91.ge4bcdi8h723.8f60h5b7319a.1c953afi62dg.7cfd408hb1e2.7382i09a6h5g.8493i26fbecd.7e0hbc1a45fg.49275a0de638.9gde5chi0134.i4af7851g6c0.3i9e7adb2f1g.ef58g4b9i6ch.2h8d6701iab3","A19-4":"8bh35e9ac21g604f.16g0348d7echbi95.adc8b1e2f740.62d35g789af1c4hi.ghfi7cb3e01a2956.1e058higab642d97.5c4dhf6b7a3ei280.c65107h938fbg4di.71869ia2c053fgde.bg3a91hd47i62fe8.bca693hi45fg20de.27cfe489d1ah0b5i.ghab0123896745cd.6hefd9bc7g123i58.36ie0h8475af9cg2.a42hi0b7f931dge6.0ficea34g8h1d7b5.ef1c3gd5678249a0.6fdb23h5eci809ga.42f3ia6d18b9gch7.be7i8f9g254hcd01.2bca147356ehfdi0.3c69780d4bge1i5a.03g69ehbi412a8f5","A20-1":"id9g.h0a6.f71e.3c8b.2j54.9ieh.fa6d.b1g0.5j87.4ie2.c73a.8hdg.b629.f514.0j32.7ic6.5ead.fh84.9jcb.eg73.1c60.ia4h.g82f.13d9.0b5i.4j76.hc8f.b3ga.2d71.e95c.gj0i.d84b.1a69.50f3.ejhg.2b7a.4d9c.83i6.hj10.a2f9.ce51.i847.djgf.6hb5.e403.ij21.7gcf.0958.3hd1.24ea.6fbe.gi95.80d7.c2h1.3j65.8jba.9407.df62.ac3i.gb7e.fjih.a518.bd40.h93g.cjfe.g625.i1b7.0eah.4f93.02c8.bjed.61g4.72h5.ajdc.68ie.790f.d3i2.c4hb.8a1g.35fb.6j98.2gc0.57hd.1j43.a0fi.91e8.46gc.9b2h.d5ic.h736.5ga4.3e82.1fbi.7ja9.e60d","A20-2":"b629hc8f.3hd1gj0i.2j54c73a.0b5if71e.1a69fh84.b3gae60d.d5ic7ja9.g82f1j43.gb7e4d9c.h0a64ie2.8hdg3j65.2gc0i1b7.4f93a518.cjfe.83i69b2h.790f5ead.b1g04j76.3e827ic6.id9gf514.6j980eah.2d713c8b.a0fi72h5.h93gbjed.5ga402c8.ejhg1fbi.ce51bd40.h736ajdc.i847g625.fa6d9ieh.d84b50f3.9407c2h1.68ie35fb.2b7adjgf.ac3ihj10.e95c8a1g.fjih46gc.df6291e8.5j87e403.ij216hb5.9jcbeg73.ia4h13d9.0j327gcf.c4hb0958.d3i26fbe.61g480d7.gi9524ea.1c608jba.a2f957hd","A20-3":"6hb54ie2ajdc.3hd1790f68ie.4j768a1g35fb.gi95bd40c2h1.0j329ieh7gcf.5j8724ea.a2f9d84b1c60.djgf83i60eah.id9gce512b7a.3j65gb7efh84.b1g0d3i27ja9.5ga413d9hc8f.02c8bjedh736.46gca0fi72h5.e95cg82f1j43.2d710b5i6j98.1a69fjih3c8b.c4hb5eadgj0i.f5143e82h0a6.4d9cejhgi1b7.b3ga7ic60958.91e8fa6d2j54.57hd4f932gc0.e60dij21c73a.8hdge4031fbi.9jcbi847df62.a518eg739b2h.6fbed5ichj10.ac3i9407g625.f71eh93g8jba.61g480d7cjfe.50f3b629ia4h","A20-4":"i8470eahdf629jcb.5ga40j3291e8.7gcf4ie23hd1.a2f9i1b73j65.80d7b3gae95c.095861g4fjih.35fbc2h14j76.bd407ic68a1g.gj0i5eadhc8fb629.ij21e60dh93g.a518c4hbeg73.4d9c50f38jba.57hd1fbi24ea.gi95h736cjfe.2d716j98e403.0b5i3e82fa6d.a0fi9b2h5j8746gc.d5ic1a69ejhg.9407g82fbjed.1j436hb52gc0.h0a6id9gf71e3c8b.fh847ja9ce51d3i2.hj10d84bc73ag625.13d902c8ia4h6fbe.83i6gb7eajdcf514.790fac3i8hdg2j54.68ie72h5b1g04f93.djgf9ieh2b7a1c60","A20-5":"hc8fgi95.e60d2b7a1j43.id9gh0a6f71e3c8b2j54.0eahi1b7g82f4d9c3j65.1fbi02c8h93g5ead4j76.2gc013d9ia4h6fbe5j87.3hd124ea0b5i7gcf6j98.4ie235fb1c608hdg7ja9.50f346gc2d719ieh8jba.61g457hd3e82a0fi9jcb.72h568ie4f93b1g0ajdc.83i6790f5ga4c2h1bjed.94078a1g6hb5d3i2cjfe.a5189b2h7ic6e403djgf.b629ac3i80d7f514ejhg.c73abd4091e8g625fjih.d84bce51a2f9h736gj0i.e95cdf62b3gai847hj10.fa6deg73c4hb0958ij21.gb7efh84d5ic1a690j32","T8-1":"2056.1345.2367.0157.1264.0347","T8-2":"03471256.13572064.23670145","T10-1":"2378.0369.1295.1467.4058.3186.0197.4289.2056.3475","T10-2":"14672358.20563497.31894075.42780169.03861295","T12-1":"3186.20ab.347b.2589.017a.45a6.1297.408b.359b.4267.0369.23a8.156b.149a.0578","T12-2":"12673489.03a6457b.019725a8.318b.40ab3569.429b0578.237a1486.159a206b","T12-3":"056b1489237a.159a2086347b.2597318b40a6.35a8429b0167.4578036912ab","T14-1":"62ab.05d9.317a.408b.129c.368d.4297.51db.607c.45a8.03bc.1689.23d7.14ca.56b7.20ad.34b9.25c8.0178.64cd.539a","T14-2":"14ca568d.31b7209a.45b923c8.629701cd.53ab4078.51d960bc.34d7.42db16a8.257c0389.36ad128b.649c057a","T14-3":"138c269a45bd.249d30ab56c7.35a741bc60d8.46b852cd0179.50c963d7128a.61da0478239b.027b158934ac","T16-1":"429c.01ef.37ab.458d.16cf.20d9.57e8.64af.319e.56bc.278f.53ad.60b9.17ca.34be.23df.40a8.25ec.3689.14db.07cd.62ea.05bf.479f.128b.67de.03c8.519a","T16-2":"37b940ef.168d03ca.45db129a.67c823df.27af059e.36d9148b.64ea20cd.078951cf.53a862be.57bc348f.17de60ab.429c01bf.47ad25e8.569f31ec","T16-3":"129f568b47ad.37be25cd.40cf51ea.209a17bc368f.64d923ab05ef.27c801db349e.31df578960ca.07b962de14a8.42e867af539c.45bf038d16ec","T16-4":"168f079e34ad25bc.20cd459f17a836be.31b927af40c856de.60bf37ca51d942e8.47db53cf01ea6289.03df649a12ec578b.05ab14ef679c238d","T18-1":"47ea.03fd.25gh.86ca.01f9.75db.36ge.12ah.849g.05bc.71de.23fb.80h9.64cf.539a.18be.42dg.73ch.56af.20ec.16bg.34d9.78fg.45eh.82ad.67b9.31gc.60hd.58ef.279c.40ab.14hf.629e.07ga.51cd.38hb","T18-2":"71fb60ch.38h925ge.62ad84f9.23bc40de.16gh079a.58db47ga.56cf149e.03af18dg.78ec42hf.67d920hb.36ef45ca.539g01fd.86ab73cd.80gc75eh.64bg51ah.27fg31be.34hd129c.05b982ea","T18-3":"56h918bg27cd.34db07f912ga.47be16cf58ah.039a25fd84gc.67ab05ec31hd.14d960gh38ef.20ge45af789c.53bc86de42hf.62b980ad71eh.519e40ch36fg.75dg01fb23ca.739g64ea82hb","T18-4":"459g27cf03ah18de.20b956ch47ga38ef.25hb67d931ca80fg.78gh60ea349c51db.71h958ad40fb62ec.829a73be01gc64fd.36hd84bc12af75ge.86ab14hf059e23dg.16bg42eh07cd53f9","T20-1":"29ij.47ah.16fd.53gc.89be.40hi.67dj.51ea.39fg.80cj.20ab.45ig.18hf.60ec.71db.23eh.69aj.84cd.05fb.79gh.12ia.38bi.25de.64bg.73af.19ic.58hj.07ge.42fj.36hb.59ca.82dg.31ej.56fi.09hd.14bc.78ie.34ad.27cf.01gj.62ch.49ef.75bj.03di.86ga","T20-2":"73fb82de.01gc84ia.36ij29ah.47cj05fg.71hd.20bj69ig.89bc14ef.25ie34ad.16ab58fj.38hb79dg.62cf45hj.80hi53ge.56cd09aj.51bi67ea.40di19hf.78ga49ec.23ch86fd.12dj07eh.75ca42bg.18gj60be.27fi39ej.03af64gh.59db31ic","T20-3":"79gj12ea40hf.25ab03ec86fd.71cj34gh82bi.56ie09db84ca.39aj16fg20ch.05bj47ef89hi.49ia62dj51gc.38de19hb67ic.60ga31fb75eh.01di42ge58fj.36hj78bg45cd.73ad29cf14ij.23ig18ah69be.59dg07af64bc.53fi27hd80ej","T20-4":"75ie82bg01ah39dj.16ig07fb45ch.29ca31fj64db.59ij86hf47ad03ec.34bc79hi12ge.40gj78ef51ab62di.25af73gh60cj18de.69be23ic84aj05dg.56cf19hb27ej80ia.58hj49fg71cd36ea.53hd20bj14fi89gc.09fd42eh67ga38bi","T20-5":"18ch27dg45bi09ef36aj.38di56fg19bj47eh20ca.58ea67cj29fi40db31gh.78fb51ec42dj60hi39ga.53gc62hb71ia80fd49ej.01ab59hd73fj82ge64ic.03ie84gj75ad12hf69bc.05hj86ig79cd23be14af.25ij16de34cf07bg89ah"}
+const schedules={"A4-1":"0123.2013.1203","A5-1":"1203.0142.3420.4031.2314","A6-1":"1435.4025.3142.1520.0134.0523.0514.0312.2345","A7-1":"1245.3605.2314.6045.6231.0351.5642.3401.2356.1640.2034.0125.5364.1260","A8-1":"7615.0234.7026.1345.7130.2456.7241.3560.7352.4601.7463.5012.6123.7504","A8-2":"76150234.70261345.75046123.72413560.73524601.74635012.71302456","A9-1":"5620.4783.7126.8053.7245.6018.3675.4812.0467.2531.5864.3701.2386.1450.8207.6134.1578.0342","A9-2":"04672531.15780342.23861450.37015864.48123675.56204783.61348207.80537126.72456018","A10-1":"7834.7518.6029.3684.5971.4231.6780.2379.4956.0138.2745.6419.3605.2089.1407.6953.8612.0947.5839.1627.2540.0918.7362.8245.5103","A10-2":"59471803.31794562.80692314.60715849.38564207.01296784.16532789.39642075.86123405.78513609.82731945.36271840.2509","A11-1":"7856.23a0.1456.8927.1a03.0764.5812.89a4.7360.5a62.3491.7801.a645.3829.8601.3a75.4912.5380.679a.3482.a271.059a.4236.18a0.9367.4095.2316.847a.0925.3145.a869.4720.9751","A11-2":"67845a03.a2670914.38126905.1897453a.625189a0.36074925.31a48295.7a296401.23805671.58129a34.2360a847.53789a16.4027a689.34567801.4293a075.73918645.201a","A12-1":"7504.b361.89a2.3170.4569.ba28.2347.1a59.6780.b039.4281.567a.b806.5392.a014.7891.b250.64a3.b917.3458.206a.b472.8615.9a03.b14a.9726.b583.0948.1236.b7a5.b694.0125.a837","A12-2":"7504b361.4569ba28.89a23170.b6940125.789164a3.a837b250.09481236.567ab039.4281b7a5.53926780.b4721a59.2347b806.9a038615.9726b14a.b583a014.206ab917.3458","A12-3":"b8061a592347.b25064a37891.ba2831704569.b0394281567a.b14a53926780.b917206a3458.b361750489a2.b47286159a03.b5839726a014.b694a8370125.b7a509481236","A13-1":"b4c0.2834.a175.6bc9.1723.04a8.5b67.912c.370b.4a56.7089.26ca.b341.5920.6c78.a230.15b9.9064.2785.a3bc.819a.7b42.0563.481c.c397.5ab8.0612.3945.7c0a.b286.6a31.c452.49a7.801b.8c53.1674.92ab.c501.3896","A13-2":"0563819a.c5017b42.7c0a3896.b3412785.6a31b4c0.c4527089.0612a3bc.39456c78.26ca801b.49a78c53.16745920.b286c397.15b904a8.5b67a230.481c92ab.370b4a56.5ab8912c.17239064.a1756bc9.2834","A13-3":"0563819a7b42.7c0a283415b9.2785a3bc9064.3896b4c0a175.49a7c501b286.5ab80612c397.6bc9172304a8.167492ab8c53.801b394526ca.912c4a56370b.a2305b67481c.b3416c785920.c45270896a31","A14-1":"346d.b91d.0573.a2c6.8049.120d.67b5.3a89.4d1c.2d78.a06b.9351.167c.8420.ab9d.1c86.53c4.ad27.4069.bc18.75a4.2531.09bd.56c8.42b7.1a03.5d60.c249.8b67.ca3d.b158.079c.452b.23a6.580d.7129.3c0b.9164.8d5a.9738.c02b.14a8.367d.9a5c.82b3.017a.cd47.6295.4b3a","A14-2":"b1ca8640.2b974d53.3c58607a.201db39a.346795c8.51a20db9.ad8436bc.05296b47.1425a8cd.6d918073.b75a23c4.56183a09.7dc60b42.ab581693.459d7c12.82a6bdc0.8971035c.a0648d2b.3a27491c.018b5d67.a49c382d.071cb562.78493d1a.750d69c2.314b","A14-3":"7a6d014293bc.453d2b1c6780.1da036b982c4.601cbd8475a2.07b358ca1469.0947cd3ab125.c29538164db7.8b9a5c640d23.0bc897513a62.a6273149c05d.91ad732b0586.290d7c184b56.128d6749035a.53782d6b9ca4.9d5840ab713c.7dc61ab58920.34a8","A15-1":"cde4.60b1.c289.a473.e0b9.5c14.0da2.6789.b3d5.c47e.3801.ab42.5e69.1cd3.8207.5ae6.490b.db3c.7a58.1e20.3462.958d.b71a.c025.86de.3a9e.4701.6b75.129c.ad84.713e.09ab.6d7c.8056.e24b.319a.a0cd.67d9.532b.e845.9ac6.512d.3640.78bc.91ea.0534.de27.6418.b5ca.93c8.d7e0.23a6.8bd1.4597.ec03.1256.a8be.294d.2378.16bc","A15-2":"9a8d05be.c6147329.e0adb378.561e4289.b53ca0de.0786124d.5cabe293.d9c46780.34a82501.b967e8d1.23ca4975.c018deb7.7a314562.2dbc019e.d5891623.97ea402b.e6c8530d.784b9a12.36cda40b.7ec23895.3a641c09.8ba2d756.34e0bc91.45a6cd27.825e0371.609c1adb.e4d358b1.206d7c5a.84ecab69.3e6b5147","A15-3":"5c16ab3e89d7.9e18c645230d.0b867e3ca245.8b5ade640971.03a8cde46725.01e83a2749bc.b936ead51278.42e03158bcad.c473a691db05.829cbe75a04d.20b197de3456.a48923e651cd.d134e2b760ca.abc2678d9540.2d9a14b3ec80.5e382b1c697a.b5d97c018462.07569a1ec8d3.93c0784b126d.e06b2953471a","A16-1":"0b2a.2469.5e8d.1c3b.f69a.0247.ea19.1358.b7d6.f9cd.406e.82b1.a4d3.579c.fbe0.6281.4d7c.357a.609e.f8bc.fd12.f034.a6c5.7392.b5e4.68ad.fc01.79be.d025.84a3.c605.9bd1.f478.ace2.0938.f256.bd03.1a49.c8e7.fe23.d716.95b4.8ac0.f7ab.e136.2d4c.f589.71a0.3e5d.468b.93c2.5170.fade.3c6b.e827.f145.d908.2b5a.f367.ce14","A16-2":"357a82b1.406ef9cd.1358f7ab.2d4c609e.3e5df8bc.246971a0.5e8d1c3b.f69a0247.517093c2.468bfade.7392fc01.b5e468ad.579cfbe0.6281a4d3.79bec605.fd1284a3.d71695b4.8ac0fe23.f145b7d6.ace20938.9bd1f034.a6c5e827.bd031a49.f256c8e7.d025ea19.f4783c6b.d9082b5a.ce14f367.0b2af589.e1364d7c","A16-3":"fc01b5e47392.fade13582469.4d7c2b5a609e.5e8d1a49f367.a4d3c60582b1.406e93c2f7ab.468b3e5d71a0.c8e7f2569bd1.f9cd517084a3.f03479be6281.d0251c3bf69a.f478ea193c6b.d716f5890b2a.fbe0357a2d4c.b7d60938ce14.f145d908ace2.a6c5bd03e827.95b4fd128ac0.f8bc0247e136.fe23579c68ad","A16-4":"f69a02471c3b5e8d.f7ab13582d4c609e.f8bc24693e5d71a0.fbe0579c6281a4d3.fade468b517093c2.f9cd357a406e82b1.fc0168ad7392b5e4.fd1279be84a3c605.fe238ac095b4d716.f0349bd1a6c5e827.f145ace2b7d60938.f256bd03c8e71a49.f367ce14d9082b5a.f478d025ea193c6b.f589e1360b2a4d7c","A17-1":"ae27.d608.9b58.g1cf.23a4.56d7.049e.bf38.6ga1.f27c.d05a.7936.4e8g.1b5d.37c0.f82a.9d16.34b5.ef5g.70b2.ac69.48d1.c5g7.f0be.1293.67e8.egad.8c05.24f1.g93b.3d7f.45c6.13e0.89ga.bc2d.e719.4603.15af.26bg.cd3e.78f9.0a4c.35g2.e16b.df9c.8a47.59e2.fg60.81c3.9a0b.de4f.6825.bd7a.cg49.0182.a3e5.b4f6.g071.g38d.2c6e.5f90.ab1c.5714.02dg.6af3.ce8b.92d4.7bg4","A17-2":"78f902dg.2c6e1b5d.460389ga.f0be56d7.23a4g1cf.d608e719.f82a34b5.egad37c0.df9ce16b.8a4735g2.bd7a13e0.24f1ac69.9b58g071.15afcd3e.cg496825.de4f70b2.ab1cg38d.26bg5f90.ce8b5714.6af392d4.g93b8c05.48d1ae27.59e2fg60.7bg481c3.d05ab4f6.129367e8.ef5g0a4c.7936bc2d.6ga1049e.c5g7bf38.9d16f27c.9a0b4e8g.3d7f45c6.a3e50182","A17-3":"81c39a0bde4f.571426bgdf9c.67e835g20a4c.24f1d05ag93b.ae27g1cfd608.34b5f82a9d16.f27c049eg38d.4603ab1c59e2.45c678f9egad.13e07bg46825.2c6e5f90bd7a.fg608a471293.9b586ga1cd3e.0182cg493d7f.56d7f0be23a4.37c01b5d89ga.b4f6a3e502dg.ce8b793615af.ef5g70b248d1.bf38ac69g071.92d4e16bc5g7.6af38c05e719.4e8gbc2d","A17-4":"ab1c049e3d7f6825.bc2d15af4e8g7936.cd3e26bg5f908a47.de4f37c06ga19b58.ef5g48d170b2ac69.fg6059e281c3bd7a.g0716af392d4ce8b.01827bg4a3e5df9c.12938c05b4f6egad.23a49d16c5g7f0be.34b5ae27d608g1cf.45c6bf38e71902dg.56d7cg49f82a13e0.67e8d05ag93b24f1.9a0bg38d2c6e5714.89gaf27c1b5d4603.78f9e16b0a4c35g2","A18-1":"5h0b.4d2b.1c3e.647a.9580.23fg.d9bh.5ca6.7814.5e93.0d6f.c2bg.1h5a.d71e.40a8.62b3.9gcf.7ed5.4ba2.gh01.f758.ge9a.db36.4d9c.0512.ef8h.6bca.gc75.f149.03dg.ch82.e27a.869h.31fb.5642.07g8.cdaf.2h91.e43g.b709.f5g6.2dc8.ab71.0h34.f9ec.6d18.7gb1.eh25.0f1a.c489.60d3.b95g.7h2f.e0c6.53a4.1g84.ad97.6be8.f327.bc0h.45fd.1ge6.893a.c047.a02f.g46h.3e8b.5cd1.fh67.209e.dhga.4hde.8fb5.3h7c.2916.g0ea.4fbe.g28d.513c.6973.ah38","A18-2":"497a6fdg.3e409hc8.1gb79523.8d20c6ea.4h51b9f7.36ge057a.bcd5428f.459g3h1a.7ce2a60b.564fch89.e8b32d1g.78ga036h.fhb5c2a4.db3e7189.c0d7g65a.8he41cfb.732fa091.c4dhf586.ab3g14e0.9e58672h.ef4d163c.8badg029.53cf7g1h.4d690hbe.ah2f3875.9c6b01g4.5e12d347.fg0hd1a8.b15ce697.f38064bh.cdg27eaf.62f15h0d.bg8431d9.eha2075c.186093gh.9afd4b27.253aecg8.7h6d2b09.ca341ef9.6b82de5g.gc0f","A18-3":"eagc78dh5103.6b49g21caf3e.ge67058f4hd1.a6890h3c4b2f.a47189bg25de.d7012hfb365c.27a834befg09.1a56dg4fch9e.cdf3297a0b8h.c2d375g684ef.e60hdb7a9182.60423hg8f75c.5a4dbc07f193.g0ad3e8612bh.6b1g5h9c3847.d91e403ga2f5.c68db5gh7e0f.2b3af9587c14.1ha07ge26db3.62c8e495fd1g.537hecab0d69.g4182f6hb9c0.e02d5gc49a73.cf1697ehd58b.452031e8gafh.ca809h4db76f.ah645eb19g23","A18-4":"7c6deh53142980ab.b7093ae2dhg61c4f.180597g23cfbdea4.4hd70ba851gc23e6.ge67ah342f01d958.c2a0d5f7381g6hb9.fg93ch82d1be4560.bh1ef97a84dg5c03.0d9e3h756fa2b1g4.cag807364bfh5e12.ad95c07hbg628f3e.6489bc2d7af31g0h.ea7g4dc691b3258h.fd2h78169cb5e4g0.715a2f869hec3g4d.c87e31692b5g40af.f56b3e42cd1a890h.6be08df149275hga.56c4e89agh0fdb73.478bd320ef5ca61h.9gcf","A19-1":"gec2.5i9g.f1bc.d9e6.9a3g.274h.58c0.51be.6fhi.g01a.db49.037c.1i82.a67e.fd95.3igh.a0b1.c84d.6729.h57a.dgef.i034.6901.256b.ch8f.g475.3ad1.e29i.gci0.h756.38fb.47de.igaf.h901.2d53.64cf.b7g8.ie12.d3ah.560f.c49a.bgeh.3684.71fi.d5g2.0978.h3ec.42ab.16di.07e8.8bfg.2h93.4586.1cd7.i8ea.ad0b.73ef.6h1g.9e5c.40i2.8dia.b9f3.bc67.5g14.8hi4.6de0.f523.h1ca.97bi.gac6.2f80.3145.dehb.f7a2.g689.b5ic.603e.12gh.a4f9.cd7i.4b0h.2318.9c5a.i6b3.e4hf.0dfg.9178.3c2b.hi05.62ab.1e4f.89hd.7g34.cd20.a85e","A19-2":"e2a06d45.h1789gic.3e56cfb1.gcad4h20.86b795fg.ia517ef3.0d2hi684.dg9371bc.h5c6afe0.2318di47.b9ie60fg.b5ehca2d.148h079a.d3hig6f1.bc259701.8bgaefc4.64ch3idb.5829g01e.f7c2i4a6.d9406hab.igea5378.9c62310f.gh4fb3cd.9i128dge.a4735609.0hbic8f9.125efd7a.49begh36.e427c0i8.fbd13a69.ech3i05g.45ab6782.hief3491.75bg80cd.9a6b1i23.054dhf9e.7ig85a1c.380bd52f.89ahd7e6.h75i421g.e85c2b03.i26fhd1a.8f4b7gh9.3ga216de.f534i07c.89dehbg2.a8fi6701.g43c","A19-3":"1efdi43c60gh.95a84bg27e31.d1ah075cefi6.0389g4dbi2ch.4f56ea3g781i.fghdc2e81609.05hb4d7ie2f3.5614ab89c07g.6bhif127dg3a.625aeh9c8d40.7384i01afg25.h59ec6ad0b23.9ab7ge8f4h3i.bie0d78h531c.g0cd6923a4ef.67be5i34hf18.c8af01429gie.d32fg675h1ab.e67820dih9c4.igfbh37145a0.9ade1286bcf5.8bcdgh340f7a.2h5ebg91ic36.d59ica476f80.gc1238b597i0.64f93e0da2hi.7c2bg86hd951.fi0h29gae4b1.6dbc93f7ia58.01ec4982h75g.45de1gi8b3a6.b9cf2d67","A19-4":"dbge341ahf07i2c6.7536fdic9a18hbe0.346hcd5ab7i0g289.7g8f56493abe12hd.f3dia89ch16b0542.efca2h5i3g097864.f79g1cie2bad8603.45ea82b10hcf73ig.fi4hdgab58719e62.e420chb31giaf956.fg51i0a6de78c493.f58ba2i6gh3c7e91.ec9i6fbg25384d01.cd80ab975ghi3e2f.67gh0d9a1i2345bc.deg6530fa48h127c.g8c0h71ed369i4b5.efi8d195gc4b7a23.0b31afe6d75c84h9.27ah5e6014fgbi8d.d9h3a0f1g4e2bc67.29fb407ic816d5eh.4f2db901gah5e83i.hi89g0c26d47","A20-1":"ceh2.2f34.gahi.7189.b0f5.c6de.jfi4.93ab.d2h7.c1g6.j038.57ae.469d.1hbi.acf0.jdg2.3g45.6078.1e23.f9gh.jadi.eb5c.i148.9607.8adh.52f3.j8bg.eg04.5i67.j9ch.0d12.358c.aie4.7fb1.jg05.h62b.c93a.084d.gd7e.85i6.jcf1.9hd3.247b.6ea0.5d9i.3b7g.he8f.j149.2ic0.j36b.g51a.4c8h.d7ef.0259.e3i8.a4bc.jh16.bdg1.i73c.829a.fh15.jbe0.63g4.j58d.79cg.2a6f.ic01.74h5.j69e.b829.dfi3.0gah.41e2.b5cd.ji27.136a.f409.8gc2.4h56.9bei.j7af.30d1.gi26.j47c.68bf.195e.h037.da4b.if9g.j25a.fc6d.a718.jeh3.hbi0.e8fg","A20-2":"5d9i41e2.j36bhe8f.gahij47c.0259c6de.7fb1c93a.eg0485i6.bdg1j9ch.ji27e8fg.084d136a.1hbi358c.f409jh16.829agd7e.eb5cjfi4.h62b30d1.79cg6ea0.2f34j58d.c1g6hbi0.j03857ae.0d12f9gh.a4bc6078.195ejadi.fh153b7g.2ic0469d.e3i8j7af.b82974h5.63g4ic01.d7efj25a.93ab4c8h.gi26b0f5.7189jeh3.b5cdaie4.68bfjdg2.i73c0gah.j14952f3.j69eda4b.h0378gc2.5i67jcf1.1e238adh.if9g247b.fc6djg05.9hd32a6f.jbe0i148.g51a9607.ceh2dfi3.4h56j8bg.9beia718.acf0d2h7.3g45","A20-3":"ceh2jfi4bdg1.fh156078c93a.e8fgji27da4b.h037gi26195e.6ea0jcf1d2h7.hbi03g45829a.jbe0fc6d7189.gahi2f34b5cd.85i6d7ef93ab.4c8h136ajg05.247b5d9ihe8f.9beij038c1g6.jdg257aei148.358cf409h62b.41e2jadi3b7g.74h5j69eacf0.8gc25i6730d1.a4bc1e23f9gh.1hbi9607j58d.g51aj47cdfi3.b829c6de0gah.if9gjeh3a718.63g40d12eb5c.02598adh7fb1.aie479cgj36b.jh16084d52f3.j9chb0f5gd7e.e3i8j1492a6f.2ic0j8bg4h56.j7afic019hd3.68bfj25aeg04.i73c469d","A20-4":"j36b57aef9gh2ic0.469dacf0j8bg1e23.eg049hd385i6j7af.jfi430d179cgh62b.hbi03g45j69ea718.ceh2dfi3jg057189.74h5jbe0136a8gc2.8adhf409eb5cgi26.j25ai73che8fbdg1.52f39607jadi4c8h.j038c6degahi7fb1.4h56829ad7efic01.jdg2i148c93ab0f5.c1g6247bjeh35d9i.h037g51ab829fc6d.0259da4be3i8jh16.j47c0gah195e68bf.63g4jcf19beid2h7.j58d1hbi2f346ea0.2a6fj149gd7e358c.aie40d123b7gj9ch.b5cdif9g41e26078.93abji27fh15084d.5i67a4bce8fg","A20-5":"j47c0gah1e235d9i68bf.j58d1hbi2f346ea079cg.j69e2ic03g457fb18adh.j7af30d14h568gc29bei.j8bg41e25i679hd3acf0.j9ch52f36078aie4bdg1.jdg29607a4bce3i8fh15.jbe074h5829ac1g6dfi3.jcf185i693abd2h7eg04.jadi63g47189b0f5ceh2.jeh3a718b5cdf409gi26.jfi4b829c6deg51ah037.jg05c93ad7efh62bi148.jh16da4be8fgi73c0259.ji27eb5cf9gh084d136a.j038fc6dgahi195e247b.j149gd7ehbi02a6f358c.j25ahe8fic013b7g469d.j36bif9g0d124c8h57ae","T8-1":"1345.2064.0157.2347.1256.0367","T8-2":"03471256.23670145.13572064","T10-1":"2089.0175.3478.1286.2395.4069.3197.1458.4267.0356","T10-2":"12673489.03792458.04681359.02691457.01782356","T12-1":"236b.059b.3478.31ab.4269.1567.20a8.147b.359a.0186.257a.458b.0397.40a6.1289","T12-2":"149a257b.3589016b.23ab4097.45a61278.348b2069.316705a8.4286159b.037a","T12-3":"0167238945ab.027a149b3568.037b158a2469.048b136a2579.059a126b3478","T14-1":"368d.129c.20ad.56b7.408b.31ca.4297.51db.607c.45a8.23d7.1689.03bc.147a.05d9.62ab.25c8.34b9.0178.64cd.539a","T14-2":"459c608b.34a816d9.20ca53b7.258d0197.31ad64bc.42d70589.51ab367c.40db12c8.23b9567a.147803cd.629a","T14-3":"529a608c13d7.45bd30a76189.02bc5679418a.019b63cd2478.467b15ac239d.35b804da12c7.34c926ab50d8","T16-1":"14df.60db.23ec.578f.019a.64bc.07de.2589.34ef.17ca.369f.05be.128d.67af.459c.03c8.62ea.51bf.27d9.40a8.56cd.31b9.479e.20cf.53ad.16e8.42ab.378b","T16-2":"42d903ec.36ab058f.27c8519a.40bc67de.12e834af.178b569c.20ad45ef.16cf37b9.538d47ea.62bf019e.14db57ca.239f60a8.31cd25be.07df6489","T16-3":"57ca648f03b9.62de51a834bc.47cd369f208b.17df05ec429a.14be23ad60c8.25bf01d937e8.67ab459e12cf.169c07ef538d.56db278940af.31ea","T16-4":"53be479c62df01a8.129e608b45ad37cf.36c827ab059f14de.16cd07bf34e8259a.40ca56ef178923db.64b9578d31af20ec.03d967ea428f51bc","T18-1":"25cd.01ca.23hb.84fg.71be.569a.20dg.38ch.51bg.409e.75fd.36ga.62eh.80b9.31cf.64hd.78ea.539g.60bc.27f9.16de.58ah.47gc.03ef.18d9.42ab.679c.05hf.82ge.73ad.14h9.86fb.45ec.07gh.12af.34db","T18-2":"07ca829g.31hb25fd.42bg86ea.01d973cf.14ef56gc.58db23ah.64gh759e.20bc18hf.34de80ga.459a67fb.60hd12ec.78be53fg.47ad169c.03ge27h9.51ab40f9.62af38cd.71dg05eh.36b984ch","T18-3":"31bc67fg459a.78ch05fd12ea.40gh86db239c.34af01d975be.56h938bg42cd.07ab14hf62ge.51gc82f936de.47ec53ga20hb.64b973hd18ef.80ca719g25fb.16ah84dg039e.60cf58eh27ad","T18-4":"75hb36ec18fd209g.51gh62ab78cd40f9.07fb82ge34ad169c.60ah25cf73dg84be.56d923ef80ch14ga.12hd53af479e86bg.27ca31b964hf05de.45bc67fg01ea38h9.71eh03gc589a42db","T20-1":"16hi.73be.49dj.58bg.12ca.09fi.86eh.47di.36ga.51hj.29bc.07fg.18de.25ia.69dg.34hb.56fj.80ad.71gc.23ij.59ec.78bj.64af.20gh.53cd.67ie.19fb.82gj.03ea.84ic.75hf.62db.01ej.39ig.14ab.38cf.27hd.45ge.60cj.89ah.05bi.31fd.42ef.79aj.40ch","T20-2":"84cj71db.62ig75eh.38ea09dj.40fi12hb.56cd23ge.07gj19ia.89hi34fd.42be51gc.78bj60ah.39dg82cf.31hj45ie.18fg03ab.79ec64hd.29fj05bi.14ca86bg.27di53hf.16ej59fb.20ch47ga.58ad36ij.69bc01ef.25aj49gh.80de73ic.67af","T20-3":"20ch67fb58ej.14ga03de29ij.69hb75di38cf.23ea49bg01hd.73gh86aj45fi.12ic89ad05ef.40bj36dg78hi.16ie59ah82fg.19fd47cj80bi.27ge56ca31hj.71ab60ig84cd.25db39fj64eh.34ia18be09gc.62dj07af53bc.79ec42hf51gj","T20-4":"20fd36ie18bc79gh.80de42hj51ga67cf.69fb53hd12ia40gj.09ah27di56be38cj.39aj14ef78dg60ch.47ea01ij29gc58hb.82af16dj45ic03bg.73ab25ge19cd84hi.64ad31hf89ej07bi.23ec86ig75fj49db.34fg05ca71eh62bj.59fi","T20-5":"27ia40gh58cd36be19fj.34af79bj62dg51hi80ec.03dj82hf14ic59ab67ge.56fd12ea07hj84bi39gc.45gj78di31ef69ah20bc.25ej18bg49hd73ca60fi.89eh75fb64cj23ig01ad.09ie71fg86aj53ch42db.47de29cf38ij05ga16hb"}
 const isA=c=>c.mode==='americano'
 const formatName=c=>isA(c)?'Americano':'Por equipos'
 const formatKey=(mode,n,courts)=>(mode==='americano'?'A':'T')+n+'-'+courts
@@ -523,6 +581,7 @@ function drawPlayers(){
   return '<button type="button" class="entry" '+(choosing?'aria-pressed="'+selected+'"':'')+
    (choosing&&n>=20&&!selected?' disabled':'')+' onclick="pickPlayer('+p.i+')"><span>'+esc(p.name)+'</span><b>'+(choosing?(selected?'✓':'＋'):'Editar')+'</b></button>'
  }).join('')||'<p class="note">'+(choosing?'No hay coincidencias. Pulsa + junto a Jugadores para registrar un nombre.':query?'Sin coincidencias. Pulsa Añadir para guardar este nombre.':'Escribe un nombre y pulsa Añadir para empezar.')+'</p>'
+ fitWords($('options'))
 }
 function pickPlayer(i){
  if(choosing)keepTeams=false
@@ -565,6 +624,7 @@ function submitPlayer(e){
  input.focus()
 }
 function titleOf(c){return c.title||'Torneo · '+c.date}
+let closing=null // Torneo que se cerrará al crear su repetición.
 let draftMode='teams',keepTeams=false,chosenCourts=[]
 function toggleCourt(n){
  chosenCourts=chosenCourts.includes(n)?chosenCourts.filter(x=>x!==n):[...chosenCourts,n].sort((a,b)=>a-b)
@@ -620,11 +680,12 @@ function updateHeader(c){
 function setup(mode='start'){
  modal.close()
  const reuse=mode!=='start'&&cup
+ closing=mode==='keep'&&cup&&!cup.finished?cup.id:null
  draftMode=reuse&&isA(cup)?'americano':'teams'
  chosenCourts=reuse?[...(cup.courtIds||range(cup.courts||3).map(i=>i+1))]:[]
  keepTeams=mode==='keep'&&!isA(cup)
  draft=reuse?currentNames(cup):[]
- app.innerHTML='<section id="create"><form id="form"><label for="titleInput">Nombre del torneo</label><input id="titleInput" autocomplete="off" maxlength="60" required onfocus="this.select()" placeholder="Ej. Copa de primavera" value="'+esc('Torneo '+(cups.length+1))+'"><label for="formatSelect">Formato</label><div class="row settings"><select id="formatSelect"><option value="teams">Por equipos</option><option value="americano">Americano</option></select></div><div class="row"><label id="courtLabel">Pistas</label></div><div role="group" aria-labelledby="courtLabel" id="courtSelect"></div><div class="row"><h2>Jugadores<button type="button" id="newPlayer" aria-label="Añadir jugadores a la lista" onclick="openPlayers();document.getElementById(&quot;query&quot;).focus()">+</button></h2><span class="pill" id="count"></span></div><button class="wide" type="button" onclick="openPlayers(true)">Elegir jugadores</button><div id="chosen"></div><div id="forecast"></div><div id="repeatSettings" hidden><label for="teamChoice">Equipos</label><div class="row settings"><select id="teamChoice"><option value="keep">Mantener equipos</option><option value="draw">Sortear de nuevo</option></select></div></div><button id="createBtn" class="primary">Crear torneo</button></form>'+(cup?'<button class="wide" onclick="render()">Cancelar</button>':'')+'</section>'
+ app.innerHTML='<section id="create"><form id="form"><label for="titleInput">Nombre del torneo</label><input id="titleInput" autocomplete="off" maxlength="60" required onfocus="this.select()" placeholder="Ej. Copa de primavera" value="'+esc('Torneo '+(cups.length+1))+'"><label for="formatSelect">Formato</label><div class="row settings"><select id="formatSelect"><option value="teams">Por equipos</option><option value="americano">Americano</option></select></div><div class="row"><label id="courtLabel">Pistas</label></div><div role="group" aria-labelledby="courtLabel" id="courtSelect"></div><div class="row"><h2>Jugadores<button type="button" id="newPlayer" aria-label="Añadir jugadores a la lista" onclick="openPlayers();document.getElementById(&quot;query&quot;).focus()">+</button></h2><span class="pill" id="count"></span></div><button class="wide" type="button" onclick="openPlayers(true)">Elegir jugadores</button><div id="chosen"></div><div id="forecast"></div><div id="repeatSettings" hidden><label for="teamChoice">Equipos</label><div class="row settings"><select id="teamChoice"><option value="keep">Mantener equipos</option><option value="draw">Sortear de nuevo</option></select></div></div>'+(closing?'<p id="closeHint">Al crearlo se cerrará «'+esc(titleOf(cup))+'» con su resultado actual.</p>':'')+'<button id="createBtn" class="primary">Crear torneo</button></form>'+(cup?'<button class="wide" onclick="render()">Cancelar</button>':'')+'</section>'
  $('teamChoice').value='keep'
  $('teamChoice').onchange=refreshSetup
  $('formatSelect').value=draftMode
@@ -638,15 +699,12 @@ function setup(mode='start'){
   if(draftMode==='teams'&&draft.length%2)return alert('Elige un número par de jugadores.')
   if(draft.length<(draftMode==='teams'?8:4)||draft.length>20||new Set(draft.map(canonical)).size!==draft.length)return alert('Revisa la selección de jugadores.')
   const names=keepTeams&&$('teamChoice').value==='keep'?[...draft]:shuffle([...draft])
+  if(closing&&cup?.id===closing)settleCup()
   start(names,reuse&&!isA(cup)?cup.labels||defaults:defaults,title,draftMode,chosenCourts.length,chosenCourts)
  }
  refreshSetup()
 }
 function removeSelected(i){draft.splice(i,1);keepTeams=false;refreshSetup()}
-function spanText(values){
- const lo=Math.min(...values),hi=Math.max(...values)
- return lo===hi?String(lo):lo+'–'+hi
-}
 function refreshSetup(){
  const n=draft.length,am=draftMode==='americano',min=am?4:8
  updateHeader()
@@ -657,6 +715,7 @@ function refreshSetup(){
  const courts=Math.min(requestedCourts,max)
  $('count').textContent=n+' / 20'
  $('chosen').innerHTML=draft.map((x,i)=>'<div><span>'+esc(x)+'</span><button type="button" onclick="removeSelected('+i+')" aria-label="Quitar a '+esc(x)+'">×</button></div>').join('')
+ fitWords($('chosen'))
  $('createBtn').disabled=!requestedCourts||n<min||n>20||(!am&&n%2!==0)
  $('repeatSettings').hidden=!keepTeams
  $('createBtn').textContent=am?'Crear americano →':keepTeams&&$('teamChoice').value==='keep'?'Crear con los mismos equipos →':'Sortear equipos →'
@@ -665,9 +724,10 @@ function refreshSetup(){
  if(!am&&n%2){$('forecast').innerHTML='<p>Añade o quita un jugador para formar dos equipos iguales.</p>';return}
  if(!requestedCourts){$('forecast').innerHTML='<p>Elige las pistas que vas a usar.</p>';return}
  const plan=template(draftMode,n,courts)
- const games=plan.map(row=>row.length),rests=games.map(count=>n-4*count)
- const matches=spanText(games).replace('–',' a ')+(Math.max(...games)===1?' partido':' partidos')
- const rest=rests.every(x=>x===0)?'sin descansos':rests.every(x=>x===1)?'1 jugador descansa':Math.min(...rests)===0?'descansan hasta '+Math.max(...rests)+' jugadores':spanText(rests).replace('–',' a ')+' jugadores descansan'
+ // Todas las rondas ocupan las pistas posibles. Solo la última puede quedar incompleta.
+ const amount=k=>k+(k===1?' partido':' partidos')
+ const games=plan[0].length,last=plan.at(-1).length,resters=n-4*games
+ const matches=amount(games),rest=(resters?resters+(resters===1?' jugador descansa':' jugadores descansan'):'sin descansos')+(last<games?'. La última, de '+amount(last):'')
  $('forecast').innerHTML='<div class="note"><b>'+plan.length+' rondas de '+matches+' y '+rest+'</b></div>'
 }
 function start(names,labels=defaults,title='Torneo '+(cups.length+1),mode='teams',available=5,courtIds=null){
@@ -805,34 +865,52 @@ function playerName(label){
 }
 const statHeaders='<th>V-D-E</th><th>PG</th><th>PP</th>'
 const statLegend='V: victorias · D: derrotas · E: empates · PG: puntos ganados · PP: puntos perdidos'
-function cells(t){
- return '<td class="record">'+t.w+'-'+t.l+'-'+t.draws+'</td><td class="earned'+(t.adjustment?' adjusted':'')+'">'+points(t.p)+'</td><td>'+t.against+'</td>'
+const record=t=>t.w+'-'+t.l+'-'+t.draws
+function cells(t){return '<td class="record">'+record(t)+'</td>'+pointCells(t)}
+function pointCells(t){
+ return '<td class="earned'+(t.adjustment?' adjusted':'')+'">'+points(t.p)+'</td><td>'+t.against+'</td>'
 }
 function standings(teams,players,ids){
  const sorted=[...players].sort(rank)
  return '<div class="dual'+(players.some(p=>!Number.isInteger(p.p))?' decimals':'')+'">'+teams.map((t,k)=>{
  const roster=(k?ids.slice(Math.floor(ids.length/2)):ids.slice(0,Math.floor(ids.length/2))).map(i=>players[i]).sort(rank)
- return '<article><h3>'+teamTitle(esc(t.name),k)+'</h3><table><thead><tr><th>Puesto</th>'+statHeaders+'</tr></thead><tbody><tr class="totals"><td>Equipo</td>'+cells(t)+'</tr>'+roster.map(p=>'<tr><td><div class="player"><b>'+(sorted.findIndex(q=>rank(q,p)==0)+1)+'º</b>'+playerName(p.label)+'</div></td>'+cells(p)+'</tr>').join('')+'</tbody></table></article>'
+ return '<article><h3>'+teamTitle(esc(t.name),k)+'</h3><table><thead><tr><th>Puesto</th>'+statHeaders+'</tr></thead><tbody><tr class="totals"><td colspan="2"><div><span>Equipo</span><span>'+record(t)+'</span></div></td>'+pointCells(t)+'</tr>'+roster.map(p=>'<tr><td><div class="player"><b>'+(sorted.findIndex(q=>rank(q,p)==0)+1)+'º</b>'+playerName(p.label)+'</div></td>'+cells(p)+'</tr>').join('')+'</tbody></table></article>'
  }).join('')+'</div><p>Puesto global entre los '+ids.length+' jugadores · '+statLegend+'</p>'+breakdown(players)
 }
-function fitStandings(){
- const items=[...document.querySelectorAll('.ranking .person span,.ranking th,.ranking td:not(:first-child)')]
- for(const el of items){el.style.fontSize='';el.style.whiteSpace=''}
- const sizes=items.map(el=>{
-  const style=getComputedStyle(el)
-  const width=el.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight)
-  const range=document.createRange()
-  range.selectNodeContents(el)
-  const needed=range.getBoundingClientRect().width
-  if(width>0&&needed>width)return Math.floor(parseFloat(style.fontSize)*width/needed*10)/10
- })
- sizes.forEach((size,i)=>{
-  if(size===undefined)return
-  items[i].style.fontSize=Math.max(10,size)+'px'
-  if(size<10)items[i].style.whiteSpace='normal'
- })
+// Ninguna palabra se parte: si no cabe entera, se reduce la letra de ese texto.
+const wordSpots='.match>div,.teamTitle,.person>span,.ranking th,.ranking td:not(:first-child),#cupTitle,#chosen span,.entry span,#drawList span,.podium strong,.reviewHead strong,#drawResult strong,.resultGrid>b,.resultGrid>span,.history b,.history span,.roundScore,.finalResult,.note'
+function fitWords(root=document){
+ const items=[...root.querySelectorAll(wordSpots)]
+ for(const el of items){el.style.fontSize='';el.style.overflowWrap=''}
+ for(let pass=0;pass<3;pass++){
+  const sizes=items.map(el=>{
+   const style=getComputedStyle(el),width=el.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight)
+   if(width<=0)return
+   const range=document.createRange()
+   range.selectNodeContents(el)
+   const needed=Math.max(range.getBoundingClientRect().width,el.scrollWidth>el.clientWidth?el.scrollWidth-parseFloat(style.paddingLeft):0)
+   if(needed>width+.5)return Math.floor(parseFloat(style.fontSize)*width/needed*10)/10
+  })
+  if(sizes.every(x=>x===undefined))break
+  sizes.forEach((size,i)=>{
+   if(size===undefined)return
+   items[i].style.fontSize=Math.max(6,size)+'px'
+   if(size<6)items[i].style.overflowWrap='anywhere'
+  })
+ }
+ return items
 }
-window.addEventListener('resize',fitStandings)
+function fitStandings(){
+ const dual=app.querySelector('.dual')
+ dual?.classList.remove('tight')
+ fitWords(app)
+ // Solo si algún nombre queda pequeño se le cede el espacio sobrante de las demás columnas.
+ if(dual&&[...dual.querySelectorAll('.person>span')].some(el=>parseFloat(getComputedStyle(el).fontSize)<11.5)){
+  dual.classList.add('tight')
+  fitWords(app)
+ }
+}
+window.addEventListener('resize',()=>{fitStandings();if(modal.open)fitWords(modal)})
 function render(){
  gesture=null
  if(!cup)return setup()
@@ -989,10 +1067,16 @@ function reviewResults(){
   '<button class="primary" onclick="closeCup()">Cerrar torneo</button><button onclick="editResults()">Editar resultados</button><button onclick="repeatTournament()">Repetir torneo</button><button disabled>Añadir más rondas</button>')
 }
 function closeCup(){
- if(!cup||cup.finished||!canFinish(cup))return
- if(isA(cup))return recordWinner(resolveAmerican(cup),false)
- const win=leader(stats(cup).teams)
- recordWinner(win??cup.previewCoin??randomParticipant(2),win===null)
+ if(settleCup()){save();modal.close();idx=0;show(1)}
+}
+function settleCup(){
+ if(!cup||cup.finished||!canFinish(cup))return false
+ if(isA(cup))recordWinner(resolveAmerican(cup),false)
+ else{
+  const win=leader(stats(cup).teams)
+  recordWinner(win??cup.previewCoin??randomParticipant(2),win===null)
+ }
+ return true
 }
 function recordWinner(winner,coin){
  delete cup.previewCoin;delete cup.previewOrder;delete cup.editingResults
@@ -1000,7 +1084,6 @@ function recordWinner(winner,coin){
  cup.winner=winner
  cup.method=coin?'coin':cup.tieOrder?'random':'score'
  cup.closedAt=new Date().toISOString()
- save();modal.close();idx=0;show(1)
 }
 function coinFace(k){
  const marks=range(12).map(i=>'<i style="transform:rotate('+i*30+'deg)">★</i>').join('')
@@ -1019,9 +1102,7 @@ function method(c){
  return c.method==='coin'?' · Moneda · '+faceLabel(c.winner):''
 }
 function repeatTournament(){
- if(!cup)return
- if(!cup.finished)closeCup()
- if(!cup.finished)return
+ if(!cup||!cup.finished&&!canFinish(cup))return
  setup('keep')
  window.scrollTo(0,0)
 }
@@ -1087,6 +1168,7 @@ function drawPlayer(){
   point(winner)
   active.classList.add('picked')
   result.innerHTML='<small>Ha salido</small><strong>'+esc(labels[winner])+'</strong>'
+  fitWords(modal)
   result.classList.add('revealed')
   again.disabled=false
   if(!reduced&&typeof result.animate==='function')celebrateDraw($('confetti'))
@@ -1121,9 +1203,30 @@ function deleteCup(i){
  if(cups.length)menu()
 }
 function resume(i){cups.unshift(cups.splice(i,1)[0]);cup=cups[0];idx=0;modal.close();save();show(cup.finished?1:0)}
-function backup(){
- let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([snapshot()],{type:'application/json'}));a.download='VPTKids-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+function download(text,name){
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download=name+'-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
+function backup(){download(snapshot(),'VPTKids')}
+function recoveryNotice(){
+ if(recovery==='full')pop('Datos recuperados','<p>No se pudieron leer los datos guardados y se ha usado la copia interna. Comprueba los últimos resultados.</p><button class="primary" onclick="modal.close()">Aceptar</button>')
+ if(recovery==='partial')pop('Datos dañados','<p>Una parte de los datos guardados no se puede leer. Se conserva todo lo que se ha podido recuperar: '+cups.length+(cups.length===1?' torneo':' torneos')+' y '+roster.length+(roster.length===1?' jugador':' jugadores')+'.</p><p>Si tienes una copia exportada, impórtala. También puedes guardar el archivo dañado.</p><button class="primary" onclick="$(\'file\').click()">Importar copia</button><button onclick="download(stored(damagedKey)||\'\',\'VPTKids-danados\')">Guardar archivo dañado</button><button onclick="modal.close()">Continuar</button>')
+}
+// Otra pestaña o la aplicación instalada han guardado: se adopta su versión en lugar de sobrescribirla.
+window.addEventListener('storage',e=>{
+ if(e.key!==dbKey||!e.newValue)return
+ const data=parseData(e.newValue)
+ if(!data||data.lost)return
+ const before=cup
+ roster=data.players;cups=data.cups
+ const at=before?cups.findIndex(c=>c.id===before.id):0
+ if(at>0)cups.unshift(cups.splice(at,1)[0])
+ cup=cups[0];editing=-1
+ if(at<0&&modal.open)modal.close()
+ if($('options'))drawPlayers()
+ if($('form'))return
+ if(cup&&before&&cup.id===before.id){matchPositions.set(cup,matchPositions.get(before)||0);render()}
+ else{idx=0;show(cup?.finished?1:0)}
+})
 $('file').onchange=async e=>{
  try{
  const raw=JSON.parse(await e.target.files[0].text())
@@ -1160,11 +1263,15 @@ $('file').onchange=async e=>{
  return t})
  if(c.finished&&!canFinish(c))throw Error()
  }
- const added=mergeCopy(data,players)
+ const {added,updated}=mergeCopy(data,players)
  if(added)resume(0)
  else if(!data.length){save();openPlayers(!!$('form'))}
- else{save();modal.close()}
- if(added<data.length)pop('Copia importada','<p>Torneos añadidos: '+added+'. Ya existentes: '+(data.length-added)+'. Se han conservado los resultados locales de los torneos existentes.</p><button class="primary" onclick="modal.close()">Aceptar</button>')
+ else{
+  save();modal.close()
+  cup=cups[0]
+  if(updated&&!$('form'))show(cup.finished?1:0)
+ }
+ if(added<data.length)pop('Copia importada','<p>Torneos añadidos: '+added+'. Actualizados con una versión más avanzada: '+updated+'. Sin cambios: '+(data.length-added-updated)+'.</p><button class="primary" onclick="modal.close()">Aceptar</button>')
  }catch{alert('Copia no válida. Selecciona un archivo exportado por VPTKids.')}
  e.target.value=''
 }
@@ -1174,6 +1281,11 @@ function installApp(){
  if(promptInstall){promptInstall.prompt();promptInstall=null;return}
  pop('Instalar VPTKids','<p>En iPhone o iPad, abre la web en Safari y pulsa Compartir → Añadir a pantalla de inicio.</p><p>En Android o en el ordenador, abre el menú de Chrome y elige Instalar aplicación o Añadir a pantalla de inicio.</p><p>Instala antes de empezar o exporta los datos si cambias de navegador.</p>')
 }
-if('serviceWorker' in navigator&&location.protocol=='https:')navigator.serviceWorker.register('./sw.js')
+if('serviceWorker' in navigator&&location.protocol=='https:'){
+ // Con una versión nueva ya descargada se recarga, salvo que haya algo a medias. En ese caso se aplica al volver a abrir.
+ if(navigator.serviceWorker.controller)navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!modal.open&&!$('form'))location.reload()},{once:true})
+ navigator.serviceWorker.register('./sw.js')
+}
 render()
+recoveryNotice()
 </script></html>
